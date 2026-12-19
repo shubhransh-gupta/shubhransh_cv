@@ -1,1302 +1,2005 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shubhransh Gupta (Shubhransh is a dev) — Systems &amp; On-Device AI Lab | Coupang</title>
-  <meta name="description" content="Shubhransh Gupta (shubhransh.is-a.dev / Shubhransh is a dev) — Systems Engineer &amp; Senior iOS Developer at Coupang. Focuses on Apple Silicon Metal GPU acceleration (mlx-swift), Swift 6 concurrency, on-device SLMs, and autonomous agent runtimes.">
-  <meta name="keywords" content="Shubhransh Gupta, Shubhransh is a dev, Shubhransh Gupta is a dev, shubhransh-gupta.is-a.dev, shubhransh.is-a.dev, Subhransh Gupta, On-Device AI, Apple Silicon Metal GPU, mlx-swift, Swift 6 Concurrency, Autonomous AI Agents, toknt, Coupang">
-  <meta name="author" content="Shubhransh Gupta">
-  <link rel="canonical" href="https://shubhransh-gupta.is-a.dev/">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shubhransh Gupta — Senior iOS Engineer · Night Grand Prix CV</title>
+<meta name="description" content="A portfolio you race through: Shubhransh Gupta's interactive iOS engineering career, case studies, open source PRs, and projects with Saina (schand-k)."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --asphalt:#0E0F0C;
+  --infield:#15170F;
+  --kerb:#34362C;
+  --chalk:#F2F1EC;
+  --paper-card:#E8E6DE;
+  --dust:#B9B8B0;
+  --volt:#D4FF3A;
+  --bib:#FF5A1F;
+  --track:#8A2E14;
+  --panel:rgba(14,15,12,0.86);
+  --font-display:'Archivo',system-ui,sans-serif;
+  --font-body:'Archivo',system-ui,sans-serif;
+  --font-data:'JetBrains Mono',ui-monospace,monospace;
+}
 
-  <!-- Search Engine & AI Agent Crawlers Optimization -->
-  <meta name="google-site-verification" content="puUA8C8riEi9Y2aPNrF3xbzDqqXx113GGV1hCRUUoUw">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
-  <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large">
-  <link rel="indexnow" href="https://shubhransh-gupta.is-a.dev/e4f8d29b17c34b85a02196e873b5f94a.txt">
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  width:100%;height:100%;overflow:hidden;
+  background:var(--asphalt);color:var(--chalk);
+  font-family:var(--font-body);
+  -webkit-font-smoothing:antialiased;
+  user-select:none;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
-  <!-- LLM Agent Context Discovery Standard -->
-  <link rel="alternate" type="text/markdown" title="LLM Context Summary" href="/llms.txt">
-  <link rel="alternate" type="text/markdown" title="LLM Deep Technical Context" href="/llms-full.txt">
-  
-  <meta property="og:site_name" content="Shubhransh Gupta Systems Lab (shubhransh-gupta.is-a.dev)">
-  <meta property="og:title" content="Shubhransh Gupta (Shubhransh is a dev) — Systems &amp; On-Device AI Lab">
-  <meta property="og:description" content="Systems Engineer &amp; Senior iOS Developer at Coupang. Exploring Apple Silicon Metal GPU acceleration, Swift 6 concurrency, and autonomous multi-agent systems.">
-  <meta property="og:image" content="https://shubhransh-gupta.is-a.dev/profile_pic.png">
-  <meta property="og:url" content="https://shubhransh-gupta.is-a.dev/">
-  <meta property="og:type" content="profile">
-  <meta property="profile:first_name" content="Shubhransh">
-  <meta property="profile:last_name" content="Gupta">
+/* ===== CANVAS ===== */
+#race-canvas{
+  position:fixed;inset:0;width:100%;height:100%;
+  display:block;z-index:1;
+}
 
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Shubhransh Gupta (Shubhransh is a dev) — Systems &amp; On-Device AI Lab">
-  <meta name="twitter:description" content="Systems Engineer &amp; Senior iOS Developer at Coupang. Exploring Apple Silicon Metal GPU acceleration, Swift 6 concurrency, and autonomous multi-agent systems.">
-  <meta name="twitter:image" content="https://shubhransh-gupta.is-a.dev/profile_pic.png">
+/* ===== TOP BAR ===== */
+.topbar{
+  position:fixed;top:0;left:0;right:0;height:56px;z-index:30;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(14px,2.4vw,28px);
+  background:rgba(14,15,12,0.76);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--kerb);
+}
+.brand{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--font-display);font-weight:900;
+  font-variation-settings:"wdth" 75;
+  font-size:20px;letter-spacing:.02em;text-transform:uppercase;
+}
+.brand-dot{
+  width:10px;height:10px;border-radius:50%;
+  background:var(--volt);box-shadow:0 0 12px var(--volt);
+}
+.top-links{
+  display:flex;align-items:center;gap:clamp(8px,1.5vw,18px);
+  font-family:var(--font-data);font-size:11px;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;
+}
+.top-links a,.top-btn{
+  padding:6px 10px;border-radius:999px;
+  color:var(--dust);transition:color .2s,background .2s,border-color .2s;
+  white-space:nowrap;
+}
+.top-links a:hover,.top-btn:hover{color:var(--chalk);background:rgba(255,255,255,.08)}
+.top-btn.volt-pill{
+  border:1px solid var(--volt);color:var(--volt);padding:6px 13px;
+}
+.top-btn.volt-pill:hover{background:var(--volt);color:var(--asphalt)}
+.top-btn.sound-on{color:var(--volt)}
+.progress-track{
+  position:fixed;top:56px;left:0;right:0;height:3px;z-index:31;
+  background:rgba(255,255,255,.08);
+}
+.progress-fill{
+  height:100%;width:0%;background:var(--volt);
+  box-shadow:0 0 10px var(--volt);
+  transition:width .08s linear;
+}
+@media(max-width:760px){
+  .top-links .hide-sm{display:none}
+  .brand{font-size:16px}
+}
 
-  <!-- Schema.org Knowledge Graph for Google, Bing & AI Agents -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Person",
-        "@id": "https://shubhransh-gupta.is-a.dev/#person",
-        "name": "Shubhransh Gupta",
-        "alternateName": [
-          "Subhransh Gupta",
-          "Shubhransh is a dev",
-          "Shubhransh Gupta is a dev",
-          "shubhransh.is-a.dev",
-          "shubhransh-gupta.is-a.dev"
-        ],
-        "jobTitle": "Systems & On-Device AI Engineer",
-        "worksFor": {
-          "@type": "Organization",
-          "name": "Coupang",
-          "url": "https://www.coupang.com"
-        },
-        "alumniOf": {
-          "@type": "CollegeOrUniversity",
-          "name": "B.N.M. Institute of Technology (BNMIT)",
-          "url": "https://bnmit.org"
-        },
-        "description": "Systems Engineer and Senior iOS Developer exploring Apple Silicon Metal GPU acceleration (mlx-swift), Swift 6 concurrency, on-device SLM quantization, and autonomous multi-agent runtimes.",
-        "url": "https://shubhransh-gupta.is-a.dev/",
-        "image": "https://shubhransh-gupta.is-a.dev/profile_pic.png",
-        "sameAs": [
-          "https://github.com/shubhransh-gupta",
-          "https://www.linkedin.com/in/shubhransh-gupta/",
-          "https://medium.com/@gupta.subhransh",
-          "https://shubhransh.is-a.dev/"
-        ],
-        "knowsAbout": [
-          "On-Device AI & SLM Inference",
-          "Metal GPU Acceleration & Metal Shading Language (MSL)",
-          "mlx-swift",
-          "INT4 / AWQ / GGUF Quantization",
-          "Autonomous Multi-Agent Systems",
-          "toknt AST Token Pruner",
-          "ShubhranshProxy Swift 6 HTTP/S Debugging Proxy",
-          "Swift 6 Strict Concurrency",
-          "High-Scale Mobile Platforms"
-        ]
-      },
-      {
-        "@type": "ProfilePage",
-        "@id": "https://shubhransh-gupta.is-a.dev/#webpage",
-        "url": "https://shubhransh-gupta.is-a.dev/",
-        "name": "Shubhransh Gupta — Systems Engineering & AI Lab",
-        "isPartOf": {
-          "@type": "WebSite",
-          "@id": "https://shubhransh-gupta.is-a.dev/#website",
-          "url": "https://shubhransh-gupta.is-a.dev/",
-          "name": "Shubhransh Gupta Systems Lab",
-          "alternateName": [
-            "shubhransh-gupta.is-a.dev",
-            "Shubhransh is a dev",
-            "Shubhransh Gupta is a dev",
-            "Subhransh Gupta AI Lab",
-            "Shubhransh Gupta Concurrency Lab"
-          ],
-          "author": {
-            "@id": "https://shubhransh-gupta.is-a.dev/#person"
-          }
-        },
-        "mainEntity": {
-          "@id": "https://shubhransh-gupta.is-a.dev/#person"
-        },
-        "significantLink": "https://shubhransh.is-a.dev/"
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://shubhransh-gupta.is-a.dev/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What AI and systems research does Shubhransh Gupta do?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Shubhransh Gupta builds on-device AI tooling, Apple Silicon Metal GPU acceleration kernels (author of merged patch in Apple mlx-swift #467), and autonomous multi-agent developer tooling such as toknt and MirrorLock."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is toknt by Shubhransh Gupta?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "toknt is a local-first AST context and token optimizer for AI coding agents (such as Cursor, Claude Code, and Codex) that prunes non-essential syntactic tokens while preserving semantic intent, reducing prompt costs by up to 60%."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How are shubhransh-gupta.is-a.dev and shubhransh.is-a.dev connected?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Both websites belong to Shubhransh Gupta. shubhransh-gupta.is-a.dev is his experimental systems engineering and AI laboratory, while shubhransh.is-a.dev is his primary career dossier and production mobile architecture portfolio."
-            }
-          }
-        ]
-      }
-    ]
-  }
-  </script>
+/* ===== CHECKPOINT FLOATING BILLBOARD (right/left side panel) ===== */
+.billboard-layer{
+  position:fixed;inset:59px 0 92px 0;z-index:12;
+  pointer-events:none;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(14px,3.2vw,44px);
+}
+.billboard{
+  width:min(430px, 44vw);
+  background:var(--panel);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--kerb);
+  border-radius:16px;
+  padding:20px 22px 20px;
+  pointer-events:auto;
+  opacity:0;transform:translateY(22px) scale(.97);
+  transition:opacity .32s ease, transform .38s cubic-bezier(.22,1,.36,1), border-color .2s;
+  box-shadow:0 24px 60px rgba(0,0,0,.55);
+  position:relative;overflow:hidden;
+}
+.billboard::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--bib),var(--volt));
+}
+.billboard.visible{opacity:1;transform:translateY(0) scale(1)}
+.billboard.volt-theme{
+  background:var(--volt);color:var(--asphalt);border-color:var(--volt);
+}
+.billboard.volt-theme::before{background:var(--asphalt)}
+.billboard.volt-theme .bb-eyebrow{color:var(--asphalt);opacity:.72}
+.billboard.volt-theme .bb-body,.billboard.volt-theme .bb-sub{color:rgba(14,15,12,.82)}
+.billboard.volt-theme .bb-stat{background:rgba(14,15,12,.09);border-color:rgba(14,15,12,.2)}
+.billboard.volt-theme .bb-stat-val{color:var(--asphalt)}
+.billboard.volt-theme .bb-stat-lbl{color:rgba(14,15,12,.72)}
+.billboard.volt-theme .bb-cta{background:var(--asphalt);color:var(--volt);border-color:var(--asphalt)}
+.billboard.volt-theme .bb-cta:hover{background:#1f211a}
+.billboard.right{margin-left:auto}
+.bb-top{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:8px;
+}
+.bb-eyebrow{
+  font-family:var(--font-data);font-size:10.5px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--bib);
+}
+.bb-km{
+  font-family:var(--font-data);font-size:10.5px;font-weight:600;
+  letter-spacing:.08em;padding:2px 8px;border-radius:999px;
+  border:1px solid currentColor;opacity:.75;
+}
+.bb-title{
+  font-family:var(--font-display);font-weight:900;
+  font-variation-settings:"wdth" 75;
+  font-size:clamp(26px,3vw,38px);line-height:.95;
+  letter-spacing:-.01em;text-transform:uppercase;
+  margin-bottom:8px;
+}
+.bb-sub{
+  font-family:var(--font-data);font-size:11px;color:var(--volt);
+  letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;
+}
+.bb-body{
+  font-size:13.5px;line-height:1.52;color:var(--dust);
+  margin-bottom:12px;
+}
+.bb-bullets{
+  list-style:none;display:flex;flex-direction:column;gap:5px;
+  margin-bottom:14px;
+}
+.bb-bullets li{
+  font-size:12.5px;line-height:1.45;color:var(--chalk);
+  padding-left:14px;position:relative;
+}
+.bb-bullets li::before{
+  content:"▸";position:absolute;left:0;color:var(--volt);font-size:11px;top:1px;
+}
+.bb-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;
+}
+.bb-stat{
+  background:rgba(255,255,255,.04);border:1px solid var(--kerb);
+  border-radius:10px;padding:8px 10px;
+}
+.bb-stat-val{
+  font-family:var(--font-data);font-weight:700;font-size:16px;
+  color:var(--volt);line-height:1.1;
+}
+.bb-stat-lbl{
+  font-family:var(--font-data);font-size:9px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--dust);margin-top:3px;
+}
+.bb-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+.bb-tag{
+  font-family:var(--font-data);font-size:9.5px;letter-spacing:.05em;
+  padding:3px 7px;border-radius:6px;
+  background:rgba(255,255,255,.06);border:1px solid var(--kerb);color:var(--chalk);
+}
+.bb-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bb-cta{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--volt);color:var(--asphalt);
+  font-family:var(--font-data);font-size:11px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  padding:9px 16px;border-radius:999px;border:1px solid var(--volt);
+  transition:transform .16s,box-shadow .16s;
+}
+.bb-cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(212,255,58,.28)}
+.bb-ghost{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid var(--kerb);color:var(--chalk);
+  font-family:var(--font-data);font-size:10.5px;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;
+  padding:9px 14px;border-radius:999px;
+  transition:border-color .16s,background .16s;
+}
+.bb-ghost:hover{border-color:var(--chalk);background:rgba(255,255,255,.07)}
+.bb-hint{
+  font-family:var(--font-data);font-size:9.5px;color:var(--dust);
+  margin-left:auto;letter-spacing:.06em;opacity:.8;
+}
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="alternate icon" type="image/png" href="assets/favicon.png">
-  <link rel="apple-touch-icon" href="assets/favicon.png">
-  
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Styles -->
-  <link rel="stylesheet" href="styles.css">
+@media(max-width:900px){
+  .billboard-layer{align-items:flex-end;padding-bottom:10px}
+  .billboard,.billboard.right{width:100%;margin:0;max-height:48vh;overflow-y:auto;padding:16px}
+  .bb-hint{display:none}
+}
+
+/* ===== HOLDING CHARACTER BUBBLE (DOM overlay badge) ===== */
+.keeper-prompt{
+  position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:20;
+  display:flex;align-items:center;gap:10px;
+  padding:7px 14px;border-radius:999px;
+  background:rgba(14,15,12,0.84);border:1px solid var(--kerb);
+  backdrop-filter:blur(10px);
+  font-family:var(--font-data);font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--chalk);
+  pointer-events:none;opacity:0;transition:opacity .25s;
+}
+.keeper-prompt.active{opacity:1}
+.keeper-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--bib);
+  box-shadow:0 0 8px var(--bib);
+}
+
+/* ===== BOTTOM GPS WATCH HUD ===== */
+.hud-bar{
+  position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:28;
+  display:flex;align-items:center;gap:clamp(10px,1.8vw,20px);
+  padding:9px 18px;border-radius:999px;
+  background:rgba(14,15,12,0.88);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--kerb);
+  box-shadow:0 16px 40px rgba(0,0,0,.6);
+  max-width:calc(100vw - 20px);
+}
+.mini-map{width:76px;height:30px;flex-shrink:0}
+.hud-stat{display:flex;flex-direction:column;line-height:1.1;min-width:56px}
+.hud-lbl{
+  font-family:var(--font-data);font-size:8.5px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--dust);
+}
+.hud-val{
+  font-family:var(--font-data);font-size:13.5px;font-weight:700;
+  color:var(--chalk);font-variant-numeric:tabular-nums;
+}
+.hud-val.volt{color:var(--volt)}
+.hud-sep{width:1px;height:24px;background:var(--kerb);flex-shrink:0}
+.hud-drive{
+  display:flex;align-items:center;gap:6px;
+}
+.drive-btn{
+  width:30px;height:30px;border-radius:50%;
+  border:1px solid var(--kerb);background:rgba(255,255,255,.05);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-data);font-size:12px;font-weight:700;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.drive-btn:hover,.drive-btn.held{background:var(--volt);border-color:var(--volt);color:var(--asphalt)}
+.drive-btn.boost.held{background:var(--bib);border-color:var(--bib);color:#fff}
+.hud-hint{
+  font-family:var(--font-data);font-size:9px;letter-spacing:.08em;
+  color:var(--dust);text-transform:uppercase;white-space:nowrap;
+}
+@media(max-width:860px){
+  .hud-hint,.hud-hide-sm{display:none}
+  .hud-bar{padding:8px 12px;gap:10px}
+}
+
+/* ===== ENTRY GATE (RACE BIB) ===== */
+.gate{
+  position:fixed;inset:0;z-index:100;
+  background:radial-gradient(circle at 50% 35%, rgba(30,33,22,0.92), rgba(14,15,12,0.98) 72%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:20px;gap:22px;
+  transition:opacity .5s ease, visibility .5s ease;
+}
+.gate.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.race-bib{
+  position:relative;
+  width:min(460px, calc(100vw - 32px));
+  background:var(--chalk);color:var(--asphalt);
+  border-radius:14px;
+  padding:26px 28px 18px;
+  box-shadow:0 32px 90px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.15);
+  background-image:radial-gradient(rgba(14,15,12,.06) 1px, transparent 1px);
+  background-size:10px 10px;
+}
+.bib-pin{
+  position:absolute;width:14px;height:14px;border-radius:50%;
+  background:#1f211c;border:2px solid #999;box-shadow:inset 0 2px 3px rgba(0,0,0,.7);
+}
+.bib-pin.tl{top:12px;left:12px}
+.bib-pin.tr{top:12px;right:12px}
+.bib-pin.bl{bottom:12px;left:12px}
+.bib-pin.br{bottom:12px;right:12px}
+.bib-top{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  border-bottom:2px solid var(--asphalt);padding-bottom:10px;margin-bottom:12px;
+}
+.bib-name{
+  font-family:var(--font-display);font-weight:900;
+  font-variation-settings:"wdth" 75;
+  font-size:28px;line-height:.95;text-transform:uppercase;
+}
+.bib-role{
+  font-family:var(--font-data);font-size:10px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:#4a4b44;margin-top:5px;
+}
+.bib-wave{
+  background:var(--bib);color:#fff;
+  font-family:var(--font-data);font-size:11px;font-weight:700;
+  letter-spacing:.08em;padding:4px 9px;border-radius:4px;
+}
+.bib-center{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:8px 0 12px;
+}
+.bib-number{
+  font-family:var(--font-display);font-weight:900;
+  font-variation-settings:"wdth" 68;
+  font-size:clamp(68px,15vw,104px);line-height:.84;letter-spacing:-.03em;
+}
+.bib-meta{text-align:right}
+.bib-meta-lbl{
+  font-family:var(--font-data);font-size:9.5px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:#4a4b44;
+}
+.bib-barcode{
+  margin-top:8px;height:28px;width:110px;margin-left:auto;
+  background:repeating-linear-gradient(90deg,#0E0F0C 0 2px,transparent 2px 4px,#0E0F0C 4px 7px,transparent 7px 9px,#0E0F0C 9px 10px,transparent 10px 13px);
+}
+.bib-sponsors{
+  border-top:1px dashed rgba(14,15,12,.35);padding-top:10px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;
+  font-family:var(--font-data);font-size:9.5px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;color:#3d3e37;
+}
+.bib-sponsors a{text-decoration:underline;text-underline-offset:2px}
+.gate-actions{display:flex;flex-direction:column;align-items:center;gap:12px}
+.start-btn{
+  background:var(--volt);color:var(--asphalt);
+  font-family:var(--font-display);font-weight:900;
+  font-variation-settings:"wdth" 80;
+  font-size:17px;letter-spacing:.08em;text-transform:uppercase;
+  padding:15px 38px;border-radius:999px;
+  border:2px solid var(--asphalt);
+  box-shadow:0 0 0 3px var(--volt), 0 12px 34px rgba(212,255,58,.32);
+  transition:transform .16s,box-shadow .16s;
+}
+.start-btn:hover{transform:translateY(-2px);box-shadow:0 0 0 4px var(--volt), 0 18px 42px rgba(212,255,58,.45)}
+.muted-btn{
+  font-family:var(--font-data);font-size:11px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--dust);
+  text-decoration:underline;text-underline-offset:4px;
+}
+.muted-btn:hover{color:var(--chalk)}
+.gate-controls{
+  font-family:var(--font-data);font-size:10px;color:var(--dust);
+  letter-spacing:.08em;text-transform:uppercase;text-align:center;line-height:1.8;
+}
+.kbd{
+  display:inline-block;padding:1px 6px;border-radius:4px;
+  border:1px solid var(--kerb);background:rgba(255,255,255,.06);
+  color:var(--chalk);font-size:9.5px;
+}
+
+/* ===== COURSE MAP DRAWER ===== */
+.drawer-backdrop{
+  position:fixed;inset:0;z-index:80;
+  background:rgba(0,0,0,.62);backdrop-filter:blur(6px);
+  opacity:0;visibility:hidden;transition:opacity .28s,visibility .28s;
+}
+.drawer-backdrop.open{opacity:1;visibility:visible}
+.map-drawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);z-index:81;
+  background:var(--asphalt);border-left:1px solid var(--kerb);
+  padding:24px 22px;overflow-y:auto;
+  transform:translateX(100%);transition:transform .34s cubic-bezier(.22,1,.36,1);
+}
+.map-drawer.open{transform:translateX(0)}
+.drawer-head{
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--kerb);padding-bottom:14px;margin-bottom:16px;
+}
+.drawer-title{
+  font-family:var(--font-display);font-weight:900;
+  font-variation-settings:"wdth" 75;
+  font-size:24px;text-transform:uppercase;
+}
+.drawer-close{
+  width:34px;height:34px;border-radius:50%;border:1px solid var(--kerb);
+  display:flex;align-items:center;justify-content:center;font-size:16px;
+}
+.drawer-close:hover{background:var(--volt);border-color:var(--volt);color:var(--asphalt)}
+.course-list{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
+.course-item{
+  width:100%;text-align:left;
+  display:flex;align-items:center;gap:12px;
+  padding:12px 14px;border-radius:12px;
+  border:1px solid var(--kerb);background:rgba(255,255,255,.03);
+  transition:border-color .18s,background .18s;
+}
+.course-item:hover,.course-item.active{
+  border-color:var(--volt);background:rgba(212,255,58,.08);
+}
+.ci-km{
+  font-family:var(--font-data);font-size:11px;font-weight:700;
+  color:var(--volt);min-width:48px;
+}
+.ci-info{flex:1}
+.ci-name{
+  font-family:var(--font-display);font-weight:800;font-size:14px;
+  text-transform:uppercase;letter-spacing:.01em;
+}
+.ci-keeper{
+  font-family:var(--font-data);font-size:9.5px;color:var(--dust);
+  margin-top:2px;letter-spacing:.05em;text-transform:uppercase;
+}
+.drawer-links{
+  border-top:1px solid var(--kerb);padding-top:16px;
+  display:flex;flex-wrap:wrap;gap:8px;
+}
+.drawer-links a{
+  font-family:var(--font-data);font-size:10.5px;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;
+  padding:7px 12px;border-radius:999px;border:1px solid var(--kerb);
+}
+.drawer-links a:hover{border-color:var(--volt);color:var(--volt)}
+
+/* ===== EDITORIAL CASE STUDY READER ===== */
+.reader{
+  position:fixed;inset:0;z-index:90;
+  background:var(--chalk);color:var(--asphalt);
+  overflow-y:auto;
+  opacity:0;visibility:hidden;transform:translateY(24px);
+  transition:opacity .32s ease, transform .38s cubic-bezier(.22,1,.36,1), visibility .32s;
+  user-select:text;
+}
+.reader.open{opacity:1;visibility:visible;transform:translateY(0)}
+.reader-bar{
+  position:sticky;top:0;z-index:5;height:56px;
+  background:rgba(242,241,236,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(14,15,12,.1);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(16px,4vw,48px);
+}
+.reader-back{
+  font-family:var(--font-data);font-size:11px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 10px;border-radius:8px;
+}
+.reader-back:hover{background:rgba(14,15,12,.06)}
+.reader-brand{
+  font-family:var(--font-display);font-weight:900;
+  font-variation-settings:"wdth" 75;
+  font-size:16px;text-transform:uppercase;letter-spacing:.02em;
+}
+.reader-next{
+  font-family:var(--font-data);font-size:11px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  padding:6px 10px;border-radius:8px;
+}
+.reader-next:hover{background:rgba(14,15,12,.06)}
+.reader-inner{
+  max-width:1120px;margin:0 auto;
+  padding:clamp(32px,6vh,68px) clamp(18px,4vw,48px) 90px;
+}
+.reader-hero{
+  display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(24px,4vw,64px);
+  align-items:start;margin-bottom:40px;
+}
+@media(max-width:780px){.reader-hero{grid-template-columns:1fr}}
+.reader-eyebrow{
+  font-family:var(--font-data);font-size:11.5px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--bib);
+  margin-bottom:14px;
+}
+.reader-h1{
+  font-family:var(--font-display);font-weight:900;
+  font-variation-settings:"wdth" 72;
+  font-size:clamp(42px,6.8vw,86px);line-height:.9;
+  letter-spacing:-.02em;text-transform:uppercase;
+  margin-bottom:20px;
+}
+.reader-lead{
+  font-size:clamp(16px,1.8vw,20px);line-height:1.5;color:#2e2f29;
+  max-width:560px;
+}
+.role-table{border-top:1px solid rgba(14,15,12,.14)}
+.role-lbl{
+  font-family:var(--font-data);font-size:10px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:#6c6d65;
+  padding:14px 0 4px;
+}
+.role-title{
+  font-family:var(--font-display);font-weight:900;
+  font-variation-settings:"wdth" 78;
+  font-size:20px;text-transform:uppercase;padding-bottom:12px;
+}
+.role-row{
+  border-top:1px solid rgba(14,15,12,.12);
+  padding:10px 0;font-size:14px;color:#2e2f29;
+}
+
+/* Obsidian Impact Card */
+.impact-card{
+  background:var(--asphalt);color:var(--chalk);
+  border-radius:18px;padding:clamp(22px,3vw,32px);
+  margin-bottom:48px;
+}
+.impact-head{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+  margin-bottom:20px;
+}
+.impact-eyebrow{
+  font-family:var(--font-data);font-size:11px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--volt);
+}
+.impact-note{
+  font-family:var(--font-data);font-size:11px;color:var(--dust);
+}
+.impact-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+}
+@media(max-width:680px){.impact-grid{grid-template-columns:1fr}}
+.impact-tile{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:12px;padding:20px;
+}
+.impact-tile-lbl{
+  font-family:var(--font-data);font-size:10px;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--dust);
+  margin-bottom:10px;
+}
+.impact-tile-val{
+  font-family:var(--font-display);font-weight:900;
+  font-variation-settings:"wdth" 80;
+  font-size:clamp(34px,4vw,52px);line-height:1;color:var(--volt);
+  margin-bottom:8px;
+}
+.impact-tile-sub{
+  font-family:var(--font-data);font-size:11.5px;color:var(--dust);line-height:1.4;
+}
+
+/* Reader Chapters */
+.reader-chapter{
+  border-top:1px solid rgba(14,15,12,.14);
+  padding:32px 0;
+  display:grid;grid-template-columns:220px 1fr;gap:clamp(18px,3vw,48px);
+}
+@media(max-width:740px){.reader-chapter{grid-template-columns:1fr;gap:14px}}
+.chap-num{
+  font-family:var(--font-data);font-size:11px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--bib);
+  margin-bottom:6px;
+}
+.chap-title{
+  font-family:var(--font-display);font-weight:900;
+  font-variation-settings:"wdth" 78;
+  font-size:24px;text-transform:uppercase;line-height:1;
+}
+.chap-body p{font-size:15.5px;line-height:1.65;color:#272822;margin-bottom:14px}
+.split-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:8px}
+.split-card{
+  background:#fff;border:1px solid rgba(14,15,12,.12);
+  border-radius:12px;padding:18px;
+}
+.split-card-tag{
+  font-family:var(--font-data);font-size:10px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--bib);margin-bottom:6px;
+}
+.split-card h4{
+  font-family:var(--font-display);font-weight:800;font-size:17px;
+  margin-bottom:6px;
+}
+.split-card p{font-size:13.5px;line-height:1.5;color:#3c3d36;margin:0}
+.split-card a{
+  display:inline-flex;align-items:center;gap:4px;margin-top:10px;
+  font-family:var(--font-data);font-size:10.5px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;
+}
+.hmw-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.hmw-card{
+  padding:16px 18px;border-radius:12px;font-weight:700;font-size:14.5px;line-height:1.4;
+}
+.hmw-card.volt{background:var(--volt);color:var(--asphalt)}
+.hmw-card.dark{background:var(--asphalt);color:var(--chalk)}
+.reader-footer{
+  margin-top:44px;padding-top:24px;border-top:2px solid var(--asphalt);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+}
+.reader-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 22px;border-radius:999px;
+  font-family:var(--font-data);font-size:11px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  border:2px solid var(--asphalt);transition:background .16s,color .16s;
+}
+.reader-btn.primary{background:var(--asphalt);color:var(--volt)}
+.reader-btn:hover{background:var(--volt);color:var(--asphalt)}
+
+/* Toast */
+.toast{
+  position:fixed;bottom:82px;left:50%;transform:translateX(-50%) translateY(12px);
+  background:var(--volt);color:var(--asphalt);
+  font-family:var(--font-data);font-size:11px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  padding:8px 16px;border-radius:999px;z-index:120;
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
 </head>
-<body data-theme="dark">
-  <!-- Glowing WebGL 3D Tube Cursor Portal -->
-  <div id="tube-cursor-portal">
-    <canvas id="tubeCanvas"></canvas>
+<body>
+
+<canvas id="race-canvas"></canvas>
+
+<!-- ===== TOP HEADER ===== -->
+<header class="topbar">
+  <a href="#start" class="brand" id="brand-link">
+    <span class="brand-dot"></span>
+    <span>Shubhransh Gupta</span>
+  </a>
+  <nav class="top-links" aria-label="Top navigation">
+    <a class="hide-sm" href="https://www.linkedin.com/in/shubhransh-gupta/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a class="hide-sm" href="https://github.com/shubhransh-gupta" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="hide-sm" href="https://github.com/schand-k" target="_blank" rel="noopener">Saina ↗</a>
+    <a href="assets/resume/Shubhransh-Gupta-Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+    <button class="top-btn" id="sound-toggle" type="button">Sound Off</button>
+    <button class="top-btn volt-pill" id="map-toggle" type="button">Course Map</button>
+  </nav>
+</header>
+<div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+<!-- ===== HOLDING CHARACTER STATUS PILL ===== -->
+<div class="keeper-prompt" id="keeper-prompt">
+  <span class="keeper-dot"></span>
+  <span id="keeper-text">Flag Marshal waiting ahead</span>
+</div>
+
+<!-- ===== FLOATING BILLBOARD OVERLAY ===== -->
+<div class="billboard-layer">
+  <article class="billboard" id="billboard" aria-live="polite"></article>
+</div>
+
+<!-- ===== BOTTOM GPS WATCH HUD ===== -->
+<aside class="hud-bar" aria-label="Race stats">
+  <svg class="mini-map" viewBox="0 0 80 32" fill="none">
+    <path d="M4 26 C18 26, 22 6, 36 10 C50 14, 52 24, 64 16 C70 12, 73 8, 76 6" stroke="rgba(255,255,255,.22)" stroke-width="2.5" stroke-linecap="round"/>
+    <path id="mini-progress" d="M4 26 C18 26, 22 6, 36 10 C50 14, 52 24, 64 16 C70 12, 73 8, 76 6" stroke="#D4FF3A" stroke-width="2.5" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+    <circle id="mini-dot" cx="4" cy="26" r="3.5" fill="#D4FF3A"/>
+  </svg>
+  <div class="hud-sep"></div>
+  <div class="hud-stat">
+    <span class="hud-lbl">Stage</span>
+    <span class="hud-val volt" id="hud-stage">01/10</span>
   </div>
+  <div class="hud-stat">
+    <span class="hud-lbl">Distance</span>
+    <span class="hud-val" id="hud-km">00.00</span>
+  </div>
+  <div class="hud-stat hud-hide-sm">
+    <span class="hud-lbl">Pace</span>
+    <span class="hud-val" id="hud-pace">--:--</span>
+  </div>
+  <div class="hud-stat hud-hide-sm">
+    <span class="hud-lbl">Time</span>
+    <span class="hud-val" id="hud-time">00:00</span>
+  </div>
+  <div class="hud-stat hud-hide-sm">
+    <span class="hud-lbl">Orbs</span>
+    <span class="hud-val volt" id="hud-score">00</span>
+  </div>
+  <div class="hud-sep"></div>
+  <div class="hud-drive">
+    <button class="drive-btn" id="btn-left" type="button" title="Steer Left (A/←)">←</button>
+    <button class="drive-btn" id="btn-gas" type="button" title="Accelerate (W/↑/Space)">▲</button>
+    <button class="drive-btn" id="btn-right" type="button" title="Steer Right (D/→)">→</button>
+    <button class="drive-btn boost" id="btn-boost" type="button" title="Nitro Boost (Shift)">⚡</button>
+  </div>
+  <span class="hud-hint">Scroll / Space / E to read</span>
+</aside>
 
-  <!-- Glowing Cursor Follower -->
-  <div class="cursor-glow" id="cursorGlow"></div>
-  <div class="cursor-dot" id="cursorDot"></div>
-
-  <!-- Ambient Light Orbs -->
-  <div class="ambient-glow glow-top"></div>
-  <div class="ambient-glow glow-mid"></div>
-
-  <!-- FLOATING PILL NAVBAR -->
-  <header class="navbar-wrapper">
-    <nav class="navbar-pill" id="navbar">
-      <!-- Brand / Logo -->
-      <a href="#home" class="brand-link">
-        <span class="brand-monogram">SG</span>
-        <span class="brand-name">Shubhransh Gupta</span>
-        <span class="brand-divider">—</span>
-        <span class="brand-role">SENIOR IOS ENGINEER</span>
-      </a>
-
-      <!-- Center Nav Links -->
-      <div class="nav-links">
-        <a href="#home" class="nav-link active" data-nav="home">Home</a>
-        <a href="#works" class="nav-link" data-nav="works">Work</a>
-        <a href="#about" class="nav-link" data-nav="about">About</a>
-        <a href="#method" class="nav-link" data-nav="method">Method</a>
-        <a href="#experience" class="nav-link" data-nav="experience">Experience</a>
-        <a href="#contributions" class="nav-link" data-nav="contributions">OSS</a>
-        <a href="#testimonials" class="nav-link" data-nav="testimonials">Echoes</a>
-        <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
+<!-- ===== ENTRY GATE (RACE BIB) ===== -->
+<div class="gate" id="gate">
+  <div class="race-bib">
+    <span class="bib-pin tl"></span><span class="bib-pin tr"></span>
+    <span class="bib-pin bl"></span><span class="bib-pin br"></span>
+    <div class="bib-top">
+      <div>
+        <div class="bib-name">Shubhransh Gupta</div>
+        <div class="bib-role">Senior iOS Engineer · SDE-2 · Pocket FM</div>
       </div>
-
-      <!-- Right CTAs -->
-      <div class="nav-actions">
-        <a href="assets/resume/Shubhransh-Gupta-Resume.pdf" target="_blank" rel="noopener" class="btn-pill-resume">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-          <span>Resume</span>
-        </a>
-
-
-
-        <!-- Mobile Hamburger Toggle -->
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Mobile Menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+      <span class="bib-wave">WAVE A</span>
+    </div>
+    <div class="bib-center">
+      <div>
+        <div class="bib-number">0005</div>
+        <div class="bib-meta-lbl" style="margin-top:6px">Years on the Course · 50M+ Users</div>
       </div>
-    </nav>
-
-    <!-- Mobile Drawer -->
-    <div class="mobile-drawer" id="mobileDrawer">
-      <div class="drawer-links">
-        <a href="#home" class="mobile-nav-link" data-nav="home">Home</a>
-        <a href="#works" class="mobile-nav-link" data-nav="works">Work</a>
-        <a href="#about" class="mobile-nav-link" data-nav="about">About</a>
-        <a href="#method" class="mobile-nav-link" data-nav="method">Method</a>
-        <a href="#experience" class="mobile-nav-link" data-nav="experience">Experience</a>
-        <a href="#contributions" class="mobile-nav-link" data-nav="contributions">Contributions (OSS)</a>
-        <a href="#testimonials" class="mobile-nav-link" data-nav="testimonials">Echoes</a>
-        <a href="#contact" class="mobile-nav-link" data-nav="contact">Contact</a>
-        <a href="assets/resume/Shubhransh-Gupta-Resume.pdf" target="_blank" rel="noopener" class="mobile-resume-btn">
-          <span>View Resume</span>
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
+      <div class="bib-meta">
+        <div class="bib-meta-lbl">42.195 KM</div>
+        <div class="bib-meta-lbl">Bengaluru Grand Prix</div>
+        <div class="bib-meta-lbl" style="color:#FF5A1F;margin-top:4px">10 Checkpoints</div>
+        <div class="bib-barcode"></div>
       </div>
     </div>
-  </header>
+    <div class="bib-sponsors">
+      <span>Pocket FM · Navi · MMT · Nuclei</span>
+      <span>Collab: <a href="https://github.com/schand-k" target="_blank" rel="noopener">Saina (schand-k)</a></span>
+    </div>
+  </div>
+  <div class="gate-actions">
+    <button class="start-btn" id="start-sound" type="button">Start the Race →</button>
+    <button class="muted-btn" id="start-muted" type="button">or start muted</button>
+  </div>
+  <div class="gate-controls">
+    <span class="kbd">Scroll</span> or hold <span class="kbd">Space</span> / <span class="kbd">↑</span> to drive ·
+    <span class="kbd">←</span> <span class="kbd">→</span> steer lanes ·
+    <span class="kbd">Shift</span> turbo ·
+    <span class="kbd">E</span> open checkpoint dossier
+  </div>
+</div>
 
-  <!-- MAIN CONTAINER -->
-  <main class="page-content">
+<!-- ===== COURSE MAP DRAWER ===== -->
+<div class="drawer-backdrop" id="drawer-backdrop"></div>
+<aside class="map-drawer" id="map-drawer" aria-label="Course map">
+  <div class="drawer-head">
+    <div class="drawer-title">Course Map · 42.195K</div>
+    <button class="drawer-close" id="drawer-close" type="button" aria-label="Close course map">✕</button>
+  </div>
+  <div class="course-list" id="course-list"></div>
+  <div class="drawer-links">
+    <a href="assets/resume/Shubhransh-Gupta-Resume.pdf" target="_blank" rel="noopener">PDF Resume ↗</a>
+    <a href="https://github.com/shubhransh-gupta" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="https://www.linkedin.com/in/shubhransh-gupta/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="https://github.com/schand-k" target="_blank" rel="noopener">Collab: schand-k ↗</a>
+    <a href="mailto:gupta.subhransh@gmail.com">Email ↗</a>
+  </div>
+</aside>
 
-    <!-- HERO SECTION -->
-    <section class="section-hero" id="home">
-      <div class="hero-container">
-        
-        <!-- Big Headline -->
-        <h1 class="hero-title">
-          Architecting the dialogues<br>
-          between <span class="serif-accent">Code &amp; Systems</span>
-        </h1>
+<!-- ===== EDITORIAL CASE STUDY READER ===== -->
+<section class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Checkpoint case study">
+  <div class="reader-bar">
+    <button class="reader-back" id="reader-back" type="button">← Back to the Course</button>
+    <span class="reader-brand">Shubhransh Gupta</span>
+    <button class="reader-next" id="reader-next" type="button">Next Stage →</button>
+  </div>
+  <div class="reader-inner" id="reader-inner"></div>
+</section>
 
-        <!-- 3D Avatar Centerpiece with Glowing Halo -->
-        <div class="hero-avatar-wrapper">
-          <div class="avatar-glow-ring"></div>
-          <div class="avatar-inner">
-            <img src="assets/hero-avatar.jpg" alt="Shubhransh Gupta — Senior iOS Engineer 3D Character" class="avatar-img" id="heroAvatar">
-          </div>
-        </div>
+<div class="toast" id="toast">Email copied to clipboard</div>
 
-        <!-- Name & Badges -->
-        <div class="hero-meta">
-          <div class="hero-name-label">I'M SHUBHRANSH GUPTA</div>
-          <div class="hero-tags-row">
-            <span>Senior iOS Developer (Primarily)</span>
-            <span class="dot-sep">•</span>
-            <span>5+ Years Experience</span>
-            <span class="dot-sep">•</span>
-            <span>Bengaluru, India</span>
-          </div>
+<script>
+(function(){
+'use strict';
 
-          <!-- Current status pill -->
-          <div class="hero-status-pill">
-            <span class="live-dot"></span>
-            <span>OPEN CONTRIBUTOR · <strong>SEEKING TOUGH TECHNICAL CHALLENGES</strong></span>
-          </div>
+/* =====================================================================
+   DATA — FULL RESUME ACCUMULATED ACROSS 10 LONG CHECKPOINTS (0 → 42.195K)
+===================================================================== */
+const TOTAL_KM = 42.195;
+const TRACK_LEN = 22000;
 
-          <!-- Open source highlight badge -->
-          <div class="hero-oss-pill">
-            <span class="oss-icon">⚡</span>
-            <span>OPEN SOURCE CONTRIBUTOR · <strong>APPLE</strong> · <strong>GOOGLE</strong> · <strong>APPLOVIN</strong> · <strong>MICROSOFT</strong></span>
-          </div>
-        </div>
+const STAGES = [
+  {
+    id:'start', km:0.0, pos:0.015, side:'left', gantry:'START',
+    eyebrow:'Stage 01/10 · Bengaluru, India',
+    title:'Shubhransh Gupta',
+    sub:'Senior iOS Engineer · SDE-2 · Pocket FM',
+    keeper:'Flag Marshal', keeperSign:'GO!', keeperColor:'#D4FF3A', keeperOutfit:'#FF5A1F',
+    body:'A portfolio you race through: 5+ years of high-scale iOS architecture, shipped features for 50M+ users, 7 merged upstream OSS PRs, and side projects built with Saina (schand-k).',
+    stats:[['5+ YRS','iOS Scale'],['99.6%','Crash-Free'],['50M+','Daily Users']],
+    tags:['Swift 6','SwiftUI','UIKit','Concurrency','Swinject'],
+    cta:'Open Full CV Reader',
+    reader:{
+      eyebrow:'Overview · Race Briefing',
+      h1:'SHUBHRANSH GUPTA',
+      lead:'Senior iOS Developer (SDE-2) at Pocket FM. I treat mobile apps as real-time, high-concurrency distributed engines — engineered for millions of daily sessions across consumer audio, fintech, travel, and enterprise banking.',
+      roleTitle:'Senior iOS Engineer',
+      roles:['Bengaluru, India','+91-9108017934','gupta.subhransh@gmail.com','Collab: Saina (schand-k)'],
+      impactNote:'Cumulative production footprint · 2021 – 2026',
+      impact:[
+        ['EXPERIENCE','5+ YRS','Pocket FM · Navi · MakeMyTrip · Nuclei'],
+        ['STABILITY','99.6%','Crash-free sessions raised from 99.4% at Pocket FM'],
+        ['UPSTREAM OSS','7+ PRs','Apple, Google, AppLovin, Fastlane merged']
+      ],
+      chapters:[
+        {
+          num:'01 The Course', title:'Career Summary',
+          paragraphs:[
+            'Since graduating in Computer Science from BNM Institute of Technology (GPA 8.45/10, #1 college-wide on GeeksForGeeks), I have focused on high-scale consumer iOS systems.',
+            'My work spans monetization audio-ad engines at Pocket FM, lifecycle & CoreSpotlight architecture at Navi, cross-pod Unified Flights SDKs at MakeMyTrip, and NPCI-certified UPI banking SDKs at Nuclei.'
+          ]
+        },
+        {
+          num:'02 Crew & Collaboration', title:'Built with Saina',
+          paragraphs:[
+            'Several projects and portfolio experiments were built in collaboration with Saina (schand-k), combining systems engineering depth with bold interactive design thinking.'
+          ],
+          cards:[
+            {tag:'Collaborator', title:'Saina (schand-k)', desc:'Creative & engineering collaborator on interactive web and portfolio projects.', link:'https://github.com/schand-k', linkText:'View GitHub ↗'},
+            {tag:'Download', title:'Official PDF Resume', desc:'One-page print-ready resume updated with Pocket FM, Navi, MakeMyTrip, Nuclei & OSS merges.', link:'assets/resume/Shubhransh-Gupta-Resume.pdf', linkText:'Open PDF ↗'}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    id:'elevation', km:4.5, pos:0.105, side:'right', gantry:'ELEVATION',
+    eyebrow:'Stage 02/10 · Career Graph',
+    title:'5+ Years, One Climb',
+    sub:'2017 BNMIT → 2021 Nuclei → 2024 MMT → 2025 Navi → 2026 Pocket FM',
+    keeper:'Route Engineer', keeperSign:'CLIMB', keeperColor:'#F2F1EC', keeperOutfit:'#38BDF8',
+    body:'Every stop along this circuit raised the scale: from campus #1 coder to regulated banking SDKs, high-conversion travel flows, fintech architecture, and global audio monetization.',
+    stats:[['8.45','BNMIT GPA'],['#1','GFG Campus'],['4','Prod Cos']],
+    tags:['B.E. CS','2017–2026','Pod Lead','Hackathon Win'],
+    cta:'Read Elevation Log',
+    reader:{
+      eyebrow:'Timeline · 2017 – 2026',
+      h1:'ONE LONG CLIMB',
+      lead:'Nine years from Computer Science foundations to leading high-scale iOS systems serving tens of millions of daily listeners, travellers, and fintech customers.',
+      roleTitle:'Career Progression',
+      roles:['Aug 2026: Pocket FM (SDE 2)','May 2025: Navi (SDE 2)','Jan 2024: MakeMyTrip (SSE / SDE-2)','May 2021: Nuclei (SDE-1)'],
+      impactNote:'Key milestones from campus to consumer scale',
+      impact:[
+        ['EDUCATION','8.45/10','B.E. Computer Science · BNMIT (2017–2021)'],
+        ['CAMPUS RANK','#1','GeeksForGeeks College-Wide (2021)'],
+        ['HACKATHONS','2× WIN','Navi Cobalion (2025) & BNMIT (2018)']
+      ],
+      chapters:[
+        {
+          num:'01 Timeline', title:'The Splits',
+          cards:[
+            {tag:'Aug 2026 – Present', title:'Pocket FM · SDE 2', desc:'Stability (99.4% → 99.6%), Profile Revamp v1 & v2, in/mid/post-stream audio ads.'},
+            {tag:'May 2025 – Mar 2026', title:'Navi · SDE 2', desc:'SceneDelegate migration, CoreSpotlight search indexing, Swinject DI, Cobalion LLM.'},
+            {tag:'Jan 2024 – May 2025', title:'MakeMyTrip · SSE', desc:'Zero Cancellation, Free Date Change Insurance, Unified Flights SDK (SPM/CocoaPods).'},
+            {tag:'May 2021 – Dec 2023', title:'Nuclei · SDE-1', desc:'Fund Transfer, Scan & Pay, UPI via NPCI CL Library, CoreData concurrency.'}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    id:'pocketfm', km:9.0, pos:0.21, side:'left', gantry:'POCKET FM',
+    eyebrow:'Stage 03/10 · Aug 2026 – Present',
+    title:'Pocket FM',
+    sub:'SDE 2 · Audio Platform & Monetization',
+    keeper:'Audio Marshal', keeperSign:'99.6%', keeperColor:'#FF5A1F', keeperOutfit:'#D4FF3A',
+    body:'Driving reliability, onboarding conversion, and ad monetization for one of the world’s largest audio series platforms on iOS.',
+    bullets:[
+      'Improved crash-free sessions from 99.4% to 99.6% by fixing critical memory leaks & stability bugs.',
+      'Built Profile Revamp v1 & v2 with smart sign-up nudges, boosting onboarding conversion.',
+      'Integrated in-stream, mid-stream, and post-stream audio ads across shows.'
+    ],
+    stats:[['99.6%','Crash-Free'],['v1 & v2','Profile Rev'],['3 SLOTS','Audio Ads']],
+    tags:['Swift','Memory Profiling','Audio Ads','Conversion'],
+    cta:'Read Case Study',
+    reader:{
+      eyebrow:'Pocket FM · Aug 2026 – Present',
+      h1:'POCKET FM AUDIO ENGINE',
+      lead:'Stability, profile growth, and full-funnel audio ad monetization engineered for millions of daily listening hours on iOS.',
+      roleTitle:'SDE 2 · iOS',
+      roles:['Stability & leak hunting','Profile Revamp v1 & v2','Audio ad lifecycle','Bengaluru, India'],
+      impactNote:'Official production outcomes at Pocket FM',
+      impact:[
+        ['CRASH-FREE','99.6%','Up from 99.4% after fixing critical memory leaks'],
+        ['ONBOARDING','v1 & v2','Profile Revamp with smart sign-up nudges'],
+        ['MONETIZATION','3X FORMATS','In-stream, mid-stream & post-stream audio ads']
+      ],
+      chapters:[
+        {
+          num:'01 The Course', title:'The Challenge',
+          paragraphs:[
+            'Long-running audio playback sessions expose retain cycles, background thread races, and memory pressure that quickly degrade crash-free rates on mid-tier devices.',
+            'At the same time, listeners needed frictionless sign-up prompts and reliable ad insertion without breaking episode continuity.'
+          ]
+        },
+        {
+          num:'02 Race Strategy', title:'How We Tackled It',
+          hmw:[
+            {tone:'volt', text:'How might we eliminate retain cycles in long audio sessions to push crash-free sessions past 99.6%?'},
+            {tone:'dark', text:'How might we nudge guests into signed-in profiles without interrupting playback momentum?'}
+          ]
+        },
+        {
+          num:'03 The Splits', title:'Key Shipped Systems',
+          cards:[
+            {tag:'Split A · Stability', title:'99.4% → 99.6% Crash-Free', desc:'Audited critical memory leaks and concurrency edge cases across high-traffic playback paths.'},
+            {tag:'Split B · Growth', title:'Profile Revamp v1 & v2', desc:'Built redesigned profile surfaces with contextual sign-up nudges improving user onboarding conversion.'},
+            {tag:'Split C · Revenue', title:'Audio Ad Formats', desc:'Integrated in-stream, mid-stream, and post-stream audio ads seamlessly across shows.'}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    id:'navi', km:14.0, pos:0.32, side:'right', gantry:'NAVI FINTECH',
+    eyebrow:'Stage 04/10 · May 2025 – Mar 2026',
+    title:'Navi',
+    sub:'SDE 2 · Architecture & Search Indexing',
+    keeper:'Tech Architect', keeperSign:'DI+UI', keeperColor:'#D4FF3A', keeperOutfit:'#22C55E',
+    body:'Re-architected core app lifecycle, system-level discovery, and dependency injection across high-scale fintech flows — plus won the Navi 2025 Hackathon.',
+    bullets:[
+      'Migrated legacy lifecycle to SceneDelegate architecture for startup reliability & scale.',
+      'Integrated CoreSpotlight search indexing for fast deep-linking & content discovery.',
+      'Implemented Swinject dependency injection to boost modularity & unit testability.'
+    ],
+    stats:[['SCENE','Lifecycle'],['DI','Swinject'],['WINNER','Navi Hack']],
+    tags:['SceneDelegate','CoreSpotlight','Swinject','Swift','LLM'],
+    cta:'Read Case Study',
+    reader:{
+      eyebrow:'Navi · May 2025 – Mar 2026',
+      h1:'NAVI ARCHITECTURE',
+      lead:'Modernizing a high-scale fintech iOS app from the inside out: SceneDelegate lifecycle, CoreSpotlight discovery, Swinject DI, and an award-winning regulatory LLM platform.',
+      roleTitle:'SDE 2 · iOS',
+      roles:['SceneDelegate migration','CoreSpotlight indexing','Swinject DI rollout','Hackathon winner (Cobalion)'],
+      impactNote:'Architectural & innovation milestones at Navi',
+      impact:[
+        ['LIFECYCLE','SCENE','Migrated off legacy AppDelegate architecture'],
+        ['DISCOVERY','SPOTLIGHT','Deep-linking via iOS CoreSpotlight indexing'],
+        ['INNOVATION','#1 AWARD','Best Innovative Project · Navi 2025 (Cobalion)']
+      ],
+      chapters:[
+        {
+          num:'01 The Splits', title:'Engineering Deliverables',
+          cards:[
+            {tag:'Split A · Lifecycle', title:'SceneDelegate Migration', desc:'Decoupled window and session management to improve scalability and cold-start reliability.'},
+            {tag:'Split B · Discovery', title:'CoreSpotlight Search', desc:'Indexed key app entities directly into iOS system search for instant deep-linking.'},
+            {tag:'Split C · Testability', title:'Swinject DI', desc:'Introduced clean dependency graphs across feature modules for isolated unit testing.'},
+            {tag:'Split D · Hackathon', title:'Cobalion (Winner 2025)', desc:'LLM platform scraping NPCI/SEBI regulatory circulars and alerting compliance gaps.'}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    id:'makemytrip', km:19.5, pos:0.435, side:'left', gantry:'MAKEMYTRIP',
+    eyebrow:'Stage 05/10 · Jan 2024 – May 2025',
+    title:'MakeMyTrip',
+    sub:'Senior Software Engineer (SDE-2) · Flights',
+    keeper:'Flight Marshal', keeperSign:'SDK', keeperColor:'#F2F1EC', keeperOutfit:'#EF4444',
+    body:'Shipped high-converting SwiftUI booking protections and built the Unified Flights SDK distributed via both SPM and CocoaPods.',
+    bullets:[
+      'Shipped Zero Cancellation, Free Date Change Insurance & Sort/Filter in SwiftUI.',
+      'Built Unified Flights SDK using SPM & CocoaPods to accelerate cross-team integration.',
+      'Led an iOS pod and ran Swift best-practice sessions across engineering.'
+    ],
+    stats:[['SWIFTUI','Flights UI'],['SDK','SPM + Pods'],['LEAD','iOS Pod']],
+    tags:['SwiftUI','SPM','CocoaPods','Combine','Pod Lead'],
+    cta:'Read Case Study',
+    reader:{
+      eyebrow:'MakeMyTrip · Jan 2024 – May 2025',
+      h1:'UNIFIED FLIGHTS SDK',
+      lead:'High-conversion travel insurance flows in SwiftUI paired with a dual-packaged SDK shared across teams.',
+      roleTitle:'Senior Software Engineer',
+      roles:['SwiftUI booking features','Unified Flights SDK','Pod leadership','Swift mentorship'],
+      impactNote:'Consumer travel platform scale · Bengaluru',
+      impact:[
+        ['PACKAGING','SPM+PODS','Dual distribution for Unified Flights SDK'],
+        ['FEATURES','3 MAJOR','Zero Cancellation, Date Change & Sort/Filter'],
+        ['LEADERSHIP','POD LEAD','Mentored team with Swift best-practice sessions']
+      ],
+      chapters:[
+        {
+          num:'01 The Splits', title:'Key Deliverables',
+          cards:[
+            {tag:'Split A · Revenue', title:'Zero Cancellation & Insurance', desc:'Built Zero Cancellation and Free Date Change Insurance UI and state machines in SwiftUI.'},
+            {tag:'Split B · UX', title:'Sort & Filter', desc:'Responsive multi-facet flight filtering engineered for snappy state updates.'},
+            {tag:'Split C · Platform', title:'Unified Flights SDK', desc:'Modularized flight capabilities into a clean SDK shipped via both SPM and CocoaPods.'}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    id:'nuclei', km:24.5, pos:0.545, side:'right', gantry:'NUCLEI BANK',
+    eyebrow:'Stage 06/10 · May 2021 – Dec 2023',
+    title:'Nuclei',
+    sub:'iOS Developer (SDE-1) · Banking SDKs',
+    keeper:'Vault Keeper', keeperSign:'UPI OK', keeperColor:'#D4FF3A', keeperOutfit:'#A855F7',
+    body:'Built regulated core banking SDK modules embedded inside tier-1 bank apps, from NPCI UPI certification to CoreData concurrency.',
+    bullets:[
+      'Delivered Fund Transfer, Scan & Pay, and customer Onboarding banking flows.',
+      'Integrated UPI via NPCI CL Library and passed strict regulatory certification.',
+      'Optimized CoreData migrations and background context concurrency.'
+    ],
+    stats:[['NPCI','UPI Cert'],['2.5 YRS','Banking'],['CORE','CoreData']],
+    tags:['Swift','NPCI CL','UPI','CoreData','Security'],
+    cta:'Read Case Study',
+    reader:{
+      eyebrow:'Nuclei · May 2021 – Dec 2023',
+      h1:'REGULATED BANKING SDKS',
+      lead:'Mission-critical payments, onboarding, and NPCI-certified UPI infrastructure shipped into enterprise banking applications.',
+      roleTitle:'iOS Developer (SDE-1)',
+      roles:['Fund Transfer & Scan/Pay','NPCI CL UPI certification','CoreData migrations','Offline sync & safety'],
+      impactNote:'Enterprise banking reliability & compliance',
+      impact:[
+        ['COMPLIANCE','NPCI CL','Passed full UPI regulatory certification'],
+        ['MODULES','3 CORE','Fund Transfer, Scan & Pay, Onboarding'],
+        ['STORAGE','COREDATA','Optimized migrations & background concurrency']
+      ],
+      chapters:[
+        {
+          num:'01 The Splits', title:'Banking Capabilities',
+          cards:[
+            {tag:'Split A · Payments', title:'Fund Transfer & Scan/Pay', desc:'Delivered fast, reliable payment journeys built for tier-1 banking partners.'},
+            {tag:'Split B · Compliance', title:'NPCI Common Library', desc:'Integrated national UPI Common Library and cleared strict security audits.'},
+            {tag:'Split C · Data', title:'CoreData Concurrency', desc:'Eliminated migration stalls and race conditions with structured background contexts.'}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    id:'skills', km:29.0, pos:0.65, side:'left', gantry:'PIT LANE',
+    eyebrow:'Stage 07/10 · Technical Arsenal',
+    title:'Skills Pit Stop',
+    sub:'Languages · Tools · Architecture',
+    keeper:'Pit Crew Chief', keeperSign:'SPEC', keeperColor:'#FF5A1F', keeperOutfit:'#F59E0B',
+    body:'Full-stack Apple-ecosystem engineering kit — modern Swift concurrency, UIKit & SwiftUI mastery, modular DI architectures, and CI/CD shipping pipelines.',
+    tags:['Swift','SwiftUI','UIKit','Combine','Concurrency','Observable','CoreData','CoreSpotlight','APNS','Fastlane','Swinject','SPM'],
+    stats:[['9+','Frameworks'],['10+','Dev Tools'],['8','Arch Patterns']],
+    cta:'Inspect Full Stack',
+    reader:{
+      eyebrow:'Pit Stop · Technical Specifications',
+      h1:'TECHNICAL SKILLS',
+      lead:'Battle-tested languages, Apple frameworks, release tooling, and architectural patterns from five years of shipping production iOS software.',
+      roleTitle:'Core Stack',
+      roles:['Primary: Swift & SwiftUI','Legacy & Perf: UIKit & CoreData','CI/CD: Fastlane & TestFlight','Analytics: CleverTap'],
+      impactNote:'Grouped directly from official resume',
+      impact:[
+        ['LANGUAGES','9 KEYS','Swift, SwiftUI, UIKit, Combine, Concurrency...'],
+        ['TOOLING','10 KEYS','Xcode, Git, App Store Connect, Fastlane...'],
+        ['ARCH','8 KEYS','MVVM, VIPER, MVP, MVC, Swinject, SPM...']
+      ],
+      chapters:[
+        {
+          num:'01 Languages & Frameworks', title:'Core Platform',
+          cards:[
+            {tag:'Core', title:'Swift · SwiftUI · UIKit', desc:'Production mastery across modern declarative UI and high-performance UIKit.'},
+            {tag:'Reactive & Async', title:'Combine · Concurrency · Observable', desc:'Safe async flows, actors, structured tasks, and reactive state binding.'},
+            {tag:'System APIs', title:'CoreData · CoreSpotlight · APNS', desc:'Local persistence, system search indexing, and push notification pipelines.'}
+          ]
+        },
+        {
+          num:'02 Tools & Architecture', title:'Shipping & Structure',
+          cards:[
+            {tag:'Tools', title:'Xcode · Git · GitHub · Bitbucket · Jira', desc:'End-to-end engineering workflow, PR reviews via Gerrit, and issue tracking.'},
+            {tag:'Release', title:'App Store Connect · TestFlight · Fastlane · CleverTap', desc:'Automated signing, staged rollouts, crash monitoring, and funnel analytics.'},
+            {tag:'Architecture', title:'MVVM · VIPER · MVP · MVC · Swinject · SPM · CocoaPods · CI/CD', desc:'Modular, testable architectures scaled across multi-pod teams.'}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    id:'opensource', km:33.5, pos:0.76, side:'right', gantry:'OPEN SOURCE',
+    eyebrow:'Stage 08/10 · 2025 – Present · Upstream',
+    title:'Merged Upstream',
+    sub:'Apple · Google · AppLovin · Fastlane',
+    keeper:'Git Marshal', keeperSign:'MERGED', keeperColor:'#22C55E', keeperOutfit:'#10B981',
+    body:'7 merged pull requests across flagship open-source repositories — from Apple’s Swift toolchain and MLX GPU framework to Google security scanning and Fastlane.',
+    bullets:[
+      'Apple: swift-argument-parser #961, swift-protobuf #2159, swift-openapi-runtime #214, mlx-swift #467',
+      'Ecosystem: AppLovin/AxonCache #57, google/osv-scanner #3049, fastlane #30169'
+    ],
+    stats:[['4 PRs','Apple'],['3 PRs','Eco/Sec'],['MERGED','100%']],
+    tags:['Apple OSS','MLX-Swift','OSV-Scanner','Fastlane','C++20'],
+    cta:'Inspect All 7 PRs',
+    reader:{
+      eyebrow:'Open Source Collaborations · 2025 – Present',
+      h1:'UPSTREAM MERGES',
+      lead:'Real fixes merged directly into foundational repositories relied on by millions of Swift, iOS, and security engineers worldwide.',
+      roleTitle:'Upstream Contributor',
+      roles:['Apple & Swift Ecosystem','AppLovin AxonCache','Google osv-scanner','Fastlane sigh'],
+      impactNote:'All pull requests merged upstream',
+      impact:[
+        ['APPLE & SWIFT','4 PRs','argument-parser, protobuf, openapi, mlx-swift'],
+        ['SECURITY & CI','2 PRs','google/osv-scanner #3049 & fastlane #30169'],
+        ['SYSTEMS C++','1 PR','AppLovin/AxonCache #57 atomic_store fix']
+      ],
+      chapters:[
+        {
+          num:'01 Apple & Swift Ecosystem', title:'4 Merged PRs',
+          cards:[
+            {tag:'#961 · Merged', title:'apple/swift-argument-parser', desc:'Fixed CLI flag parsing edge case in Apple’s official argument parsing framework.', link:'https://github.com/apple/swift-argument-parser/pull/961', linkText:'View PR ↗'},
+            {tag:'#2159 · Merged', title:'apple/swift-protobuf', desc:'Added useDeterministicOrdering support to Swift Protobuf serialization.', link:'https://github.com/apple/swift-protobuf/pull/2159', linkText:'View PR ↗'},
+            {tag:'#214 · Merged', title:'apple/swift-openapi-runtime', desc:'Fixed setters edge case in Swift OpenAPI runtime.', link:'https://github.com/apple/swift-openapi-runtime/pull/214', linkText:'View PR ↗'},
+            {tag:'#467 · Merged', title:'ml-explore/mlx-swift', desc:'Fixed GPU padding bug in Apple Silicon MLX-Swift framework.', link:'https://github.com/ml-explore/mlx-swift/pull/467', linkText:'View PR ↗'}
+          ]
+        },
+        {
+          num:'02 AppLovin, Google & Fastlane', title:'3 Merged PRs',
+          cards:[
+            {tag:'#57 · Merged', title:'AppLovin/AxonCache', desc:'Resolved C++20 atomic_store deprecation on shared_ptr in AxonCache engine.', link:'https://github.com/AppLovin/AxonCache/pull/57', linkText:'View PR ↗'},
+            {tag:'#3049 · Merged', title:'google/osv-scanner', desc:'Merged HTML filter fix into Google’s open-source vulnerability scanner.', link:'https://github.com/google/osv-scanner/pull/3049', linkText:'View PR ↗'},
+            {tag:'#30169 · Merged', title:'fastlane/fastlane (sigh)', desc:'Merged iOS signing fix into Fastlane’s sigh provisioning tool.', link:'https://github.com/fastlane/fastlane/pull/30169', linkText:'View PR ↗'}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    id:'projects', km:38.0, pos:0.87, side:'left', gantry:'PROJECTS + CREW',
+    eyebrow:'Stage 09/10 · Side Builds & Collab',
+    title:'Speed Work & Crew',
+    sub:'5 Products · Collaborating with Saina (schand-k)',
+    keeper:'Shubhransh & Saina', keeperSign:'TEAM', keeperColor:'#D4FF3A', keeperOutfit:'#EC4899',
+    dualKeeper:true,
+    body:'Developer tools built for macOS, AI agent monitoring, compliance LLMs, and hackathons — plus ongoing creative collaboration with Saina (schand-k).',
+    bullets:[
+      'ShubhranshProxy · Native macOS HTTP(S) proxy with SSL decrypt & HAR export.',
+      'MirrorLock · Menu bar app mirroring live AI agent runs with Touch ID lock.',
+      'JSONLens · Privacy-first JSON diff, validate & node graph playground.'
+    ],
+    stats:[['5','Projects'],['macOS','Native'],['2×','Hack Wins']],
+    tags:['ShubhranshProxy','MirrorLock','JSONLens','Cobalion','POGO','schand-k'],
+    cta:'Explore Projects',
+    reader:{
+      eyebrow:'Projects & Collaboration',
+      h1:'BUILT TO SHIP',
+      lead:'From native macOS developer utilities written in Swift to hackathon-winning LLM compliance platforms — built solo and alongside Saina (schand-k).',
+      roleTitle:'Creator & Collaborator',
+      roles:['macOS & Swift tooling','AI & LLM platforms','Hackathon wins (2022, 2025)','Collab: Saina (schand-k)'],
+      impactNote:'Personal, open-source & hackathon portfolio',
+      impact:[
+        ['MACOS APPS','3 APPS','ShubhranshProxy, MirrorLock & JSONLens'],
+        ['HACKATHONS','2 WINS','Cobalion (Navi 2025) & POGO (Nuclei 2022)'],
+        ['COLLAB','SCHAND-K','Special thanks to Saina for project help']
+      ],
+      chapters:[
+        {
+          num:'01 Featured Builds', title:'5 Projects',
+          cards:[
+            {tag:'macOS · Swift', title:'ShubhranshProxy', desc:'Native macOS HTTP(S) proxy in Swift with SSL decrypt, Map Local & HAR export.', link:'https://shubhransh-gupta.github.io/ShubhranshProxy/', linkText:'Open Site ↗'},
+            {tag:'macOS · Menu Bar', title:'MirrorLock', desc:'Native macOS menu bar app mirroring live AI agent runs with Touch ID input lock.', link:'https://github.com/shubhransh-gupta/mirrorlock', linkText:'View Repo ↗'},
+            {tag:'macOS · Privacy-First', title:'JSONLens', desc:'JSON playground to format, validate, diff, and visualize interactive node graphs.', link:'https://shubhransh-gupta.github.io/jsonlens/', linkText:'Open Site ↗'},
+            {tag:'Navi 2025 Winner', title:'Cobalion', desc:'LLM platform scraping NPCI/SEBI circulars and alerting compliance gaps.'},
+            {tag:'Nuclei 2022', title:'POGO', desc:'Gift voucher and reward recharge platform built with Swift, Python, and MySQL.'},
+            {tag:'Collaborator', title:'Saina (schand-k)', desc:'Collaborated across portfolio & project design/engineering workflows.', link:'https://github.com/schand-k', linkText:'GitHub ↗'}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    id:'finish', km:42.195, pos:0.975, side:'right', gantry:'FINISH', volt:true,
+    eyebrow:'Stage 10/10 · Finisher 42.195K',
+    title:'You Made It. Let’s Build Next.',
+    sub:'gupta.subhransh@gmail.com · +91-9108017934',
+    keeper:'Trophy Keeper', keeperSign:'WIN!', keeperColor:'#D4FF3A', keeperOutfit:'#D4FF3A',
+    body:'Thanks for racing through my career! Ready to talk Swift 6, high-scale iOS architecture, open source, or the next ambitious product.',
+    stats:[['42.195','KM Done'],['8.45','BNMIT GPA'],['2026','Race Day']],
+    tags:['Bengaluru','Remote OK','SDE-2','iOS'],
+    cta:'Copy Email',
+    copyEmail:true,
+    reader:{
+      eyebrow:'Finish Line · Contact & Credits',
+      h1:'LET’S RUN THE NEXT ONE',
+      lead:'Open to great engineering conversations, iOS architecture challenges, and collaborative builds.',
+      roleTitle:'Direct Contact',
+      roles:['gupta.subhransh@gmail.com','+91-9108017934','Bengaluru, India','Collab: Saina (schand-k)'],
+      impactNote:'Education & final split',
+      impact:[
+        ['DEGREE','B.E. CS','BNM Institute of Technology · GPA 8.45/10'],
+        ['HONORS','#1 GFG','College-level #1 (2021) · Summer Champ (2018)'],
+        ['RESUME','PDF','Ready for download below']
+      ],
+      chapters:[
+        {
+          num:'01 Connect', title:'Channels & Links',
+          cards:[
+            {tag:'Email', title:'gupta.subhransh@gmail.com', desc:'Fastest way to reach me for roles, consulting, or collaborations.', link:'mailto:gupta.subhransh@gmail.com', linkText:'Send Email ↗'},
+            {tag:'GitHub', title:'@shubhransh-gupta', desc:'Open source PRs, macOS tools, and engineering experiments.', link:'https://github.com/shubhransh-gupta', linkText:'Open GitHub ↗'},
+            {tag:'LinkedIn', title:'Shubhransh Gupta', desc:'Career timeline, recommendations, and messages.', link:'https://www.linkedin.com/in/shubhransh-gupta/', linkText:'Open LinkedIn ↗'},
+            {tag:'Collaborator', title:'Saina (@schand-k)', desc:'Valued collaborator who helped across projects and portfolio inspiration.', link:'https://github.com/schand-k', linkText:'Open GitHub ↗'}
+          ]
+        }
+      ]
+    }
+  }
+];
 
-        <!-- Scroll down indicator -->
-        <div class="scroll-down-wrap">
-          <span class="scroll-down-text">SCROLL DOWN</span>
-          <div class="scroll-down-line">
-            <span class="scroll-down-dot"></span>
-          </div>
-        </div>
+/* =====================================================================
+   DOM REFERENCES
+===================================================================== */
+const canvas = document.getElementById('race-canvas');
+const ctx = canvas.getContext('2d');
+const gateEl = document.getElementById('gate');
+const billboardEl = document.getElementById('billboard');
+const keeperPrompt = document.getElementById('keeper-prompt');
+const keeperText = document.getElementById('keeper-text');
+const progressFill = document.getElementById('progress-fill');
+const miniProgress = document.getElementById('mini-progress');
+const miniDot = document.getElementById('mini-dot');
+const hudStage = document.getElementById('hud-stage');
+const hudKm = document.getElementById('hud-km');
+const hudPace = document.getElementById('hud-pace');
+const hudTime = document.getElementById('hud-time');
+const hudScore = document.getElementById('hud-score');
+const soundToggle = document.getElementById('sound-toggle');
+const mapToggle = document.getElementById('map-toggle');
+const drawerBackdrop = document.getElementById('drawer-backdrop');
+const mapDrawer = document.getElementById('map-drawer');
+const drawerClose = document.getElementById('drawer-close');
+const courseList = document.getElementById('course-list');
+const readerEl = document.getElementById('reader');
+const readerInner = document.getElementById('reader-inner');
+const readerBack = document.getElementById('reader-back');
+const readerNext = document.getElementById('reader-next');
+const toastEl = document.getElementById('toast');
+
+/* =====================================================================
+   AUDIO (SYNTHESIZED WEB AUDIO — ZERO EXTERNAL FILES)
+===================================================================== */
+let audioCtx = null;
+let soundOn = false;
+let engineOsc = null, engineGain = null;
+
+function initAudio(){
+  if (audioCtx) return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AC();
+    engineOsc = audioCtx.createOscillator();
+    engineGain = audioCtx.createGain();
+    engineOsc.type = 'sawtooth';
+    engineOsc.frequency.value = 52;
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = 180;
+    engineGain.gain.value = 0;
+    engineOsc.connect(filter);
+    filter.connect(engineGain);
+    engineGain.connect(audioCtx.destination);
+    engineOsc.start();
+  } catch(e){}
+}
+function playChime(freq=660, dur=0.14){
+  if (!soundOn || !audioCtx) return;
+  try {
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(freq*1.45, audioCtx.currentTime + dur);
+    g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + dur);
+  } catch(e){}
+}
+function setSound(on){
+  soundOn = on;
+  if (on){
+    initAudio();
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    soundToggle.textContent = 'Sound On';
+    soundToggle.classList.add('sound-on');
+  } else {
+    if (engineGain && audioCtx) engineGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.08);
+    soundToggle.textContent = 'Sound Off';
+    soundToggle.classList.remove('sound-on');
+  }
+}
+soundToggle.addEventListener('click', () => setSound(!soundOn));
+
+/* =====================================================================
+   GAME STATE
+===================================================================== */
+let started = false;
+let readerOpen = false;
+let drawerOpen = false;
+let progress = 0;
+let targetScroll = 0;
+let speed = 0;
+let laneX = 0;
+let laneVel = 0;
+let score = 0;
+let startTime = 0;
+let activeStageIdx = 0;
+let lastRenderedStage = -1;
+let keys = { up:false, down:false, left:false, right:false, boost:false };
+
+const ORBS = [];
+for (let i = 0; i < 48; i++){
+  ORBS.push({
+    p: 0.04 + (i / 48) * 0.90,
+    lane: Math.sin(i * 1.9) * 0.72,
+    got: false
+  });
+}
+
+const STARS = [];
+for (let i = 0; i < 140; i++){
+  STARS.push({ x: Math.random(), y: Math.random() * 0.44, r: 0.6 + Math.random()*1.5, a: 0.25 + Math.random()*0.75 });
+}
+
+const CONFETTI = [];
+for (let i = 0; i < 90; i++){
+  CONFETTI.push({
+    x: Math.random(), y: Math.random(), vy: 0.2 + Math.random()*0.35,
+    vx: (Math.random()-0.5)*0.12, sz: 4 + Math.random()*6,
+    col: i % 3 === 0 ? '#D4FF3A' : i % 3 === 1 ? '#FF5A1F' : '#F2F1EC',
+    rot: Math.random()*Math.PI*2
+  });
+}
+
+function curveAt(worldP){
+  return Math.sin(worldP * Math.PI * 6.5) * 0.7 + Math.sin(worldP * Math.PI * 13 + 1.2) * 0.3;
+}
+
+/* =====================================================================
+   BILLBOARD & READER UI
+===================================================================== */
+function buildBillboard(idx){
+  const st = STAGES[idx];
+  if (!st) return;
+  billboardEl.className = 'billboard visible' + (st.side === 'right' ? ' right' : '') + (st.volt ? ' volt-theme' : '');
+  const bulletsHtml = st.bullets ? `<ul class="bb-bullets">${st.bullets.map(b => `<li>${b}</li>`).join('')}</ul>` : '';
+  const statsHtml = st.stats ? `<div class="bb-stats">${st.stats.map(([v,l]) => `<div class="bb-stat"><div class="bb-stat-val">${v}</div><div class="bb-stat-lbl">${l}</div></div>`).join('')}</div>` : '';
+  const tagsHtml = st.tags ? `<div class="bb-tags">${st.tags.map(t => `<span class="bb-tag">${t}</span>`).join('')}</div>` : '';
+  const extraBtn = st.copyEmail
+    ? `<a class="bb-ghost" href="assets/resume/Shubhransh-Gupta-Resume.pdf" target="_blank" rel="noopener">PDF ↗</a><button class="bb-ghost" type="button" id="bb-open-reader">Dossier</button>`
+    : (idx < STAGES.length - 1 ? `<button class="bb-ghost" type="button" id="bb-next-stage">Next →</button>` : '');
+
+  billboardEl.innerHTML = `
+    <div class="bb-top">
+      <span class="bb-eyebrow">${st.eyebrow}</span>
+      <span class="bb-km">${st.km.toFixed(st.km === 42.195 ? 3 : 1)} KM</span>
+    </div>
+    <h2 class="bb-title">${st.title}</h2>
+    <div class="bb-sub">${st.sub}</div>
+    <p class="bb-body">${st.body}</p>
+    ${bulletsHtml}
+    ${statsHtml}
+    ${tagsHtml}
+    <div class="bb-actions">
+      <button class="bb-cta" type="button" id="bb-primary-btn">${st.cta} →</button>
+      ${extraBtn}
+      <span class="bb-hint">[E] Read</span>
+    </div>
+  `;
+
+  const pBtn = document.getElementById('bb-primary-btn');
+  if (st.copyEmail){
+    pBtn.addEventListener('click', copyEmail);
+    const dBtn = document.getElementById('bb-open-reader');
+    if (dBtn) dBtn.addEventListener('click', () => openReader(idx));
+  } else {
+    pBtn.addEventListener('click', () => openReader(idx));
+  }
+  const nBtn = document.getElementById('bb-next-stage');
+  if (nBtn) nBtn.addEventListener('click', () => jumpToStage(idx + 1));
+}
+
+function copyEmail(){
+  navigator.clipboard.writeText('gupta.subhransh@gmail.com').then(() => {
+    toastEl.classList.add('show');
+    playChime(880, 0.16);
+    setTimeout(() => toastEl.classList.remove('show'), 2200);
+  }).catch(() => {
+    window.location.href = 'mailto:gupta.subhransh@gmail.com';
+  });
+}
+
+function openReader(idx){
+  const st = STAGES[idx];
+  if (!st || !st.reader) return;
+  readerOpen = true;
+  const r = st.reader;
+  const impactHtml = r.impact ? `
+    <div class="impact-card">
+      <div class="impact-head">
+        <span class="impact-eyebrow">Official Result</span>
+        <span class="impact-note">${r.impactNote || ''}</span>
       </div>
-    </section>
-
-    <!-- SECTION 01: SELECTED WORKS -->
-    <section class="section-block" id="works">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-tag">◦ 01 ◦ SELECTED WORKS</div>
-          <div class="section-title-row">
-            <h2 class="section-heading">
-              Engineering in <span class="serif-accent">action.</span>
-            </h2>
-            <p class="section-subtext">
-              Anti-gridlock transit routing, 3D WebGL physics simulations, and native macOS developer utilities built for production precision.
-            </p>
+      <div class="impact-grid">
+        ${r.impact.map(([lbl,val,sub]) => `
+          <div class="impact-tile">
+            <div class="impact-tile-lbl">${lbl}</div>
+            <div class="impact-tile-val">${val}</div>
+            <div class="impact-tile-sub">${sub}</div>
           </div>
-        </div>
-
-        <!-- Works Grid -->
-        <div class="works-grid">
-
-          <!-- Card 1: RebelRoutes India -->
-          <article class="work-card" data-case-card="true">
-            <div class="work-card-inner">
-              <div class="work-card-visual bg-transit">
-                <div class="visual-glow"></div>
-                <div class="visual-mockup transit-mockup">
-                  <div class="mockup-header">
-                    <span class="traffic-dot red"></span>
-                    <span class="traffic-dot yellow"></span>
-                    <span class="traffic-dot green"></span>
-                    <span class="mockup-title">RebelRoutes India · Anti-Gridlock Transit</span>
-                  </div>
-                  <div class="transit-mockup-body">
-                    <div class="route-compare-row">
-                      <div class="route-box">
-                        <div class="route-label">ORR HIGHWAY (GRIDLOCK)</div>
-                        <div class="route-time red-text">84 mins</div>
-                        <div class="route-bar"><div class="fill-red" style="width: 100%;"></div></div>
-                      </div>
-                      <div class="route-vs">VS</div>
-                      <div class="route-box">
-                        <div class="route-label">REBEL MULTIMODAL ROUTE</div>
-                        <div class="route-time green-text">24 mins <span class="time-saved">(-60m)</span></div>
-                        <div class="route-bar"><div class="fill-green" style="width: 32%;"></div></div>
-                      </div>
-                    </div>
-                    <div class="transit-steps-pane">
-                      <div class="transit-step"><span class="step-icon">🚶</span> Walk to Tech Park Back Gate</div>
-                      <div class="transit-step"><span class="step-icon">🚆</span> Suburban Rail Bypass (0 Traffic)</div>
-                      <div class="transit-step active"><span class="step-icon">⚡</span> Silk Board Skybridge Link</div>
-                    </div>
-                    <div class="transit-status-badge">
-                      <span class="pulse-green"></span> FASTAPI BACKEND · VITE/REACT ON VERCEL
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="work-card-content">
-                <div class="card-meta-top">
-                  <span class="work-index">01</span>
-                  <span class="work-year">2026 · TRANSIT ENGINE &amp; API</span>
-                </div>
-                <h3 class="work-headline">
-                  RebelRoutes India (Rebel Roots) — Multimodal Transit Engine
-                </h3>
-                <div class="work-pills">
-                  <span class="pill">FastAPI (Python)</span>
-                  <span class="pill">Vite / React</span>
-                  <span class="pill">Vercel Hosted</span>
-                  <span class="pill">Render Backend</span>
-                  <span class="pill">Multimodal Routing</span>
-                </div>
-                <p class="work-desc">
-                  An anti-gridlock transit engine engineered for Indian commuters. Combines walking bypasses with suburban rail, metro skybridges, and tech-park back gates to circumvent Silk Board, Hinjawadi, and Western Express Highway bottlenecks. Features high-concurrency FastAPI routing algorithms and interactive Vite/React UI hosted across Vercel and Render.
-                </p>
-                <div class="work-actions">
-                  <a href="https://rebelroutes-india.vercel.app/" target="_blank" rel="noopener" class="btn-work-primary">
-                    <span>Launch Live App</span>
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                  </a>
-                  <a href="https://rebelroutes-india.vercel.app/docs" target="_blank" rel="noopener" class="btn-work-secondary">
-                    <span>API Docs</span>
-                  </a>
-                  <a href="https://github.com/shubhransh-gupta/rebelroutes-india" target="_blank" rel="noopener" class="btn-work-secondary">
-                    <span>GitHub</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 2: Courier City -->
-          <article class="work-card" data-case-card="true">
-            <div class="work-card-inner">
-              <div class="work-card-visual bg-game">
-                <div class="visual-glow"></div>
-                <div class="visual-mockup game-mockup">
-                  <div class="mockup-header">
-                    <span class="traffic-dot red"></span>
-                    <span class="traffic-dot yellow"></span>
-                    <span class="traffic-dot green"></span>
-                    <span class="mockup-title">Courier City · 3D WebGL Simulation</span>
-                  </div>
-                  <div class="game-mockup-body">
-                    <div class="game-viewport-hud">
-                      <div class="hud-top-row">
-                        <span class="hud-tag">THREE.JS + CANNON-ES</span>
-                        <span class="hud-tag hud-fps">60 FPS</span>
-                      </div>
-                      <div class="wireframe-city-grid">
-                        <div class="city-vehicle-marker">🚗 <span>DELIVERY ACTIVE</span></div>
-                        <div class="city-waypoint">📍 SILK BOARD INTERCHANGE</div>
-                      </div>
-                      <div class="hud-bottom-row">
-                        <span>3,600+ LINES CODE</span>
-                        <span>ZERO ASSET DOWNLOADS</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="work-card-content">
-                <div class="card-meta-top">
-                  <span class="work-index">02</span>
-                  <span class="work-year">2026 · 3D WEBGL &amp; PHYSICS ENGINE</span>
-                </div>
-                <h3 class="work-headline">
-                  Courier City — 3D Open World Browser Game &amp; Simulation
-                </h3>
-                <div class="work-pills">
-                  <span class="pill">Three.js</span>
-                  <span class="pill">Cannon-ES Physics</span>
-                  <span class="pill">WebGL</span>
-                  <span class="pill">Procedural Generation</span>
-                  <span class="pill">Zero Asset Download</span>
-                </div>
-                <p class="work-desc">
-                  A GTA-style 3D open-world simulation engine running natively in the browser at 60 FPS. Implements rigid-body vehicle dynamics, aerial flight physics, and procedural street grid generation across 3,600+ lines of raw JavaScript with zero external 3D models or textures downloaded.
-                </p>
-                <div class="work-actions">
-                  <a href="https://shubhransh-gupta.github.io/courier-city/" target="_blank" rel="noopener" class="btn-work-primary">
-                    <span>Play Live Game</span>
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                  </a>
-                  <a href="https://github.com/shubhransh-gupta/courier-city" target="_blank" rel="noopener" class="btn-work-secondary">
-                    <span>GitHub</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 3: ShubhranshProxy -->
-          <article class="work-card" data-case-card="true">
-            <div class="work-card-inner">
-              <div class="work-card-visual bg-proxy">
-                <div class="visual-glow"></div>
-                <div class="visual-mockup">
-                  <div class="mockup-header">
-                    <span class="traffic-dot red"></span>
-                    <span class="traffic-dot yellow"></span>
-                    <span class="traffic-dot green"></span>
-                    <span class="mockup-title">ShubhranshProxy · Swift 6.0</span>
-                  </div>
-                  <div class="mockup-body">
-                    <div class="proxy-sidebar">
-                      <span class="mono-badge">API SESSIONS</span>
-                      <div class="mock-tree-node active"><span>GET</span> /v2/store/products</div>
-                      <div class="mock-tree-node"><span>POST</span> /v2/auth/verify-otp</div>
-                      <div class="mock-tree-node"><span>GET</span> /v1/config/remote</div>
-                    </div>
-                    <div class="proxy-main">
-                      <div class="proxy-stat-tag">SSL DECRYPTED · 200 OK</div>
-                      <div class="proxy-payload-preview">
-                        <code>{ "status": "success", "coins": 450, "hang_free": true }</code>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="work-card-content">
-                <div class="card-meta-top">
-                  <span class="work-index">03</span>
-                  <span class="work-year">2026 · FLAGSHIP OSS</span>
-                </div>
-                <h3 class="work-headline">
-                  ShubhranshProxy — Native macOS HTTP(S) Debugging Proxy
-                </h3>
-                <div class="work-pills">
-                  <span class="pill">Swift 6.0</span>
-                  <span class="pill">macOS Native</span>
-                  <span class="pill">SSL Decryption</span>
-                  <span class="pill">Map Local</span>
-                  <span class="pill">HAR Export</span>
-                </div>
-                <p class="work-desc">
-                  Engineered a native macOS proxy engine from scratch in pure Swift. Features intelligent domain grouping, selective SSL decryption, zero-config mobile traffic capture on the same Wi-Fi, mock breakpoint rewrites, and full HAR export — completely free and open source.
-                </p>
-                <div class="work-actions">
-                  <a href="https://shubhransh-gupta.github.io/ShubhranshProxy/" target="_blank" rel="noopener" class="btn-work-primary">
-                    <span>Explore Website</span>
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                  </a>
-                  <a href="https://github.com/shubhransh-gupta/ShubhranshProxy" target="_blank" rel="noopener" class="btn-work-secondary">
-                    <span>GitHub</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 4: JSONLens -->
-          <article class="work-card" data-case-card="true">
-            <div class="work-card-inner">
-              <div class="work-card-visual bg-json">
-                <div class="visual-glow"></div>
-                <div class="visual-mockup json-mockup">
-                  <div class="mockup-header">
-                    <span class="traffic-dot red"></span>
-                    <span class="traffic-dot yellow"></span>
-                    <span class="traffic-dot green"></span>
-                    <span class="mockup-title">JSONLens · Private Playground</span>
-                  </div>
-                  <div class="json-mockup-body">
-                    <div class="json-code-pane">
-                      <pre><code>{
-  "user": "shubhransh",
-  "verified": true,
-  "telemetry": "0% telemetry"
-}</code></pre>
-                    </div>
-                    <div class="json-graph-pane">
-                      <div class="graph-pill">Tree Graph</div>
-                      <div class="graph-pill active">Semantic Diff</div>
-                      <div class="graph-pill">API Client</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="work-card-content">
-                <div class="card-meta-top">
-                  <span class="work-index">04</span>
-                  <span class="work-year">2026 · DEVELOPER TOOL</span>
-                </div>
-                <h3 class="work-headline">
-                  JSONLens — Fast, Privacy-First Client-Side JSON Playground
-                </h3>
-                <div class="work-pills">
-                  <span class="pill">TypeScript</span>
-                  <span class="pill">100% Client-Side</span>
-                  <span class="pill">Zero Telemetry</span>
-                  <span class="pill">Visual Graphs</span>
-                </div>
-                <p class="work-desc">
-                  A high-velocity, privacy-first developer workbench. Formats, validates, and visualizes complex payloads with interactive tree, diagram, and table graph views. Features dual-pane semantic diffs, instant Swift/TypeScript code generation, and Postman-style API testing with zero server logging.
-                </p>
-                <div class="work-actions">
-                  <a href="https://shubhransh-gupta.github.io/jsonlens/" target="_blank" rel="noopener" class="btn-work-primary">
-                    <span>Launch JSONLens</span>
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                  </a>
-                  <a href="https://github.com/shubhransh-gupta/jsonlens" target="_blank" rel="noopener" class="btn-work-secondary">
-                    <span>GitHub</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-        </div>
+        `).join('')}
       </div>
-    </section>
+    </div>
+  ` : '';
 
-    <!-- SECTION 02: ABOUT / STORY -->
-    <section class="section-block section-alt" id="about">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-tag">◦ 02 ◦ ABOUT</div>
-          <div class="section-title-row">
-            <h2 class="section-heading">
-              Hey, nice to <span class="serif-accent">meet you.</span>
-            </h2>
-            <p class="section-subtext">
-              A quick window into how I build — and what drives my engineering every morning.
-            </p>
-          </div>
-        </div>
-
-        <div class="about-split-stage">
-          <!-- Left: 3D Animated Character Portrait -->
-          <div class="about-photo-wrapper">
-            <div class="about-photo-container">
-              <div class="avatar-glow-ring about-glow-ring"></div>
-              <div class="about-photo-frame" data-method-card="true">
-                <img src="assets/about-portrait.png" alt="Shubhransh Gupta — Senior iOS Engineer 3D Character" class="about-portrait-img">
-                <div class="photo-ambient-border"></div>
-              </div>
-            </div>
-            <div class="about-location-pill">
-              <span class="loc-dot"></span>
-              <span>Based in Bengaluru, India</span>
-            </div>
-          </div>
-
-          <!-- Right: Narrative Copy -->
-          <div class="about-narrative-copy">
-            <p class="lead-text">
-              I started my engineering journey fascinated by how hardware meets software, earned my Computer Science degree from <strong>BNM Institute of Technology (GPA 8.45)</strong>, and ranked <strong>#1 college-wide on GeeksForGeeks</strong>.
-            </p>
-            <p>
-              Today, I'm a <strong>Senior iOS Developer primarily</strong> who treats mobile apps not as static UI canvases, but as real-time, high-concurrency distributed engines. Across India's top consumer tech ecosystems — from <strong>Navi</strong> to <strong>MakeMyTrip</strong> and <strong>Nuclei</strong> — I have engineered features that serve 50M+ users daily with <strong>99.9% crash-free stability</strong> and <strong>100% hang-free responsiveness</strong>.
-            </p>
-            <p>
-              When I'm not profiling memory allocations or sanitizing GCD queues, I build developer tooling like <strong>ShubhranshProxy</strong>, <strong>JSONLens</strong>, and <strong>MirrorLock</strong> — solving deep ergonomic bottlenecks for mobile developers and AI coding agents.
-            </p>
-
-            <!-- Quick Metrics Grid -->
-            <div class="about-metrics-row">
-              <div class="metric-item">
-                <span class="m-val">5+</span>
-                <span class="m-lbl">Years Experience</span>
-              </div>
-              <div class="metric-item">
-                <span class="m-val">99.9%</span>
-                <span class="m-lbl">Crash-Free Scale</span>
-              </div>
-              <div class="metric-item">
-                <span class="m-val">50M+</span>
-                <span class="m-lbl">Users Impacted</span>
-              </div>
-              <div class="metric-item">
-                <span class="m-val">100%</span>
-                <span class="m-lbl">Hang-Free Audited</span>
-              </div>
-            </div>
-          </div>
-        </div>
+  const chapsHtml = (r.chapters || []).map(ch => `
+    <div class="reader-chapter">
+      <div>
+        <div class="chap-num">${ch.num}</div>
+        <h3 class="chap-title">${ch.title}</h3>
       </div>
-    </section>
-
-    <!-- SECTION 03: THE METHOD / PILLARS -->
-    <section class="section-block" id="method">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-tag">◦ 03 ◦ THE METHOD</div>
-          <div class="section-title-row">
-            <h2 class="section-heading">
-              The Primer for <span class="serif-accent">Production Scale.</span>
-            </h2>
-            <p class="section-subtext">
-              Engineering guidelines honed across high-concurrency production systems and millions of daily sessions.
-            </p>
+      <div class="chap-body">
+        ${(ch.paragraphs || []).map(p => `<p>${p}</p>`).join('')}
+        ${ch.hmw ? `<div class="hmw-row">${ch.hmw.map(h => `<div class="hmw-card ${h.tone}">${h.text}</div>`).join('')}</div>` : ''}
+        ${ch.cards ? `<div class="split-grid">${ch.cards.map(c => `
+          <div class="split-card">
+            <div class="split-card-tag">${c.tag}</div>
+            <h4>${c.title}</h4>
+            <p>${c.desc}</p>
+            ${c.link ? `<a href="${c.link}" target="_blank" rel="noopener">${c.linkText || 'Open ↗'}</a>` : ''}
           </div>
-        </div>
-
-        <!-- 4-Card Method Grid -->
-        <div class="method-grid">
-
-          <div class="method-card" data-method-card="true">
-            <div class="method-top">
-              <span class="method-num">01 · MINDSET</span>
-            </div>
-            <h3 class="method-title">Swift-First Concurrency</h3>
-            <p class="method-desc">
-              Designing for asynchronous safety, not guesswork. I architect with modern Swift 6.0 Actors, Structured Concurrency (<code>TaskGroup</code>, <code>AsyncSequence</code>), eliminating thread explosion and mutual exclusion deadlocks.
-            </p>
-            <div class="method-tags">
-              <span>Swift 6.0</span>
-              <span>Actors</span>
-              <span>Data-Race Safety</span>
-            </div>
-          </div>
-
-          <div class="method-card" data-method-card="true">
-            <div class="method-top">
-              <span class="method-num">02 · PERFORMANCE</span>
-            </div>
-            <h3 class="method-title">100% Hang-Free &amp; 99.9% Crash-Free</h3>
-            <p class="method-desc">
-              Obsessed with main-thread sanitation. Utilizing Xcode Instruments, Allocations, and Time Profiler to purge retain cycles, offload expensive parsing to background QoS queues, and lock in 120Hz ProMotion fluid rendering.
-            </p>
-            <div class="method-tags">
-              <span>Hang Detection</span>
-              <span>Instruments</span>
-              <span>Main Thread Sanitization</span>
-            </div>
-          </div>
-
-          <div class="method-card" data-method-card="true">
-            <div class="method-top">
-              <span class="method-num">03 · ARCHITECTURE</span>
-            </div>
-            <h3 class="method-title">Modular SDKs &amp; Clean DI</h3>
-            <p class="method-desc">
-              I build scalable systems designed for fast developer handoffs. Decoupling feature pods via Swift Package Manager (SPM), Swinject dependency injection containers, and Coordinator navigation graphs.
-            </p>
-            <div class="method-tags">
-              <span>Swinject DI</span>
-              <span>SPM Modules</span>
-              <span>SceneDelegate</span>
-            </div>
-          </div>
-
-          <div class="method-card" data-method-card="true">
-            <div class="method-top">
-              <span class="method-num">04 · IMPACT</span>
-            </div>
-            <h3 class="method-title">Guided by Business Conversion</h3>
-            <p class="method-desc">
-              A clean architecture only matters if it moves the needle. From high-scale FinTech architecture at Navi to Zero Cancellation at MakeMyTrip, I build features that directly elevate retention and user delight.
-            </p>
-            <div class="method-tags">
-              <span>StoreKit 2</span>
-              <span>Juspay Gateway</span>
-              <span>Funnel Optimization</span>
-            </div>
-          </div>
-
-        </div>
+        `).join('')}</div>` : ''}
       </div>
-    </section>
+    </div>
+  `).join('');
 
-    <!-- SECTION 04: EXPERIENCE TIMELINE -->
-    <section class="section-block section-alt" id="experience">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-tag">◦ 04 ◦ EXPERIENCE</div>
-          <div class="section-title-row">
-            <h2 class="section-heading">
-              A record of <span class="serif-accent">high-scale chapters.</span>
-            </h2>
-            <p class="section-subtext">
-              Shifting contexts, evolving scale, different teams — all driving toward rock-solid stability.
-            </p>
-          </div>
-        </div>
+  const nextIdx = (idx + 1) % STAGES.length;
+  readerNext.textContent = idx < STAGES.length - 1 ? `Next: ${STAGES[nextIdx].title} →` : 'Back to Start ↺';
+  readerNext.onclick = () => { closeReader(); jumpToStage(nextIdx); };
 
-        <!-- Vertical Timeline Stack -->
-        <div class="experience-timeline">
-
-          <!-- Item 1: Navi -->
-          <article class="timeline-card" data-case-card="true">
-            <div class="timeline-dot"></div>
-            <div class="timeline-meta-col">
-              <span class="time-range">05/2025 — 03/2026</span>
-              <span class="status-badge-past">FINTECH</span>
-            </div>
-            <div class="timeline-body-col">
-              <div class="job-header">
-                <h3 class="company-name">Navi</h3>
-                <span class="role-title">Software Development Engineer 2 · High-Scale FinTech</span>
-              </div>
-              <ul class="job-bullets">
-                <li>
-                  Dramatically improved application scalability and modular lifecycle separation by migrating legacy AppDelegate lifecycle to <strong>SceneDelegate architecture</strong>.
-                </li>
-                <li>
-                  Enabled deep-linking, contextual shortcuts, and faster content discovery by implementing <strong>CoreSpotlight-based search indexing</strong> directly into iOS system search.
-                </li>
-                <li>
-                  Enhanced architectural testability and clean domain boundaries by implementing runtime and compile-time dependency injection using <strong>Swinject</strong>.
-                </li>
-                <li>
-                  Awarded <strong>Best Innovative Project at Navi Hackathon</strong> for conceiving and architecting <strong>Cobalion</strong>, an AI-driven regulatory compliance parsing platform.
-                </li>
-              </ul>
-              <div class="job-tech-tags">
-                <span>Swift</span>
-                <span>SceneDelegate</span>
-                <span>CoreSpotlight</span>
-                <span>Swinject (DI)</span>
-                <span>Fintech UPI</span>
-                <span>Unit Testing</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Item 3: MakeMyTrip -->
-          <article class="timeline-card" data-case-card="true">
-            <div class="timeline-dot"></div>
-            <div class="timeline-meta-col">
-              <span class="time-range">01/2024 — 05/2025</span>
-              <span class="status-badge-past">TRAVEL</span>
-            </div>
-            <div class="timeline-body-col">
-              <div class="job-header">
-                <h3 class="company-name">MakeMyTrip</h3>
-                <span class="role-title">Senior Software Engineer · Consumer Travel Platform</span>
-              </div>
-              <ul class="job-bullets">
-                <li>
-                  Improved user conversion and revenue metrics by developing high-impact customer features like <strong>Zero Cancellation, Free Date Change Insurance</strong>, and advanced Sort &amp; Filter using SwiftUI.
-                </li>
-                <li>
-                  Accelerated cross-team feature integration by architecting and implementing the <strong>Unified Flights SDK</strong> using SPM and CocoaPods across multiple architectural patterns.
-                </li>
-                <li>
-                  Increased pod velocity and code quality by leading an iOS pod and conducting technical knowledge-sharing workshops on modern Swift patterns and memory management.
-                </li>
-              </ul>
-              <div class="job-tech-tags">
-                <span>SwiftUI &amp; UIKit</span>
-                <span>SPM &amp; CocoaPods</span>
-                <span>Unified Flights SDK</span>
-                <span>Combine</span>
-                <span>Pod Leadership</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Item 4: Nuclei -->
-          <article class="timeline-card" data-case-card="true">
-            <div class="timeline-dot"></div>
-            <div class="timeline-meta-col">
-              <span class="time-range">05/2021 — 12/2023</span>
-              <span class="status-badge-past">BANKING</span>
-            </div>
-            <div class="timeline-body-col">
-              <div class="job-header">
-                <h3 class="company-name">Nuclei</h3>
-                <span class="role-title">iOS Developer · SDE 1 · Enterprise Banking SDKs</span>
-              </div>
-              <ul class="job-bullets">
-                <li>
-                  Delivered mission-critical mobile banking capabilities including <strong>Fund Transfer, Scan &amp; Pay, and seamless customer onboarding</strong> across top tier-1 banks.
-                </li>
-                <li>
-                  Achieved full national regulatory compliance by integrating <strong>UPI using the NPCI Common Library (CL)</strong> and successfully navigating stringent security certifications.
-                </li>
-                <li>
-                  Optimized local offline caching and data integrity by refactoring CoreData migrations, background context concurrency, and database synchronization routines.
-                </li>
-              </ul>
-              <div class="job-tech-tags">
-                <span>Swift</span>
-                <span>NPCI UPI Library</span>
-                <span>CoreData Concurrency</span>
-                <span>Banking Security</span>
-                <span>Scan &amp; Pay</span>
-              </div>
-            </div>
-          </article>
-
-        </div>
+  readerInner.innerHTML = `
+    <div class="reader-hero">
+      <div>
+        <div class="reader-eyebrow">${r.eyebrow}</div>
+        <h1 class="reader-h1">${r.h1}</h1>
+        <p class="reader-lead">${r.lead}</p>
       </div>
-    </section>
-
-    <!-- SECTION 05: OUTSIDE THE CODEBASE (Bento Grid) -->
-    <section class="section-block" id="beyond">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-tag">◦ 05 ◦ OUTSIDE THE CODEBASE</div>
-          <div class="section-title-row">
-            <h2 class="section-heading">
-              When the terminal is <span class="serif-accent">closed.</span>
-            </h2>
-            <p class="section-subtext">
-              Because the best software breakthroughs usually hit when exploring beyond the day job.
-            </p>
-          </div>
-        </div>
-
-        <!-- Bento Grid -->
-        <div class="bento-grid">
-
-          <div class="bento-cell bento-tall" data-method-card="true">
-            <span class="bento-category">OPEN SOURCE CRAFT</span>
-            <h3 class="bento-title">Developer Tooling Obsession</h3>
-            <p class="bento-desc">
-              Building native tools that solve real pain points — like <strong>ShubhranshProxy</strong> for SSL debugging and <strong>MirrorLock</strong> for botsitting autonomous AI agents.
-            </p>
-            <div class="bento-code-snippet">
-              <code>git clone https://github.com/shubhransh-gupta/...</code>
-            </div>
-          </div>
-
-          <div class="bento-cell" data-method-card="true">
-            <span class="bento-category">ACADEMIC FOUNDATION</span>
-            <h3 class="bento-title">Competitive Problem Solving</h3>
-            <p class="bento-desc">
-              Ranked #1 College-Wide on GeeksForGeeks (2021) and Champion at Innovative Project Labs (2018) at BNM Institute of Technology.
-            </p>
-          </div>
-
-          <div class="bento-cell" data-method-card="true">
-            <span class="bento-category">AI WORKFLOWS</span>
-            <h3 class="bento-title">Agentic Harnesses &amp; Tool Calling</h3>
-            <p class="bento-desc">
-              Exploring multi-agent architectures (Scavengers Assemble) connecting Claude, Gemini, and GPT-4 with autonomous code execution.
-            </p>
-          </div>
-
-          <div class="bento-cell bento-wide" data-method-card="true">
-            <span class="bento-category">CREATIVE EXPERIMENTS</span>
-            <h3 class="bento-title">Courier City — 3D Browser Simulation</h3>
-            <p class="bento-desc">
-              Synthesizing Three.js, Cannon-ES physics, and procedural terrain to render open-world Bangalore landmarks right in the browser with zero downloads.
-            </p>
-          </div>
-
-        </div>
+      <div class="role-table">
+        <div class="role-lbl">Role &amp; Info</div>
+        <div class="role-title">${r.roleTitle}</div>
+        ${r.roles.map(line => `<div class="role-row">${line}</div>`).join('')}
       </div>
-    </section>
-
-    <!-- SECTION 05B: OPEN SOURCE CONTRIBUTIONS -->
-    <section class="section-block" id="contributions">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-tag">◦ 05B ◦ OPEN SOURCE &amp; BIG TECH PRs</div>
-          <div class="section-title-row">
-            <h2 class="section-heading">
-              Shaping core systems at <span class="serif-accent">Scale.</span>
-            </h2>
-            <p class="section-subtext">
-              Active open source contributions across Apple, Google, AppLovin SDKs, Microsoft, and Fastlane.
-            </p>
-          </div>
-        </div>
-
-        <div class="method-grid">
-
-          <!-- Card 1: Apple swift-argument-parser -->
-          <div class="method-card" data-method-card="true">
-            <div class="method-top">
-              <span class="method-num">01 · APPLE &amp; SWIFT</span>
-              <span class="badge-status-merged">MERGED · #961</span>
-            </div>
-            <h3 class="method-title">swift-argument-parser</h3>
-            <p class="method-desc">
-              Resolved a core flag-parsing edge case in Apple's official Swift CLI framework where <code>--opt=</code> silently consumed subsequent positional tokens.
-            </p>
-            <div class="method-tags">
-              <span>Apple</span>
-              <span>Swift 6.0</span>
-              <span>CLI Parsing</span>
-            </div>
-            <div class="method-card-footer">
-              <a href="https://github.com/apple/swift-argument-parser/pull/961" target="_blank" rel="noopener" class="card-link-btn">
-                <span>View PR on GitHub</span>
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- Card 2: Google osv-scanner -->
-          <div class="method-card" data-method-card="true">
-            <div class="method-top">
-              <span class="method-num">02 · GOOGLE SECURITY</span>
-              <span class="badge-status-merged">MERGED · #3049</span>
-            </div>
-            <h3 class="method-title">google/osv-scanner</h3>
-            <p class="method-desc">
-              Fixed vulnerability report checklist filter state preservation in HTML output, preventing inadvertent menu dismissals when toggling vulnerability criteria.
-            </p>
-            <div class="method-tags">
-              <span>Google</span>
-              <span>Security</span>
-              <span>Vulnerability</span>
-            </div>
-            <div class="method-card-footer">
-              <a href="https://github.com/google/osv-scanner/pull/3049" target="_blank" rel="noopener" class="card-link-btn">
-                <span>View PR on GitHub</span>
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- Card 3: AppLovin Mobile SDKs -->
-          <div class="method-card" data-method-card="true">
-            <div class="method-top">
-              <span class="method-num">03 · APPLOVIN SDKs</span>
-              <span class="badge-status-merged">CONTRIBUTOR · #488 #487</span>
-            </div>
-            <h3 class="method-title">AppLovin MAX SDKs</h3>
-            <p class="method-desc">
-              Authored critical fixes across official AppLovin SDKs: resolved layout &amp; adapter view sizing constraints in React Native (#488), eliminated duplicate view mount lifecycle leaks (#487), and updated Android compileSdk 36 compatibility in Flutter (#366).
-            </p>
-            <div class="method-tags">
-              <span>AppLovin MAX</span>
-              <span>React Native</span>
-              <span>Flutter</span>
-              <span>Unity</span>
-            </div>
-            <div class="method-card-footer">
-              <a href="https://github.com/AppLovin/AppLovin-MAX-React-Native/pull/488" target="_blank" rel="noopener" class="card-link-btn">
-                <span>View PR on GitHub</span>
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- Card 4: Apple swift-protobuf -->
-          <div class="method-card" data-method-card="true">
-            <div class="method-top">
-              <span class="method-num">04 · APPLE &amp; SWIFT</span>
-              <span class="badge-status-merged">MERGED · #2159</span>
-            </div>
-            <h3 class="method-title">swift-protobuf</h3>
-            <p class="method-desc">
-              Added <code>useDeterministicOrdering</code> to TextFormat encoding options, guaranteeing reproducible serialization across golden test verification suites.
-            </p>
-            <div class="method-tags">
-              <span>Apple</span>
-              <span>Protobuf</span>
-              <span>Serialization</span>
-            </div>
-            <div class="method-card-footer">
-              <a href="https://github.com/apple/swift-protobuf/pull/2159" target="_blank" rel="noopener" class="card-link-btn">
-                <span>View PR on GitHub</span>
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- Card 5: Apple ML Research mlx-swift -->
-          <div class="method-card" data-method-card="true">
-            <div class="method-top">
-              <span class="method-num">05 · APPLE SILICON ML</span>
-              <span class="badge-status-merged">MERGED · #467</span>
-            </div>
-            <h3 class="method-title">mlx-swift (Apple ML)</h3>
-            <p class="method-desc">
-              Corrected convolution padding bounds calculation in <code>convolve</code> for even kernels in same mode across Apple Silicon unified memory GPUs.
-            </p>
-            <div class="method-tags">
-              <span>Apple Silicon</span>
-              <span>MLX</span>
-              <span>Metal GPU</span>
-            </div>
-            <div class="method-card-footer">
-              <a href="https://github.com/ml-explore/mlx-swift/pull/467" target="_blank" rel="noopener" class="card-link-btn">
-                <span>View PR on GitHub</span>
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- Card 6: Fastlane sigh -->
-          <div class="method-card" data-method-card="true">
-            <div class="method-top">
-              <span class="method-num">06 · FASTLANE &amp; CI/CD</span>
-              <span class="badge-status-merged">MERGED · #30169</span>
-            </div>
-            <h3 class="method-title">fastlane (sigh)</h3>
-            <p class="method-desc">
-              Fixed duplicate prefix injection in <code>application-identifier</code> entitlements during resign operations, preventing code signing rejections on app submission.
-            </p>
-            <div class="method-tags">
-              <span>Fastlane</span>
-              <span>Code Signing</span>
-              <span>App Store CI/CD</span>
-            </div>
-            <div class="method-card-footer">
-              <a href="https://github.com/fastlane/fastlane/pull/30169" target="_blank" rel="noopener" class="card-link-btn">
-                <span>View PR on GitHub</span>
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- Card 7: Apple Core & Microsoft -->
-          <div class="method-card" data-method-card="true">
-            <div class="method-top">
-              <span class="method-num">07 · APPLE &amp; MICROSOFT</span>
-              <span class="badge-status-open">ACTIVE CONTRIBUTIONS</span>
-            </div>
-            <h3 class="method-title">swift-crypto &amp; aspire</h3>
-            <p class="method-desc">
-              Authored HKDF nonce derivation in CryptoExtras (#475), O(n) unique assertions in swift-algorithms (#290), and telemetry timestamp controls in .NET Aspire (#19931).
-            </p>
-            <div class="method-tags">
-              <span>swift-crypto</span>
-              <span>swift-algorithms</span>
-              <span>.NET Aspire</span>
-            </div>
-            <div class="method-card-footer">
-              <a href="https://github.com/apple/swift-crypto/pull/475" target="_blank" rel="noopener" class="card-link-btn">
-                <span>View PR on GitHub</span>
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </a>
-            </div>
-          </div>
-
-        </div>
+    </div>
+    ${impactHtml}
+    ${chapsHtml}
+    <div class="reader-footer">
+      <button class="reader-btn" type="button" id="rf-back">← Back to the Course</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="reader-btn" href="assets/resume/Shubhransh-Gupta-Resume.pdf" target="_blank" rel="noopener">Download PDF ↗</a>
+        <button class="reader-btn primary" type="button" id="rf-next">${idx < STAGES.length - 1 ? 'Continue Racing →' : 'Restart Course ↺'}</button>
       </div>
-    </section>
+    </div>
+  `;
+  document.getElementById('rf-back').onclick = closeReader;
+  document.getElementById('rf-next').onclick = () => { closeReader(); jumpToStage(nextIdx); };
+  readerEl.scrollTop = 0;
+  readerEl.classList.add('open');
+  playChime(520, 0.12);
+}
 
-    <!-- SECTION 06: TESTIMONIALS / ECHOES -->
-    <section class="section-block section-alt" id="testimonials">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-tag">◦ 06 ◦ ECHOES FROM THE WORKPLACE</div>
-          <div class="section-title-row">
-            <h2 class="section-heading">
-              What the people I've <span class="serif-accent">shipped with say.</span>
-            </h2>
-            <p class="section-subtext">
-              Direct recommendations from engineering leads, managers, and collaborators on LinkedIn.
-            </p>
-          </div>
-        </div>
+function closeReader(){
+  readerOpen = false;
+  readerEl.classList.remove('open');
+}
+readerBack.addEventListener('click', closeReader);
 
-        <!-- Hologram 3D Cards Grid -->
-        <div class="holo-grid">
+function renderCourseList(){
+  courseList.innerHTML = STAGES.map((st, i) => `
+    <button class="course-item${i === activeStageIdx ? ' active' : ''}" type="button" data-idx="${i}">
+      <span class="ci-km">${st.km.toFixed(1)}K</span>
+      <span class="ci-info">
+        <div class="ci-name">${st.title}</div>
+        <div class="ci-keeper">Waiting: ${st.keeper}</div>
+      </span>
+      <span style="font-size:12px;opacity:.6">→</span>
+    </button>
+  `).join('');
+  courseList.querySelectorAll('.course-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+      jumpToStage(Number(btn.dataset.idx));
+      closeDrawer();
+    });
+  });
+}
+function openDrawer(){ drawerOpen = true; renderCourseList(); drawerBackdrop.classList.add('open'); mapDrawer.classList.add('open'); }
+function closeDrawer(){ drawerOpen = false; drawerBackdrop.classList.remove('open'); mapDrawer.classList.remove('open'); }
+mapToggle.addEventListener('click', () => drawerOpen ? closeDrawer() : openDrawer());
+drawerClose.addEventListener('click', closeDrawer);
+drawerBackdrop.addEventListener('click', closeDrawer);
 
-          <!-- Card 1: Shani Vishwakarma -->
-          <article class="holo-card" data-case-card="true" data-method-card="true">
-            <div class="holo-top">
-              <span class="holo-seq">01 · MAKEMYTRIP · IOS POD LEAD</span>
-              <span class="holo-badge"><span class="holo-badge-dot"></span>VERIFIED RECOMMENDATION</span>
-            </div>
-            <div class="holo-quote-wrapper">
-              <span class="holo-quote-watermark">“</span>
-              <p class="holo-quote-text">
-                "I've had the pleasure of working alongside Shubhransh at MakeMyTrip, and I can confidently say that he's <span class="holo-quote-highlight">one of the most dedicated and resourceful professionals</span> I've worked with. Whether it's tackling complex challenges, collaborating across teams, or bringing new ideas to the table, Shubhransh consistently brings a positive attitude and a strong work ethic."
-              </p>
-            </div>
-            <div class="holo-tags">
-              <span>iOS Architecture</span>
-              <span>Cross-Team Leadership</span>
-              <span>Resourceful Delivery</span>
-            </div>
-            <div class="holo-footer">
-              <div class="holo-author">
-                <div class="holo-avatar">SV</div>
-                <div class="holo-author-info">
-                  <strong>Shani Vishwakarma</strong>
-                  <span>MakeMyTrip · iOS Pod Lead</span>
-                </div>
-              </div>
-              <a href="https://www.linkedin.com/in/shanivishwakarma36" target="_blank" rel="noopener" class="holo-link-btn">
-                <span>View on LinkedIn</span>
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </a>
-            </div>
-          </article>
+function jumpToStage(idx){
+  const st = STAGES[idx];
+  if (!st) return;
+  progress = st.pos;
+  speed = 0;
+  targetScroll = 0;
+  playChime(620 + idx*35, 0.12);
+}
 
-          <!-- Card 2: Harsh Chauhan -->
-          <article class="holo-card" data-case-card="true" data-method-card="true">
-            <div class="holo-top">
-              <span class="holo-seq">02 · MAKEMYTRIP · FLIGHT UNIFICATION</span>
-              <span class="holo-badge"><span class="holo-badge-dot"></span>VERIFIED RECOMMENDATION</span>
-            </div>
-            <div class="holo-quote-wrapper">
-              <span class="holo-quote-watermark">“</span>
-              <p class="holo-quote-text">
-                "I worked with Shubhransh on flight unification, and his contributions were truly outstanding. He tackled complex challenges with ease, especially at the kernel level, where his <span class="holo-quote-highlight">deep understanding of concurrency stood out</span>. His solutions were performance-optimized, significantly improving system reliability. What sets Shubhransh apart is his ability to break down intricate problems into clear implementations."
-              </p>
-            </div>
-            <div class="holo-tags">
-              <span>Kernel &amp; Concurrency</span>
-              <span>Systems Engineering</span>
-              <span>Flight Unification</span>
-            </div>
-            <div class="holo-footer">
-              <div class="holo-author">
-                <div class="holo-avatar">HC</div>
-                <div class="holo-author-info">
-                  <strong>Harsh Chauhan</strong>
-                  <span>MakeMyTrip · Systems &amp; Concurrency</span>
-                </div>
-              </div>
-              <a href="https://www.linkedin.com/in/schwarzchauhan" target="_blank" rel="noopener" class="holo-link-btn">
-                <span>View on LinkedIn</span>
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </a>
-            </div>
-          </article>
+document.getElementById('brand-link').addEventListener('click', e => {
+  e.preventDefault();
+  closeReader(); closeDrawer();
+  jumpToStage(0);
+});
 
-          <!-- Card 3: Pratyush Chaser -->
-          <article class="holo-card" data-case-card="true" data-method-card="true">
-            <div class="holo-top">
-              <span class="holo-seq">03 · MAKEMYTRIP · HOTELS SCALE</span>
-              <span class="holo-badge"><span class="holo-badge-dot"></span>VERIFIED RECOMMENDATION</span>
-            </div>
-            <div class="holo-quote-wrapper">
-              <span class="holo-quote-watermark">“</span>
-              <p class="holo-quote-text">
-                "Working with Shubhransh in the Hotels domain, I was consistently impressed by his deep understanding of iOS development and <span class="holo-quote-highlight">exceptional problem-solving skills</span>. Whether tackling complex architectural challenges or fine-tuning UI/UX interactions, he always brought a thoughtful, detail-oriented approach to deliver clean, efficient solutions."
-              </p>
-            </div>
-            <div class="holo-tags">
-              <span>Hotels Funnel</span>
-              <span>Modular UI/UX</span>
-              <span>Clean Architecture</span>
-            </div>
-            <div class="holo-footer">
-              <div class="holo-author">
-                <div class="holo-avatar">PC</div>
-                <div class="holo-author-info">
-                  <strong>Pratyush Chaser</strong>
-                  <span>MakeMyTrip · Hotels</span>
-                </div>
-              </div>
-              <a href="https://www.linkedin.com/in/pratyush-chaser/" target="_blank" rel="noopener" class="holo-link-btn">
-                <span>View on LinkedIn</span>
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </a>
-            </div>
-          </article>
+function startRace(withSound){
+  started = true;
+  startTime = performance.now();
+  gateEl.classList.add('hidden');
+  if (withSound) setSound(true);
+  playChime(587, 0.2);
+}
+document.getElementById('start-sound').addEventListener('click', () => startRace(true));
+document.getElementById('start-muted').addEventListener('click', () => startRace(false));
 
-          <!-- Card 4: Shubham Kushwaha -->
-          <article class="holo-card" data-case-card="true" data-method-card="true">
-            <div class="holo-top">
-              <span class="holo-seq">04 · NUCLEI · FUND TRANSFER &amp; UPI</span>
-              <span class="holo-badge"><span class="holo-badge-dot"></span>VERIFIED RECOMMENDATION</span>
-            </div>
-            <div class="holo-quote-wrapper">
-              <span class="holo-quote-watermark">“</span>
-              <p class="holo-quote-text">
-                "Shubhransh demonstrated a high level of skill in every task across the Fund Transfer and UPI modules. Proactive and ready to take leadership, he <span class="holo-quote-highlight">converts business requirements into robust code very easily</span>, showcasing a remarkable ability to translate conceptual ideas into practical, high-scale banking solutions."
-              </p>
-            </div>
-            <div class="holo-tags">
-              <span>Fund Transfer &amp; UPI</span>
-              <span>Fintech Scale</span>
-              <span>Business Translation</span>
-            </div>
-            <div class="holo-footer">
-              <div class="holo-author">
-                <div class="holo-avatar">SK</div>
-                <div class="holo-author-info">
-                  <strong>Shubham Kushwaha</strong>
-                  <span>Nuclei · Fund Transfer &amp; UPI</span>
-                </div>
-              </div>
-              <a href="https://www.linkedin.com/in/iamskk0502/" target="_blank" rel="noopener" class="holo-link-btn">
-                <span>View on LinkedIn</span>
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </a>
-            </div>
-          </article>
+window.addEventListener('keydown', e => {
+  if (!started){
+    if (e.code === 'Space' || e.code === 'Enter'){ startRace(false); e.preventDefault(); }
+    return;
+  }
+  if (e.code === 'Escape'){ closeReader(); closeDrawer(); return; }
+  if (readerOpen || drawerOpen) return;
+  if (e.code === 'ArrowUp' || e.code === 'KeyW' || e.code === 'Space'){ keys.up = true; e.preventDefault(); }
+  if (e.code === 'ArrowDown' || e.code === 'KeyS'){ keys.down = true; e.preventDefault(); }
+  if (e.code === 'ArrowLeft' || e.code === 'KeyA'){ keys.left = true; e.preventDefault(); }
+  if (e.code === 'ArrowRight' || e.code === 'KeyD'){ keys.right = true; e.preventDefault(); }
+  if (e.code === 'ShiftLeft' || e.code === 'ShiftRight'){ keys.boost = true; }
+  if (e.code === 'KeyE' || e.code === 'Enter'){ openReader(activeStageIdx); e.preventDefault(); }
+});
+window.addEventListener('keyup', e => {
+  if (e.code === 'ArrowUp' || e.code === 'KeyW' || e.code === 'Space') keys.up = false;
+  if (e.code === 'ArrowDown' || e.code === 'KeyS') keys.down = false;
+  if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.left = false;
+  if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.right = false;
+  if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') keys.boost = false;
+});
+window.addEventListener('wheel', e => {
+  if (!started || readerOpen || drawerOpen) return;
+  targetScroll += e.deltaY * 0.00018;
+}, { passive:true });
 
-          <!-- Holographic 5th Card: LinkedIn Summary -->
-          <div class="holo-summary-card" data-case-card="true" data-method-card="true">
-            <div class="holo-summary-content">
-              <div class="holo-top" style="margin-bottom: 8px; border-bottom: none; padding-bottom: 0;">
-                <span class="holo-seq" style="color: var(--accent-light);">8 ENDORSEMENTS ON LINKEDIN</span>
-                <span class="holo-badge"><span class="holo-badge-dot"></span>VERIFIED PROFILES</span>
-              </div>
-              <h3 class="holo-summary-title">Recognized for Concurrency, System Reliability &amp; Engineering Leadership</h3>
-              <p class="holo-summary-sub">
-                Endorsed by engineering managers, leads, and staff peers across MakeMyTrip and Nuclei.
-              </p>
-            </div>
-            <a href="https://www.linkedin.com/in/shubhransh-gupta/details/recommendations/" target="_blank" rel="noopener" class="btn-work-primary" style="white-space: nowrap;">
-              <span>View All 8 on LinkedIn</span>
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-          </div>
+function bindHold(id, key){
+  const el = document.getElementById(id);
+  const on = () => { keys[key] = true; el.classList.add('held'); };
+  const off = () => { keys[key] = false; el.classList.remove('held'); };
+  el.addEventListener('pointerdown', on);
+  el.addEventListener('pointerup', off);
+  el.addEventListener('pointerleave', off);
+  el.addEventListener('pointercancel', off);
+}
+bindHold('btn-left', 'left');
+bindHold('btn-right', 'right');
+bindHold('btn-gas', 'up');
+bindHold('btn-boost', 'boost');
 
-        </div>
-      </div>
-    </section>
+/* =====================================================================
+   CANVAS RENDERING — 3D PERSPECTIVE NIGHT GRAND PRIX TRACK
+===================================================================== */
+let W = 0, H = 0, DPR = 1;
+function resize(){
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth;
+  H = window.innerHeight;
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+window.addEventListener('resize', resize);
+resize();
 
-    <!-- SECTION 07: CONTACT / CTA -->
-    <section class="section-block section-cta" id="contact">
-      <div class="container">
-        <div class="cta-box">
-          <div class="section-tag">◦ 07 ◦ LET'S BUILD SOMETHING</div>
-          <h2 class="cta-quote">
-            "The best software architectures are decisions <span class="serif-accent">worth defending</span> — and the rest is just syntax."
-          </h2>
+function drawKeeper(x, y, scale, st, now, isSecond=false){
+  if (scale < 0.08 || x < -120 || x > W + 120) return;
+  const bob = Math.sin(now * 0.005 + st.pos * 30 + (isSecond ? 1.5 : 0)) * 3 * scale;
+  const wave = Math.sin(now * 0.007 + st.pos * 20) * 0.25;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
 
-          <div class="cta-actions-row">
-            <a href="mailto:gupta.shubhransh@gmail.com" class="cta-pill-btn primary">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              <span>Email Me</span>
-            </a>
+  ctx.fillStyle = 'rgba(0,0,0,0.45)';
+  ctx.beginPath();
+  ctx.ellipse(0, 2, 22, 6, 0, 0, Math.PI*2);
+  ctx.fill();
 
-            <a href="https://www.linkedin.com/in/shubhransh-gupta/" target="_blank" rel="noopener" class="cta-pill-btn">
-              <span>LinkedIn</span>
-            </a>
+  ctx.strokeStyle = '#1d1f18';
+  ctx.lineWidth = 7;
+  ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(-7, -26 + bob*0.2); ctx.lineTo(-9, -2); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(7, -26 + bob*0.2); ctx.lineTo(9, -2); ctx.stroke();
 
-            <a href="https://github.com/shubhransh-gupta" target="_blank" rel="noopener" class="cta-pill-btn">
-              <span>GitHub</span>
-            </a>
+  ctx.fillStyle = isSecond ? '#D4FF3A' : st.keeperOutfit;
+  ctx.beginPath();
+  ctx.roundRect(-14, -56 + bob, 28, 32, 7);
+  ctx.fill();
+  ctx.strokeStyle = '#0E0F0C';
+  ctx.lineWidth = 2;
+  ctx.stroke();
 
-            <a href="https://medium.com/@Shubhransh-Gupta" target="_blank" rel="noopener" class="cta-pill-btn">
-              <span>Medium</span>
-            </a>
+  ctx.fillStyle = 'rgba(255,255,255,0.55)';
+  ctx.fillRect(-13, -38 + bob, 26, 4);
 
-            <a href="assets/resume/Shubhransh-Gupta-Resume.pdf" target="_blank" rel="noopener" class="cta-pill-btn">
-              <span>View Résumé</span>
-            </a>
-          </div>
+  ctx.fillStyle = '#E8C4A0';
+  ctx.beginPath();
+  ctx.arc(0, -68 + bob, 11, 0, Math.PI*2);
+  ctx.fill();
 
-          <div class="cta-copy-email-bar">
-            <span>Direct Transmission:</span>
-            <button class="copy-email-btn" id="copyEmailBtn" data-email="gupta.shubhransh@gmail.com">
-              <span id="copyEmailText">gupta.shubhransh@gmail.com</span>
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            </button>
-          </div>
-        </div>
+  ctx.fillStyle = isSecond ? '#15170F' : '#262820';
+  ctx.beginPath();
+  ctx.arc(0, -71 + bob, 11.5, Math.PI, 0);
+  ctx.fill();
+  ctx.fillStyle = st.keeperColor;
+  ctx.fillRect(-12, -73 + bob, 24, 3);
 
-        <!-- FOOTER -->
-        <footer class="page-footer">
-          <div class="footer-left">
-            <span>© SHUBHRANSH GUPTA · DESIGNED &amp; BUILT IN 2026</span>
-          </div>
-          <div class="footer-right">
-            <span>SENIOR IOS ENGINEER · BENGALURU, INDIA</span>
-          </div>
-        </footer>
-      </div>
-    </section>
+  const sideSign = st.side === 'left' ? 1 : -1;
+  ctx.save();
+  ctx.translate(sideSign * 14, -50 + bob);
+  ctx.rotate(sideSign * (-0.35 + wave));
+  ctx.strokeStyle = '#E8C4A0';
+  ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(sideSign * 18, -22); ctx.stroke();
 
-  </main>
+  ctx.strokeStyle = '#B9B8B0';
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(sideSign * 18, -10); ctx.lineTo(sideSign * 18, -62); ctx.stroke();
 
-  <!-- JavaScript -->
-  <script src="main.js"></script>
+  const signW = 68, signH = 28;
+  const sx = sideSign * 18 - signW/2;
+  const sy = -76;
+  ctx.fillStyle = '#0E0F0C';
+  ctx.strokeStyle = st.keeperColor;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.roundRect(sx, sy, signW, signH, 6);
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = st.keeperColor;
+  ctx.font = '900 13px "JetBrains Mono", monospace';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(st.keeperSign, sx + signW/2, sy + signH/2 + 0.5);
+  ctx.restore();
+
+  if (scale > 0.42 && !isSecond){
+    ctx.fillStyle = 'rgba(14,15,12,0.88)';
+    ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+    ctx.lineWidth = 1.2;
+    const label = st.keeper.toUpperCase();
+    ctx.font = '700 10px "JetBrains Mono", monospace';
+    const tw = ctx.measureText(label).width + 16;
+    ctx.beginPath();
+    ctx.roundRect(-tw/2, 8, tw, 20, 10);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#F2F1EC';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(label, 0, 18.5);
+  }
+  ctx.restore();
+}
+
+function drawPlayer(now){
+  const px = W * 0.5 + laneX * Math.min(W * 0.2, 160);
+  const py = H - 108;
+  const tilt = (laneVel * 0.22) + (Math.sin(now * 0.014) * (Math.abs(speed) > 0.0001 ? 0.02 : 0));
+  const boostOn = keys.boost && keys.up;
+
+  ctx.save();
+  ctx.translate(px, py);
+  ctx.rotate(tilt);
+
+  const glowR = boostOn ? 58 : 42;
+  const g = ctx.createRadialGradient(0, 0, 4, 0, 0, glowR);
+  g.addColorStop(0, boostOn ? 'rgba(255,90,31,0.5)' : 'rgba(212,255,58,0.34)');
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.ellipse(0, 4, glowR, 18, 0, 0, Math.PI*2); ctx.fill();
+
+  ctx.fillStyle = '#111';
+  ctx.beginPath(); ctx.roundRect(-30, -14, 12, 22, 4); ctx.fill();
+  ctx.beginPath(); ctx.roundRect(18, -14, 12, 22, 4); ctx.fill();
+
+  ctx.fillStyle = '#191B14';
+  ctx.strokeStyle = '#D4FF3A';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(-22, 6);
+  ctx.lineTo(-16, -24);
+  ctx.lineTo(0, -34);
+  ctx.lineTo(16, -24);
+  ctx.lineTo(22, 6);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = '#FF5A1F';
+  ctx.beginPath();
+  ctx.moveTo(-5, -31); ctx.lineTo(5, -31); ctx.lineTo(7, 4); ctx.lineTo(-7, 4);
+  ctx.closePath(); ctx.fill();
+
+  ctx.fillStyle = '#F2F1EC';
+  ctx.beginPath();
+  ctx.arc(0, -16, 8, 0, Math.PI*2);
+  ctx.fill();
+  ctx.fillStyle = '#0E0F0C';
+  ctx.fillRect(-6, -19, 12, 4);
+
+  ctx.fillStyle = '#D4FF3A';
+  ctx.beginPath(); ctx.roundRect(-26, -2, 52, 6, 3); ctx.fill();
+
+  if (Math.abs(speed) > 0.00018 || boostOn){
+    const fh = boostOn ? 28 + Math.random()*18 : 12 + Math.random()*8;
+    ctx.fillStyle = boostOn ? '#FF5A1F' : '#D4FF3A';
+    ctx.beginPath();
+    ctx.moveTo(-10, 6); ctx.lineTo(-4, 6); ctx.lineTo(-7, 6 + fh); ctx.closePath(); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(4, 6); ctx.lineTo(10, 6); ctx.lineTo(7, 6 + fh); ctx.closePath(); ctx.fill();
+  }
+
+  ctx.restore();
+}
+
+let lastTs = performance.now();
+function loop(now){
+  requestAnimationFrame(loop);
+  const dt = Math.min((now - lastTs) / 1000, 0.05);
+  lastTs = now;
+
+  if (started && !readerOpen && !drawerOpen){
+    const maxSpd = keys.boost ? 0.0024 : 0.00125;
+    if (keys.up) speed += (maxSpd - speed) * Math.min(1, dt * 4.5);
+    else if (keys.down) speed += (-0.0009 - speed) * Math.min(1, dt * 5);
+    else speed *= Math.pow(0.06, dt);
+
+    if (Math.abs(targetScroll) > 0.00001){
+      progress += targetScroll;
+      speed = Math.max(speed, targetScroll * 0.65);
+      targetScroll *= Math.pow(0.002, dt);
+    }
+    progress += speed * dt * 60;
+    progress = Math.max(0, Math.min(1, progress));
+
+    const steerInput = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+    laneVel += (steerInput * 2.1 - laneVel) * Math.min(1, dt * 10);
+    laneX = Math.max(-0.92, Math.min(0.92, laneX + laneVel * dt * 1.4));
+    if (steerInput === 0) laneX *= Math.pow(0.55, dt);
+
+    ORBS.forEach(o => {
+      if (!o.got && Math.abs(o.p - progress) < 0.008 && Math.abs(o.lane - laneX) < 0.42){
+        o.got = true;
+        score += 1;
+        playChime(780 + score*12, 0.09);
+      }
+    });
+
+    if (soundOn && engineOsc && engineGain && audioCtx){
+      const spNorm = Math.min(1, Math.abs(speed) / 0.002);
+      engineOsc.frequency.setTargetAtTime(48 + spNorm * 115, audioCtx.currentTime, 0.06);
+      engineGain.gain.setTargetAtTime(0.015 + spNorm * 0.035, audioCtx.currentTime, 0.08);
+    }
+  }
+
+  let nearestIdx = 0, nearestDist = Infinity;
+  STAGES.forEach((st, i) => {
+    const d = Math.abs(st.pos - progress);
+    if (d < nearestDist){ nearestDist = d; nearestIdx = i; }
+  });
+  activeStageIdx = nearestIdx;
+  if (started && nearestIdx !== lastRenderedStage){
+    lastRenderedStage = nearestIdx;
+    buildBillboard(nearestIdx);
+    playChime(440 + nearestIdx*32, 0.11);
+  }
+  const upcoming = STAGES[Math.min(STAGES.length - 1, activeStageIdx + (progress > STAGES[activeStageIdx].pos + 0.015 ? 1 : 0))];
+  if (started){
+    keeperPrompt.classList.add('active');
+    keeperText.textContent = `${upcoming.keeper} waiting at ${upcoming.km.toFixed(1)}K · ${upcoming.title}`;
+  }
+
+  const pct = (progress * 100).toFixed(2);
+  progressFill.style.width = pct + '%';
+  miniProgress.setAttribute('stroke-dasharray', `${pct} 100`);
+  const pathLen = miniProgress.getTotalLength();
+  const pt = miniProgress.getPointAtLength(pathLen * progress);
+  miniDot.setAttribute('cx', pt.x);
+  miniDot.setAttribute('cy', pt.y);
+
+  hudStage.textContent = `${String(activeStageIdx + 1).padStart(2,'0')}/${STAGES.length}`;
+  hudKm.textContent = (progress * TOTAL_KM).toFixed(2).padStart(5,'0');
+  hudScore.textContent = String(score).padStart(2,'0');
+  const spNorm = Math.abs(speed) / 0.00125;
+  hudPace.textContent = spNorm > 0.08 ? `${Math.max(2, Math.floor(6 - spNorm*2.6))}:${String(Math.floor((now/120)%60)).padStart(2,'0')}` : '--:--';
+  if (started){
+    const elapsed = Math.floor((now - startTime) / 1000);
+    hudTime.textContent = `${String(Math.floor(elapsed/60)).padStart(2,'0')}:${String(elapsed%60).padStart(2,'0')}`;
+  }
+
+  const horizonY = H * 0.43;
+  const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+  skyGrad.addColorStop(0, '#070806');
+  skyGrad.addColorStop(0.6, '#0E100B');
+  skyGrad.addColorStop(1, '#1B1D14');
+  ctx.fillStyle = skyGrad;
+  ctx.fillRect(0, 0, W, horizonY + 2);
+
+  STARS.forEach(s => {
+    const twinkle = s.a * (0.75 + 0.25 * Math.sin(now * 0.002 + s.x * 40));
+    ctx.fillStyle = `rgba(242,241,236,${twinkle})`;
+    ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI*2); ctx.fill();
+  });
+
+  const moonX = W * 0.72, moonY = H * 0.17;
+  const moonGlow = ctx.createRadialGradient(moonX, moonY, 12, moonX, moonY, 110);
+  moonGlow.addColorStop(0, 'rgba(242,241,236,0.22)');
+  moonGlow.addColorStop(1, 'rgba(242,241,236,0)');
+  ctx.fillStyle = moonGlow;
+  ctx.beginPath(); ctx.arc(moonX, moonY, 110, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#F2F1EC';
+  ctx.beginPath(); ctx.arc(moonX, moonY, 26, 0, Math.PI*2); ctx.fill();
+
+  const cityShift = -curveAt(progress) * 40;
+  ctx.fillStyle = '#11120E';
+  for (let i = -2; i < 24; i++){
+    const bx = ((i * 86 + cityShift) % (W + 180)) - 90;
+    const bh = 28 + ((i * 53) % 72);
+    ctx.fillRect(bx, horizonY - bh, 58, bh);
+    ctx.fillStyle = i % 3 === 0 ? 'rgba(212,255,58,0.25)' : 'rgba(255,190,110,0.2)';
+    for (let wy = 8; wy < bh - 8; wy += 12){
+      if ((i + wy) % 2 === 0) ctx.fillRect(bx + 10, horizonY - bh + wy, 6, 4);
+      if ((i + wy) % 3 === 0) ctx.fillRect(bx + 32, horizonY - bh + wy, 6, 4);
+    }
+    ctx.fillStyle = '#11120E';
+  }
+
+  const segCount = 68;
+  const maxViewP = 0.14;
+  const baseHalfW = Math.min(W * 0.44, 520);
+
+  ctx.fillStyle = '#15170F';
+  ctx.fillRect(0, horizonY, W, H - horizonY);
+
+  for (let i = segCount; i >= 1; i--){
+    const z0 = (i - 1) / segCount;
+    const z1 = i / segCount;
+    const p0 = progress + z0 * maxViewP;
+    const p1 = progress + z1 * maxViewP;
+
+    const proj0 = 1 / (1 + z0 * 6.5);
+    const proj1 = 1 / (1 + z1 * 6.5);
+    const y0 = horizonY + (H - horizonY) * Math.pow(proj0, 1.38);
+    const y1 = horizonY + (H - horizonY) * Math.pow(proj1, 1.38);
+
+    const curveOffset0 = (curveAt(p0) - curveAt(progress)) * W * 0.18 * (1 - proj0);
+    const curveOffset1 = (curveAt(p1) - curveAt(progress)) * W * 0.18 * (1 - proj1);
+    const cx0 = W * 0.5 + curveOffset0;
+    const cx1 = W * 0.5 + curveOffset1;
+    const hw0 = baseHalfW * proj0;
+    const hw1 = baseHalfW * proj1;
+
+    const bandIdx = Math.floor(p0 * 240);
+    ctx.fillStyle = bandIdx % 2 === 0 ? '#171911' : '#12140D';
+    ctx.beginPath();
+    ctx.moveTo(0, y1); ctx.lineTo(W, y1); ctx.lineTo(W, y0 + 1); ctx.lineTo(0, y0 + 1);
+    ctx.closePath(); ctx.fill();
+
+    ctx.fillStyle = bandIdx % 2 === 0 ? '#8A2E14' : '#792710';
+    ctx.beginPath();
+    ctx.moveTo(cx1 - hw1, y1); ctx.lineTo(cx1 + hw1, y1);
+    ctx.lineTo(cx0 + hw0, y0 + 1); ctx.lineTo(cx0 - hw0, y0 + 1);
+    ctx.closePath(); ctx.fill();
+
+    const kW0 = hw0 * 0.045, kW1 = hw1 * 0.045;
+    ctx.fillStyle = bandIdx % 2 === 0 ? '#F2F1EC' : '#FF5A1F';
+    ctx.beginPath();
+    ctx.moveTo(cx1 - hw1 - kW1, y1); ctx.lineTo(cx1 - hw1, y1);
+    ctx.lineTo(cx0 - hw0, y0 + 1); ctx.lineTo(cx0 - hw0 - kW0, y0 + 1);
+    ctx.closePath(); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(cx1 + hw1, y1); ctx.lineTo(cx1 + hw1 + kW1, y1);
+    ctx.lineTo(cx0 + hw0 + kW0, y0 + 1); ctx.lineTo(cx0 + hw0, y0 + 1);
+    ctx.closePath(); ctx.fill();
+
+    ctx.strokeStyle = 'rgba(242,241,236,0.34)';
+    ctx.lineWidth = Math.max(0.7, proj0 * 2.1);
+    for (let l = -2; l <= 2; l++){
+      const frac = l / 3;
+      ctx.beginPath();
+      ctx.moveTo(cx1 + hw1 * frac, y1);
+      ctx.lineTo(cx0 + hw0 * frac, y0);
+      ctx.stroke();
+    }
+
+    ctx.strokeStyle = '#D4FF3A';
+    ctx.lineWidth = Math.max(1.2, proj0 * 3.8);
+    ctx.beginPath();
+    ctx.moveTo(cx1, y1); ctx.lineTo(cx0, y0);
+    ctx.stroke();
+
+    if (bandIdx % 8 === 0 && proj0 > 0.14){
+      const lh = 135 * proj0;
+      [-1.32, 1.32].forEach(side => {
+        const lx = cx0 + hw0 * side;
+        ctx.strokeStyle = '#34362C';
+        ctx.lineWidth = Math.max(1.5, 4 * proj0);
+        ctx.beginPath(); ctx.moveTo(lx, y0); ctx.lineTo(lx, y0 - lh); ctx.stroke();
+        const lg = ctx.createRadialGradient(lx, y0 - lh, 1, lx, y0 - lh, 24 * proj0);
+        lg.addColorStop(0, 'rgba(255,224,150,0.9)');
+        lg.addColorStop(1, 'rgba(255,224,150,0)');
+        ctx.fillStyle = lg;
+        ctx.beginPath(); ctx.arc(lx, y0 - lh, 24 * proj0, 0, Math.PI*2); ctx.fill();
+      });
+    }
+  }
+
+  ORBS.forEach(o => {
+    if (o.got) return;
+    const rel = (o.p - progress) / maxViewP;
+    if (rel < 0.01 || rel > 0.96) return;
+    const proj = 1 / (1 + rel * 6.5);
+    const y = horizonY + (H - horizonY) * Math.pow(proj, 1.38);
+    const cx = W * 0.5 + (curveAt(o.p) - curveAt(progress)) * W * 0.18 * (1 - proj);
+    const hw = baseHalfW * proj;
+    const ox = cx + hw * o.lane * 0.72;
+    const oy = y - 14 * proj + Math.sin(now*0.006 + o.p*50)*4*proj;
+    const r = Math.max(3, 12 * proj);
+    const g = ctx.createRadialGradient(ox, oy, 1, ox, oy, r*2.1);
+    g.addColorStop(0, 'rgba(212,255,58,0.95)');
+    g.addColorStop(1, 'rgba(212,255,58,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(ox, oy, r*2.1, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#D4FF3A';
+    ctx.beginPath(); ctx.arc(ox, oy, r*0.58, 0, Math.PI*2); ctx.fill();
+  });
+
+  STAGES.slice().reverse().forEach(st => {
+    const rel = (st.pos - progress) / maxViewP;
+    if (rel < -0.02 || rel > 0.98) return;
+    const proj = 1 / (1 + Math.max(0, rel) * 6.5);
+    const y = horizonY + (H - horizonY) * Math.pow(proj, 1.38);
+    const cx = W * 0.5 + (curveAt(st.pos) - curveAt(progress)) * W * 0.18 * (1 - proj);
+    const hw = baseHalfW * proj;
+
+    const gw = hw * 1.18;
+    const gh = 175 * proj;
+    ctx.strokeStyle = '#34362C';
+    ctx.lineWidth = Math.max(2, 8 * proj);
+    ctx.beginPath(); ctx.moveTo(cx - gw, y); ctx.lineTo(cx - gw, y - gh); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx + gw, y); ctx.lineTo(cx + gw, y - gh); ctx.stroke();
+
+    const bh = Math.max(12, 34 * proj);
+    ctx.fillStyle = st.volt ? '#D4FF3A' : '#0E0F0C';
+    ctx.strokeStyle = st.volt ? '#0E0F0C' : '#D4FF3A';
+    ctx.lineWidth = Math.max(1, 2.5 * proj);
+    ctx.beginPath();
+    ctx.roundRect(cx - gw - 4*proj, y - gh, (gw + 4*proj)*2, bh, 4*proj);
+    ctx.fill(); ctx.stroke();
+
+    if (proj > 0.18){
+      ctx.fillStyle = st.volt ? '#0E0F0C' : '#D4FF3A';
+      ctx.font = `900 ${Math.max(8, Math.round(18 * proj))}px "Archivo", sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(st.gantry, cx, y - gh + bh/2 + 0.5);
+    }
+
+    ctx.fillStyle = st.volt ? '#D4FF3A' : '#F2F1EC';
+    ctx.beginPath();
+    ctx.moveTo(cx - hw, y - 2*proj); ctx.lineTo(cx + hw, y - 2*proj);
+    ctx.lineTo(cx + hw, y + 3*proj); ctx.lineTo(cx - hw, y + 3*proj);
+    ctx.closePath(); ctx.fill();
+
+    const kSide = st.side === 'left' ? -1.18 : 1.18;
+    const kx = cx + hw * kSide;
+    drawKeeper(kx, y, proj * 1.18, st, now, false);
+    if (st.dualKeeper){
+      drawKeeper(kx + (st.side === 'left' ? -56 : 56)*proj, y, proj * 1.05, st, now, true);
+    }
+  });
+
+  if (keys.boost && keys.up){
+    ctx.strokeStyle = 'rgba(212,255,58,0.22)';
+    ctx.lineWidth = 1.5;
+    for (let i = 0; i < 16; i++){
+      const sx = Math.random() * W;
+      const sy = horizonY + Math.random() * (H - horizonY);
+      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(W*0.5 + (sx - W*0.5)*1.2, sy + 28); ctx.stroke();
+    }
+  }
+
+  if (progress > 0.88){
+    CONFETTI.forEach(c => {
+      c.y += c.vy * dt;
+      c.x += c.vx * dt;
+      c.rot += dt * 3;
+      if (c.y > 1.05){ c.y = -0.05; c.x = Math.random(); }
+      ctx.save();
+      ctx.translate(c.x * W, c.y * H);
+      ctx.rotate(c.rot);
+      ctx.fillStyle = c.col;
+      ctx.fillRect(-c.sz/2, -c.sz/3, c.sz, c.sz*0.6);
+      ctx.restore();
+    });
+  }
+
+  drawPlayer(now);
+}
+
+requestAnimationFrame(loop);
+})();
+</script>
 </body>
 </html>
