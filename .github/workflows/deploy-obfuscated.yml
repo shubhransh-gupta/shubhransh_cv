@@ -1,0 +1,103 @@
+name: Build & Deploy Obfuscated CV
+
+on:
+  push:
+    branches: ["master"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install obfuscation & minification tools
+        run: npm install --no-save javascript-obfuscator html-minifier-terser
+
+      - name: Extract, obfuscate JS & minify HTML/CSS
+        run: |
+          mkdir -p dist build_tmp
+          cp -r assets dist/ 2>/dev/null || true
+          for f in CNAME .nojekyll robots.txt sitemap.xml llms.txt profile_pic.png bnmit.jpg skills.png 1bg17cs094.pdf; do
+            [ -f "$f" ] && cp "$f" dist/ || true
+          done
+
+          node - <<'EOF'
+          const fs = require('fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scriptRegex = /<script>([\s\S]*?)<\/script>\s*<\/body>/i;
+          const match = html.match(scriptRegex);
+          if (!match) {
+            throw new Error('Could not find inline <script> block in index.html');
+          }
+          fs.writeFileSync('build_tmp/app.js', match[1], 'utf8');
+          const updatedHtml = html.replace(
+            scriptRegex,
+            '<script src="app.obf.js"></script>\n</body>'
+          );
+          fs.writeFileSync('build_tmp/index.html', updatedHtml, 'utf8');
+          EOF
+
+          npx javascript-obfuscator build_tmp/app.js \
+            --output dist/app.obf.js \
+            --compact true \
+            --control-flow-flattening true \
+            --control-flow-flattening-threshold 0.6 \
+            --dead-code-injection false \
+            --identifier-names-generator hexadecimal \
+            --rename-globals false \
+            --self-defending false \
+            --simplify true \
+            --split-strings true \
+            --split-strings-chunk-length 8 \
+            --string-array true \
+            --string-array-encoding base64 \
+            --string-array-index-shift true \
+            --string-array-rotate true \
+            --string-array-shuffle true \
+            --string-array-threshold 0.75 \
+            --transform-object-keys false \
+            --unicode-escape-sequence false
+
+          npx html-minifier-terser \
+            --collapse-whitespace \
+            --remove-comments \
+            --remove-redundant-attributes \
+            --minify-css true \
+            --minify-js true \
+            -o dist/index.html \
+            build_tmp/index.html
+
+          rm -rf build_tmp
+          ls -lh dist/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
