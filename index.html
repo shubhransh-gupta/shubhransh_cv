@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Shubhransh Gupta — Senior iOS Engineer · Night Grand Prix CV</title>
-<meta name="description" content="A portfolio you race through: Shubhransh Gupta's interactive iOS engineering career, case studies, open source PRs, and projects with Saina (schand-k)."/>
+<title>Shubhransh Gupta — Senior iOS Engineer · Coupang · Night Grand Prix CV</title>
+<meta name="description" content="A portfolio you race through: Shubhransh Gupta's interactive iOS engineering career at Coupang, Navi, MakeMyTrip & Nuclei, open source PRs, and projects built with Saina (schand-k)."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet"/>
@@ -14,12 +14,11 @@
   --infield:#15170F;
   --kerb:#34362C;
   --chalk:#F2F1EC;
-  --paper-card:#E8E6DE;
   --dust:#B9B8B0;
   --volt:#D4FF3A;
   --bib:#FF5A1F;
   --track:#8A2E14;
-  --panel:rgba(14,15,12,0.86);
+  --panel:rgba(14,15,12,0.84);
   --font-display:'Archivo',system-ui,sans-serif;
   --font-body:'Archivo',system-ui,sans-serif;
   --font-data:'JetBrains Mono',ui-monospace,monospace;
@@ -36,10 +35,18 @@ html,body{
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
-/* ===== CANVAS ===== */
-#race-canvas{
+/* ===== 3D WEBGL CANVAS ===== */
+#scene{
   position:fixed;inset:0;width:100%;height:100%;
   display:block;z-index:1;
+}
+
+/* ===== SUBTLE CINEMATIC VIGNETTE & FILM GRAIN ===== */
+.vignette{
+  position:fixed;inset:0;z-index:2;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 58%, transparent 45%, rgba(6,7,5,0.62) 100%),
+    linear-gradient(to bottom, rgba(6,7,5,0.45) 0%, transparent 18%, transparent 82%, rgba(6,7,5,0.65) 100%);
 }
 
 /* ===== TOP BAR ===== */
@@ -47,9 +54,9 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
   position:fixed;top:0;left:0;right:0;height:56px;z-index:30;
   display:flex;align-items:center;justify-content:space-between;
   padding:0 clamp(14px,2.4vw,28px);
-  background:rgba(14,15,12,0.76);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--kerb);
+  background:rgba(14,15,12,0.72);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,0.08);
 }
 .brand{
   display:flex;align-items:center;gap:10px;
@@ -58,11 +65,11 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
   font-size:20px;letter-spacing:.02em;text-transform:uppercase;
 }
 .brand-dot{
-  width:10px;height:10px;border-radius:50%;
+  width:9px;height:9px;border-radius:50%;
   background:var(--volt);box-shadow:0 0 12px var(--volt);
 }
 .top-links{
-  display:flex;align-items:center;gap:clamp(8px,1.5vw,18px);
+  display:flex;align-items:center;gap:clamp(6px,1.4vw,16px);
   font-family:var(--font-data);font-size:11px;font-weight:600;
   letter-spacing:.08em;text-transform:uppercase;
 }
@@ -78,12 +85,12 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 .top-btn.volt-pill:hover{background:var(--volt);color:var(--asphalt)}
 .top-btn.sound-on{color:var(--volt)}
 .progress-track{
-  position:fixed;top:56px;left:0;right:0;height:3px;z-index:31;
+  position:fixed;top:56px;left:0;right:0;height:2px;z-index:31;
   background:rgba(255,255,255,.08);
 }
 .progress-fill{
   height:100%;width:0%;background:var(--volt);
-  box-shadow:0 0 10px var(--volt);
+  box-shadow:0 0 12px var(--volt);
   transition:width .08s linear;
 }
 @media(max-width:760px){
@@ -91,47 +98,80 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
   .brand{font-size:16px}
 }
 
-/* ===== CHECKPOINT FLOATING BILLBOARD (right/left side panel) ===== */
+/* ===== CHECKPOINT STATUS PILL ===== */
+.keeper-prompt{
+  position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:20;
+  display:flex;align-items:center;gap:9px;
+  padding:6px 14px;border-radius:999px;
+  background:rgba(14,15,12,0.78);border:1px solid rgba(255,255,255,0.12);
+  backdrop-filter:blur(12px);
+  font-family:var(--font-data);font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--chalk);
+  pointer-events:none;opacity:0;transition:opacity .25s;
+}
+.keeper-prompt.active{opacity:1}
+.keeper-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--volt);
+  box-shadow:0 0 10px var(--volt);
+}
+
+/* ===== CHECKPOINT FLOATING BILLBOARD ===== */
 .billboard-layer{
-  position:fixed;inset:59px 0 92px 0;z-index:12;
+  position:fixed;inset:58px 0 92px 0;z-index:12;
   pointer-events:none;
   display:flex;align-items:center;justify-content:space-between;
   padding:0 clamp(14px,3.2vw,44px);
 }
 .billboard{
-  width:min(430px, 44vw);
+  width:min(450px, 44vw);
+  max-height:calc(100vh - 178px);
+  overflow-y:auto;
   background:var(--panel);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border:1px solid var(--kerb);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,0.12);
   border-radius:16px;
-  padding:20px 22px 20px;
+  padding:20px 22px 18px;
   pointer-events:auto;
-  opacity:0;transform:translateY(22px) scale(.97);
-  transition:opacity .32s ease, transform .38s cubic-bezier(.22,1,.36,1), border-color .2s;
-  box-shadow:0 24px 60px rgba(0,0,0,.55);
-  position:relative;overflow:hidden;
+  opacity:0;transform:translateY(20px) scale(.975);
+  transition:opacity .32s ease, transform .38s cubic-bezier(.22,1,.36,1);
+  box-shadow:0 28px 70px rgba(0,0,0,.62);
+  position:relative;
+  scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent;
 }
 .billboard::before{
   content:"";position:absolute;top:0;left:0;right:0;height:3px;
   background:linear-gradient(90deg,var(--bib),var(--volt));
+  border-radius:16px 16px 0 0;
 }
 .billboard.visible{opacity:1;transform:translateY(0) scale(1)}
+.billboard.right{margin-left:auto}
+
+/* ===== INVERTED VOLT-LIME FINISH BILLBOARD (100% HIGH CONTRAST!) ===== */
 .billboard.volt-theme{
-  background:var(--volt);color:var(--asphalt);border-color:var(--volt);
+  background:var(--volt);
+  color:var(--asphalt);
+  border-color:var(--volt);
+  box-shadow:0 28px 75px rgba(212,255,58,.24), 0 0 0 1px rgba(14,15,12,.14);
 }
 .billboard.volt-theme::before{background:var(--asphalt)}
-.billboard.volt-theme .bb-eyebrow{color:var(--asphalt);opacity:.72}
-.billboard.volt-theme .bb-body,.billboard.volt-theme .bb-sub{color:rgba(14,15,12,.82)}
-.billboard.volt-theme .bb-stat{background:rgba(14,15,12,.09);border-color:rgba(14,15,12,.2)}
-.billboard.volt-theme .bb-stat-val{color:var(--asphalt)}
-.billboard.volt-theme .bb-stat-lbl{color:rgba(14,15,12,.72)}
-.billboard.volt-theme .bb-cta{background:var(--asphalt);color:var(--volt);border-color:var(--asphalt)}
-.billboard.volt-theme .bb-cta:hover{background:#1f211a}
-.billboard.right{margin-left:auto}
-.bb-top{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  margin-bottom:8px;
-}
+.billboard.volt-theme .bb-eyebrow{color:#0E0F0C;opacity:.78}
+.billboard.volt-theme .bb-km{color:#0E0F0C;border-color:rgba(14,15,12,.45);opacity:.9}
+.billboard.volt-theme .bb-title{color:#0E0F0C}
+.billboard.volt-theme .bb-sub{color:#1d1f18;font-weight:700}
+.billboard.volt-theme .bb-body{color:#1a1c15;font-weight:500}
+.billboard.volt-theme .bb-bullets li{color:#0E0F0C;font-weight:500}
+.billboard.volt-theme .bb-bullets li::before{color:#0E0F0C}
+.billboard.volt-theme .bb-stat{background:rgba(14,15,12,.1);border-color:rgba(14,15,12,.22)}
+.billboard.volt-theme .bb-stat-val{color:#0E0F0C}
+.billboard.volt-theme .bb-stat-lbl{color:#26291f;font-weight:700}
+.billboard.volt-theme .bb-tag{background:rgba(14,15,12,.1);border-color:rgba(14,15,12,.24);color:#0E0F0C;font-weight:700}
+.billboard.volt-theme .bb-cta{background:#0E0F0C;color:var(--volt);border-color:#0E0F0C}
+.billboard.volt-theme .bb-cta:hover{background:#23261d;box-shadow:0 6px 18px rgba(14,15,12,.3)}
+.billboard.volt-theme .bb-ghost{color:#0E0F0C;border-color:rgba(14,15,12,.4);font-weight:700}
+.billboard.volt-theme .bb-ghost:hover{background:rgba(14,15,12,.1);border-color:#0E0F0C}
+.billboard.volt-theme .bb-hint{color:#26291f;opacity:.85;font-weight:700}
+
+.bb-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .bb-eyebrow{
   font-family:var(--font-data);font-size:10.5px;font-weight:700;
   letter-spacing:.12em;text-transform:uppercase;color:var(--bib);
@@ -139,47 +179,36 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 .bb-km{
   font-family:var(--font-data);font-size:10.5px;font-weight:600;
   letter-spacing:.08em;padding:2px 8px;border-radius:999px;
-  border:1px solid currentColor;opacity:.75;
+  border:1px solid currentColor;opacity:.78;color:var(--chalk);
 }
 .bb-title{
   font-family:var(--font-display);font-weight:900;
   font-variation-settings:"wdth" 75;
-  font-size:clamp(26px,3vw,38px);line-height:.95;
+  font-size:clamp(26px,2.9vw,38px);line-height:.94;
   letter-spacing:-.01em;text-transform:uppercase;
-  margin-bottom:8px;
+  color:var(--chalk);margin-bottom:7px;
 }
 .bb-sub{
-  font-family:var(--font-data);font-size:11px;color:var(--volt);
+  font-family:var(--font-data);font-size:10.5px;color:var(--volt);
   letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;
 }
-.bb-body{
-  font-size:13.5px;line-height:1.52;color:var(--dust);
-  margin-bottom:12px;
-}
-.bb-bullets{
-  list-style:none;display:flex;flex-direction:column;gap:5px;
-  margin-bottom:14px;
-}
+.bb-body{font-size:13.2px;line-height:1.54;color:var(--dust);margin-bottom:12px}
+.bb-bullets{list-style:none;display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
 .bb-bullets li{
-  font-size:12.5px;line-height:1.45;color:var(--chalk);
+  font-size:12.4px;line-height:1.45;color:var(--chalk);
   padding-left:14px;position:relative;
 }
 .bb-bullets li::before{
   content:"▸";position:absolute;left:0;color:var(--volt);font-size:11px;top:1px;
 }
-.bb-stats{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;
-}
+.bb-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
 .bb-stat{
-  background:rgba(255,255,255,.04);border:1px solid var(--kerb);
+  background:rgba(255,255,255,.045);border:1px solid var(--kerb);
   border-radius:10px;padding:8px 10px;
 }
-.bb-stat-val{
-  font-family:var(--font-data);font-weight:700;font-size:16px;
-  color:var(--volt);line-height:1.1;
-}
+.bb-stat-val{font-family:var(--font-data);font-weight:700;font-size:15.5px;color:var(--volt);line-height:1.1}
 .bb-stat-lbl{
-  font-family:var(--font-data);font-size:9px;letter-spacing:.08em;
+  font-family:var(--font-data);font-size:8.8px;letter-spacing:.08em;
   text-transform:uppercase;color:var(--dust);margin-top:3px;
 }
 .bb-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
@@ -214,25 +243,8 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 
 @media(max-width:900px){
   .billboard-layer{align-items:flex-end;padding-bottom:10px}
-  .billboard,.billboard.right{width:100%;margin:0;max-height:48vh;overflow-y:auto;padding:16px}
+  .billboard,.billboard.right{width:100%;margin:0;max-height:46vh;padding:16px}
   .bb-hint{display:none}
-}
-
-/* ===== HOLDING CHARACTER BUBBLE (DOM overlay badge) ===== */
-.keeper-prompt{
-  position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:20;
-  display:flex;align-items:center;gap:10px;
-  padding:7px 14px;border-radius:999px;
-  background:rgba(14,15,12,0.84);border:1px solid var(--kerb);
-  backdrop-filter:blur(10px);
-  font-family:var(--font-data);font-size:10.5px;letter-spacing:.08em;
-  text-transform:uppercase;color:var(--chalk);
-  pointer-events:none;opacity:0;transition:opacity .25s;
-}
-.keeper-prompt.active{opacity:1}
-.keeper-dot{
-  width:8px;height:8px;border-radius:50%;background:var(--bib);
-  box-shadow:0 0 8px var(--bib);
 }
 
 /* ===== BOTTOM GPS WATCH HUD ===== */
@@ -240,10 +252,10 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
   position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:28;
   display:flex;align-items:center;gap:clamp(10px,1.8vw,20px);
   padding:9px 18px;border-radius:999px;
-  background:rgba(14,15,12,0.88);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border:1px solid var(--kerb);
-  box-shadow:0 16px 40px rgba(0,0,0,.6);
+  background:rgba(14,15,12,0.86);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,0.12);
+  box-shadow:0 16px 44px rgba(0,0,0,.65);
   max-width:calc(100vw - 20px);
 }
 .mini-map{width:76px;height:30px;flex-shrink:0}
@@ -257,13 +269,11 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
   color:var(--chalk);font-variant-numeric:tabular-nums;
 }
 .hud-val.volt{color:var(--volt)}
-.hud-sep{width:1px;height:24px;background:var(--kerb);flex-shrink:0}
-.hud-drive{
-  display:flex;align-items:center;gap:6px;
-}
+.hud-sep{width:1px;height:24px;background:rgba(255,255,255,.12);flex-shrink:0}
+.hud-drive{display:flex;align-items:center;gap:6px}
 .drive-btn{
   width:30px;height:30px;border-radius:50%;
-  border:1px solid var(--kerb);background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);
   display:flex;align-items:center;justify-content:center;
   font-family:var(--font-data);font-size:12px;font-weight:700;
   transition:background .15s,border-color .15s,color .15s;
@@ -282,7 +292,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 /* ===== ENTRY GATE (RACE BIB) ===== */
 .gate{
   position:fixed;inset:0;z-index:100;
-  background:radial-gradient(circle at 50% 35%, rgba(30,33,22,0.92), rgba(14,15,12,0.98) 72%);
+  background:radial-gradient(circle at 50% 35%, rgba(28,31,20,0.9), rgba(10,11,8,0.97) 72%);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:20px;gap:22px;
   transition:opacity .5s ease, visibility .5s ease;
@@ -290,11 +300,10 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 .gate.hidden{opacity:0;visibility:hidden;pointer-events:none}
 .race-bib{
   position:relative;
-  width:min(460px, calc(100vw - 32px));
+  width:min(468px, calc(100vw - 32px));
   background:var(--chalk);color:var(--asphalt);
-  border-radius:14px;
-  padding:26px 28px 18px;
-  box-shadow:0 32px 90px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.15);
+  border-radius:14px;padding:26px 28px 18px;
+  box-shadow:0 36px 96px rgba(0,0,0,.78), 0 0 0 1px rgba(255,255,255,.18);
   background-image:radial-gradient(rgba(14,15,12,.06) 1px, transparent 1px);
   background-size:10px 10px;
 }
@@ -302,10 +311,8 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
   position:absolute;width:14px;height:14px;border-radius:50%;
   background:#1f211c;border:2px solid #999;box-shadow:inset 0 2px 3px rgba(0,0,0,.7);
 }
-.bib-pin.tl{top:12px;left:12px}
-.bib-pin.tr{top:12px;right:12px}
-.bib-pin.bl{bottom:12px;left:12px}
-.bib-pin.br{bottom:12px;right:12px}
+.bib-pin.tl{top:12px;left:12px}.bib-pin.tr{top:12px;right:12px}
+.bib-pin.bl{bottom:12px;left:12px}.bib-pin.br{bottom:12px;right:12px}
 .bib-top{
   display:flex;justify-content:space-between;align-items:flex-start;
   border-bottom:2px solid var(--asphalt);padding-bottom:10px;margin-bottom:12px;
@@ -324,10 +331,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
   font-family:var(--font-data);font-size:11px;font-weight:700;
   letter-spacing:.08em;padding:4px 9px;border-radius:4px;
 }
-.bib-center{
-  display:flex;align-items:center;justify-content:space-between;gap:14px;
-  padding:8px 0 12px;
-}
+.bib-center{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 0 12px}
 .bib-number{
   font-family:var(--font-display);font-weight:900;
   font-variation-settings:"wdth" 68;
@@ -416,23 +420,11 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 .course-item:hover,.course-item.active{
   border-color:var(--volt);background:rgba(212,255,58,.08);
 }
-.ci-km{
-  font-family:var(--font-data);font-size:11px;font-weight:700;
-  color:var(--volt);min-width:48px;
-}
+.ci-km{font-family:var(--font-data);font-size:11px;font-weight:700;color:var(--volt);min-width:48px}
 .ci-info{flex:1}
-.ci-name{
-  font-family:var(--font-display);font-weight:800;font-size:14px;
-  text-transform:uppercase;letter-spacing:.01em;
-}
-.ci-keeper{
-  font-family:var(--font-data);font-size:9.5px;color:var(--dust);
-  margin-top:2px;letter-spacing:.05em;text-transform:uppercase;
-}
-.drawer-links{
-  border-top:1px solid var(--kerb);padding-top:16px;
-  display:flex;flex-wrap:wrap;gap:8px;
-}
+.ci-name{font-family:var(--font-display);font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.01em}
+.ci-keeper{font-family:var(--font-data);font-size:9.5px;color:var(--dust);margin-top:2px;letter-spacing:.05em;text-transform:uppercase}
+.drawer-links{border-top:1px solid var(--kerb);padding-top:16px;display:flex;flex-wrap:wrap;gap:8px}
 .drawer-links a{
   font-family:var(--font-data);font-size:10.5px;font-weight:600;
   letter-spacing:.08em;text-transform:uppercase;
@@ -444,8 +436,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 .reader{
   position:fixed;inset:0;z-index:90;
   background:var(--chalk);color:var(--asphalt);
-  overflow-y:auto;
-  opacity:0;visibility:hidden;transform:translateY(24px);
+  overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(24px);
   transition:opacity .32s ease, transform .38s cubic-bezier(.22,1,.36,1), visibility .32s;
   user-select:text;
 }
@@ -457,164 +448,79 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
   display:flex;align-items:center;justify-content:space-between;
   padding:0 clamp(16px,4vw,48px);
 }
-.reader-back{
+.reader-back,.reader-next{
   font-family:var(--font-data);font-size:11px;font-weight:700;
-  letter-spacing:.1em;text-transform:uppercase;
+  letter-spacing:.08em;text-transform:uppercase;
   display:inline-flex;align-items:center;gap:6px;
   padding:6px 10px;border-radius:8px;
 }
-.reader-back:hover{background:rgba(14,15,12,.06)}
+.reader-back:hover,.reader-next:hover{background:rgba(14,15,12,.06)}
 .reader-brand{
   font-family:var(--font-display);font-weight:900;
   font-variation-settings:"wdth" 75;
   font-size:16px;text-transform:uppercase;letter-spacing:.02em;
 }
-.reader-next{
-  font-family:var(--font-data);font-size:11px;font-weight:700;
-  letter-spacing:.08em;text-transform:uppercase;
-  padding:6px 10px;border-radius:8px;
-}
-.reader-next:hover{background:rgba(14,15,12,.06)}
-.reader-inner{
-  max-width:1120px;margin:0 auto;
-  padding:clamp(32px,6vh,68px) clamp(18px,4vw,48px) 90px;
-}
-.reader-hero{
-  display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(24px,4vw,64px);
-  align-items:start;margin-bottom:40px;
-}
+.reader-inner{max-width:1120px;margin:0 auto;padding:clamp(32px,6vh,68px) clamp(18px,4vw,48px) 90px}
+.reader-hero{display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(24px,4vw,64px);align-items:start;margin-bottom:40px}
 @media(max-width:780px){.reader-hero{grid-template-columns:1fr}}
 .reader-eyebrow{
   font-family:var(--font-data);font-size:11.5px;font-weight:700;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--bib);
-  margin-bottom:14px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--bib);margin-bottom:14px;
 }
 .reader-h1{
   font-family:var(--font-display);font-weight:900;
   font-variation-settings:"wdth" 72;
   font-size:clamp(42px,6.8vw,86px);line-height:.9;
-  letter-spacing:-.02em;text-transform:uppercase;
-  margin-bottom:20px;
+  letter-spacing:-.02em;text-transform:uppercase;margin-bottom:20px;
 }
-.reader-lead{
-  font-size:clamp(16px,1.8vw,20px);line-height:1.5;color:#2e2f29;
-  max-width:560px;
-}
+.reader-lead{font-size:clamp(16px,1.8vw,20px);line-height:1.5;color:#2e2f29;max-width:580px}
 .role-table{border-top:1px solid rgba(14,15,12,.14)}
 .role-lbl{
   font-family:var(--font-data);font-size:10px;font-weight:700;
-  letter-spacing:.12em;text-transform:uppercase;color:#6c6d65;
-  padding:14px 0 4px;
+  letter-spacing:.12em;text-transform:uppercase;color:#6c6d65;padding:14px 0 4px;
 }
 .role-title{
   font-family:var(--font-display);font-weight:900;
   font-variation-settings:"wdth" 78;
   font-size:20px;text-transform:uppercase;padding-bottom:12px;
 }
-.role-row{
-  border-top:1px solid rgba(14,15,12,.12);
-  padding:10px 0;font-size:14px;color:#2e2f29;
-}
+.role-row{border-top:1px solid rgba(14,15,12,.12);padding:10px 0;font-size:14px;color:#2e2f29}
 
-/* Obsidian Impact Card */
-.impact-card{
-  background:var(--asphalt);color:var(--chalk);
-  border-radius:18px;padding:clamp(22px,3vw,32px);
-  margin-bottom:48px;
-}
-.impact-head{
-  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
-  margin-bottom:20px;
-}
-.impact-eyebrow{
-  font-family:var(--font-data);font-size:11px;font-weight:700;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--volt);
-}
-.impact-note{
-  font-family:var(--font-data);font-size:11px;color:var(--dust);
-}
-.impact-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
-}
+.impact-card{background:var(--asphalt);color:var(--chalk);border-radius:18px;padding:clamp(22px,3vw,32px);margin-bottom:48px}
+.impact-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.impact-eyebrow{font-family:var(--font-data);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--volt)}
+.impact-note{font-family:var(--font-data);font-size:11px;color:var(--dust)}
+.impact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(max-width:680px){.impact-grid{grid-template-columns:1fr}}
-.impact-tile{
-  background:rgba(255,255,255,.04);
-  border:1px solid rgba(255,255,255,.08);
-  border-radius:12px;padding:20px;
-}
-.impact-tile-lbl{
-  font-family:var(--font-data);font-size:10px;font-weight:600;
-  letter-spacing:.12em;text-transform:uppercase;color:var(--dust);
-  margin-bottom:10px;
-}
-.impact-tile-val{
-  font-family:var(--font-display);font-weight:900;
-  font-variation-settings:"wdth" 80;
-  font-size:clamp(34px,4vw,52px);line-height:1;color:var(--volt);
-  margin-bottom:8px;
-}
-.impact-tile-sub{
-  font-family:var(--font-data);font-size:11.5px;color:var(--dust);line-height:1.4;
-}
+.impact-tile{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:20px}
+.impact-tile-lbl{font-family:var(--font-data);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dust);margin-bottom:10px}
+.impact-tile-val{font-family:var(--font-display);font-weight:900;font-variation-settings:"wdth" 80;font-size:clamp(34px,4vw,52px);line-height:1;color:var(--volt);margin-bottom:8px}
+.impact-tile-sub{font-family:var(--font-data);font-size:11.5px;color:var(--dust);line-height:1.4}
 
-/* Reader Chapters */
-.reader-chapter{
-  border-top:1px solid rgba(14,15,12,.14);
-  padding:32px 0;
-  display:grid;grid-template-columns:220px 1fr;gap:clamp(18px,3vw,48px);
-}
+.reader-chapter{border-top:1px solid rgba(14,15,12,.14);padding:32px 0;display:grid;grid-template-columns:220px 1fr;gap:clamp(18px,3vw,48px)}
 @media(max-width:740px){.reader-chapter{grid-template-columns:1fr;gap:14px}}
-.chap-num{
-  font-family:var(--font-data);font-size:11px;font-weight:700;
-  letter-spacing:.12em;text-transform:uppercase;color:var(--bib);
-  margin-bottom:6px;
-}
-.chap-title{
-  font-family:var(--font-display);font-weight:900;
-  font-variation-settings:"wdth" 78;
-  font-size:24px;text-transform:uppercase;line-height:1;
-}
+.chap-num{font-family:var(--font-data);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--bib);margin-bottom:6px}
+.chap-title{font-family:var(--font-display);font-weight:900;font-variation-settings:"wdth" 78;font-size:24px;text-transform:uppercase;line-height:1}
 .chap-body p{font-size:15.5px;line-height:1.65;color:#272822;margin-bottom:14px}
-.split-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:8px}
-.split-card{
-  background:#fff;border:1px solid rgba(14,15,12,.12);
-  border-radius:12px;padding:18px;
-}
-.split-card-tag{
-  font-family:var(--font-data);font-size:10px;font-weight:700;
-  letter-spacing:.1em;text-transform:uppercase;color:var(--bib);margin-bottom:6px;
-}
-.split-card h4{
-  font-family:var(--font-display);font-weight:800;font-size:17px;
-  margin-bottom:6px;
-}
-.split-card p{font-size:13.5px;line-height:1.5;color:#3c3d36;margin:0}
-.split-card a{
-  display:inline-flex;align-items:center;gap:4px;margin-top:10px;
-  font-family:var(--font-data);font-size:10.5px;font-weight:700;
-  letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;
-}
+.split-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:8px}
+.split-card{background:#fff;border:1px solid rgba(14,15,12,.12);border-radius:12px;padding:18px}
+.split-card-tag{font-family:var(--font-data);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--bib);margin-bottom:6px}
+.split-card h4{font-family:var(--font-display);font-weight:800;font-size:17px;margin-bottom:6px}
+.split-card p{font-size:13.5px;line-height:1.55;color:#3c3d36;margin:0}
+.split-card a{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-family:var(--font-data);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:underline}
 .hmw-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
-.hmw-card{
-  padding:16px 18px;border-radius:12px;font-weight:700;font-size:14.5px;line-height:1.4;
-}
+.hmw-card{padding:16px 18px;border-radius:12px;font-weight:700;font-size:14.5px;line-height:1.4}
 .hmw-card.volt{background:var(--volt);color:var(--asphalt)}
 .hmw-card.dark{background:var(--asphalt);color:var(--chalk)}
-.reader-footer{
-  margin-top:44px;padding-top:24px;border-top:2px solid var(--asphalt);
-  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
-}
+.reader-footer{margin-top:44px;padding-top:24px;border-top:2px solid var(--asphalt);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
 .reader-btn{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:12px 22px;border-radius:999px;
-  font-family:var(--font-data);font-size:11px;font-weight:700;
-  letter-spacing:.08em;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;
+  font-family:var(--font-data);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
   border:2px solid var(--asphalt);transition:background .16s,color .16s;
 }
 .reader-btn.primary{background:var(--asphalt);color:var(--volt)}
 .reader-btn:hover{background:var(--volt);color:var(--asphalt)}
 
-/* Toast */
 .toast{
   position:fixed;bottom:82px;left:50%;transform:translateX(-50%) translateY(12px);
   background:var(--volt);color:var(--asphalt);
@@ -628,7 +534,8 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 </head>
 <body>
 
-<canvas id="race-canvas"></canvas>
+<canvas id="scene" data-engine="three.js r160"></canvas>
+<div class="vignette" aria-hidden="true"></div>
 
 <!-- ===== TOP HEADER ===== -->
 <header class="topbar">
@@ -647,7 +554,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 </header>
 <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
 
-<!-- ===== HOLDING CHARACTER STATUS PILL ===== -->
+<!-- ===== CHECKPOINT STATUS PILL ===== -->
 <div class="keeper-prompt" id="keeper-prompt">
   <span class="keeper-dot"></span>
   <span id="keeper-text">Flag Marshal waiting ahead</span>
@@ -693,7 +600,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
     <button class="drive-btn" id="btn-right" type="button" title="Steer Right (D/→)">→</button>
     <button class="drive-btn boost" id="btn-boost" type="button" title="Nitro Boost (Shift)">⚡</button>
   </div>
-  <span class="hud-hint">Scroll / Space / E to read</span>
+  <span class="hud-hint">Scroll / Space / E</span>
 </aside>
 
 <!-- ===== ENTRY GATE (RACE BIB) ===== -->
@@ -704,7 +611,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
     <div class="bib-top">
       <div>
         <div class="bib-name">Shubhransh Gupta</div>
-        <div class="bib-role">Senior iOS Engineer · SDE-2 · Pocket FM</div>
+        <div class="bib-role">Senior iOS Engineer · SDE-2 · Coupang</div>
       </div>
       <span class="bib-wave">WAVE A</span>
     </div>
@@ -721,19 +628,19 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
       </div>
     </div>
     <div class="bib-sponsors">
-      <span>Pocket FM · Navi · MMT · Nuclei</span>
+      <span>Coupang · Navi · MMT · Nuclei</span>
       <span>Collab: <a href="https://github.com/schand-k" target="_blank" rel="noopener">Saina (schand-k)</a></span>
     </div>
   </div>
   <div class="gate-actions">
-    <button class="start-btn" id="start-sound" type="button">Start the Race →</button>
+    <button class="start-btn" id="start-sound" type="button">Start the Run →</button>
     <button class="muted-btn" id="start-muted" type="button">or start muted</button>
   </div>
   <div class="gate-controls">
     <span class="kbd">Scroll</span> or hold <span class="kbd">Space</span> / <span class="kbd">↑</span> to drive ·
     <span class="kbd">←</span> <span class="kbd">→</span> steer lanes ·
     <span class="kbd">Shift</span> turbo ·
-    <span class="kbd">E</span> open checkpoint dossier
+    <span class="kbd">E</span> open dossier
   </div>
 </div>
 
@@ -766,76 +673,76 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 
 <div class="toast" id="toast">Email copied to clipboard</div>
 
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 (function(){
 'use strict';
 
 /* =====================================================================
-   DATA — FULL RESUME ACCUMULATED ACROSS 10 LONG CHECKPOINTS (0 → 42.195K)
+   DATA — 10 CHECKPOINTS (COUPANG, ZERO POCKET FM, RICH SPEED WORK & CREW)
 ===================================================================== */
 const TOTAL_KM = 42.195;
-const TRACK_LEN = 22000;
 
 const STAGES = [
   {
-    id:'start', km:0.0, pos:0.015, side:'left', gantry:'START',
+    id:'start', km:0.0, pos:0.018, side:'left', gantry:'START',
     eyebrow:'Stage 01/10 · Bengaluru, India',
     title:'Shubhransh Gupta',
-    sub:'Senior iOS Engineer · SDE-2 · Pocket FM',
-    keeper:'Flag Marshal', keeperSign:'GO!', keeperColor:'#D4FF3A', keeperOutfit:'#FF5A1F',
-    body:'A portfolio you race through: 5+ years of high-scale iOS architecture, shipped features for 50M+ users, 7 merged upstream OSS PRs, and side projects built with Saina (schand-k).',
+    sub:'Senior iOS Engineer · SDE-2 · Coupang',
+    keeper:'Course Marshal', sign:'GO', color:0xD4FF3A,
+    body:'A 3D portfolio you drive through: 5+ years of high-scale iOS architecture at Coupang, Navi, MakeMyTrip & Nuclei — serving 50M+ users with 7 merged upstream OSS PRs and side projects built with Saina (schand-k).',
     stats:[['5+ YRS','iOS Scale'],['99.6%','Crash-Free'],['50M+','Daily Users']],
     tags:['Swift 6','SwiftUI','UIKit','Concurrency','Swinject'],
     cta:'Open Full CV Reader',
     reader:{
       eyebrow:'Overview · Race Briefing',
       h1:'SHUBHRANSH GUPTA',
-      lead:'Senior iOS Developer (SDE-2) at Pocket FM. I treat mobile apps as real-time, high-concurrency distributed engines — engineered for millions of daily sessions across consumer audio, fintech, travel, and enterprise banking.',
+      lead:'Senior iOS Developer (SDE-2) at Coupang. I treat mobile apps as real-time, high-concurrency distributed engines — built for millions of daily sessions across e-commerce, fintech, travel, and regulated banking.',
       roleTitle:'Senior iOS Engineer',
       roles:['Bengaluru, India','+91-9108017934','gupta.subhransh@gmail.com','Collab: Saina (schand-k)'],
       impactNote:'Cumulative production footprint · 2021 – 2026',
       impact:[
-        ['EXPERIENCE','5+ YRS','Pocket FM · Navi · MakeMyTrip · Nuclei'],
-        ['STABILITY','99.6%','Crash-free sessions raised from 99.4% at Pocket FM'],
-        ['UPSTREAM OSS','7+ PRs','Apple, Google, AppLovin, Fastlane merged']
+        ['EXPERIENCE','5+ YRS','Coupang · Navi · MakeMyTrip · Nuclei'],
+        ['STABILITY','99.6%','Crash-free sessions raised from 99.4%'],
+        ['UPSTREAM OSS','7+ PRs','Apple, Google, AppLovin & Fastlane merged']
       ],
       chapters:[
         {
           num:'01 The Course', title:'Career Summary',
           paragraphs:[
             'Since graduating in Computer Science from BNM Institute of Technology (GPA 8.45/10, #1 college-wide on GeeksForGeeks), I have focused on high-scale consumer iOS systems.',
-            'My work spans monetization audio-ad engines at Pocket FM, lifecycle & CoreSpotlight architecture at Navi, cross-pod Unified Flights SDKs at MakeMyTrip, and NPCI-certified UPI banking SDKs at Nuclei.'
+            'My work spans stability, onboarding conversion, and monetization at Coupang, lifecycle & CoreSpotlight architecture at Navi, cross-pod Unified Flights SDKs at MakeMyTrip, and NPCI-certified UPI banking SDKs at Nuclei.'
           ]
         },
         {
           num:'02 Crew & Collaboration', title:'Built with Saina',
           paragraphs:[
-            'Several projects and portfolio experiments were built in collaboration with Saina (schand-k), combining systems engineering depth with bold interactive design thinking.'
+            'Several projects and interactive portfolio builds were created in collaboration with Saina (schand-k), pairing systems engineering with thoughtful design craft.'
           ],
           cards:[
-            {tag:'Collaborator', title:'Saina (schand-k)', desc:'Creative & engineering collaborator on interactive web and portfolio projects.', link:'https://github.com/schand-k', linkText:'View GitHub ↗'},
-            {tag:'Download', title:'Official PDF Resume', desc:'One-page print-ready resume updated with Pocket FM, Navi, MakeMyTrip, Nuclei & OSS merges.', link:'assets/resume/Shubhransh-Gupta-Resume.pdf', linkText:'Open PDF ↗'}
+            {tag:'Collaborator', title:'Saina (schand-k)', desc:'Design & engineering collaborator across portfolio and product projects.', link:'https://github.com/schand-k', linkText:'View GitHub ↗'},
+            {tag:'Download', title:'Official PDF Resume', desc:'One-page print-ready resume ready to view or download.', link:'assets/resume/Shubhransh-Gupta-Resume.pdf', linkText:'Open PDF ↗'}
           ]
         }
       ]
     }
   },
   {
-    id:'elevation', km:4.5, pos:0.105, side:'right', gantry:'ELEVATION',
+    id:'elevation', km:4.5, pos:0.11, side:'right', gantry:'ELEVATION',
     eyebrow:'Stage 02/10 · Career Graph',
     title:'5+ Years, One Climb',
-    sub:'2017 BNMIT → 2021 Nuclei → 2024 MMT → 2025 Navi → 2026 Pocket FM',
-    keeper:'Route Engineer', keeperSign:'CLIMB', keeperColor:'#F2F1EC', keeperOutfit:'#38BDF8',
-    body:'Every stop along this circuit raised the scale: from campus #1 coder to regulated banking SDKs, high-conversion travel flows, fintech architecture, and global audio monetization.',
+    sub:'2017 BNMIT → 2021 Nuclei → 2024 MMT → 2025 Navi → 2026 Coupang',
+    keeper:'Route Engineer', sign:'CLIMB', color:0xF2F1EC,
+    body:'Every stop along this circuit raised the engineering bar: from campus #1 coder to regulated banking SDKs, high-conversion travel flows, fintech architecture, and global e-commerce scale at Coupang.',
     stats:[['8.45','BNMIT GPA'],['#1','GFG Campus'],['4','Prod Cos']],
     tags:['B.E. CS','2017–2026','Pod Lead','Hackathon Win'],
     cta:'Read Elevation Log',
     reader:{
       eyebrow:'Timeline · 2017 – 2026',
       h1:'ONE LONG CLIMB',
-      lead:'Nine years from Computer Science foundations to leading high-scale iOS systems serving tens of millions of daily listeners, travellers, and fintech customers.',
+      lead:'Nine years from Computer Science foundations to engineering high-scale iOS systems serving tens of millions of shoppers, travellers, and fintech customers.',
       roleTitle:'Career Progression',
-      roles:['Aug 2026: Pocket FM (SDE 2)','May 2025: Navi (SDE 2)','Jan 2024: MakeMyTrip (SSE / SDE-2)','May 2021: Nuclei (SDE-1)'],
+      roles:['Aug 2026: Coupang (SDE 2)','May 2025: Navi (SDE 2)','Jan 2024: MakeMyTrip (SSE / SDE-2)','May 2021: Nuclei (SDE-1)'],
       impactNote:'Key milestones from campus to consumer scale',
       impact:[
         ['EDUCATION','8.45/10','B.E. Computer Science · BNMIT (2017–2021)'],
@@ -846,7 +753,7 @@ const STAGES = [
         {
           num:'01 Timeline', title:'The Splits',
           cards:[
-            {tag:'Aug 2026 – Present', title:'Pocket FM · SDE 2', desc:'Stability (99.4% → 99.6%), Profile Revamp v1 & v2, in/mid/post-stream audio ads.'},
+            {tag:'Aug 2026 – Present', title:'Coupang · SDE 2', desc:'Stability (99.4% → 99.6%), Profile Revamp v1 & v2, high-scale consumer e-commerce flows.'},
             {tag:'May 2025 – Mar 2026', title:'Navi · SDE 2', desc:'SceneDelegate migration, CoreSpotlight search indexing, Swinject DI, Cobalion LLM.'},
             {tag:'Jan 2024 – May 2025', title:'MakeMyTrip · SSE', desc:'Zero Cancellation, Free Date Change Insurance, Unified Flights SDK (SPM/CocoaPods).'},
             {tag:'May 2021 – Dec 2023', title:'Nuclei · SDE-1', desc:'Fund Transfer, Scan & Pay, UPI via NPCI CL Library, CoreData concurrency.'}
@@ -856,64 +763,64 @@ const STAGES = [
     }
   },
   {
-    id:'pocketfm', km:9.0, pos:0.21, side:'left', gantry:'POCKET FM',
+    id:'coupang', km:9.0, pos:0.215, side:'left', gantry:'COUPANG',
     eyebrow:'Stage 03/10 · Aug 2026 – Present',
-    title:'Pocket FM',
-    sub:'SDE 2 · Audio Platform & Monetization',
-    keeper:'Audio Marshal', keeperSign:'99.6%', keeperColor:'#FF5A1F', keeperOutfit:'#D4FF3A',
-    body:'Driving reliability, onboarding conversion, and ad monetization for one of the world’s largest audio series platforms on iOS.',
+    title:'Coupang',
+    sub:'SDE 2 · Consumer E-Commerce Platform',
+    keeper:'Lead Marshal', sign:'99.6%', color:0xFF5A1F,
+    body:'Driving reliability, onboarding conversion, and high-scale commerce flows for Coupang on iOS — engineered for millions of daily active shoppers.',
     bullets:[
       'Improved crash-free sessions from 99.4% to 99.6% by fixing critical memory leaks & stability bugs.',
-      'Built Profile Revamp v1 & v2 with smart sign-up nudges, boosting onboarding conversion.',
-      'Integrated in-stream, mid-stream, and post-stream audio ads across shows.'
+      'Built Profile Revamp v1 & v2 with smart sign-up nudges, boosting user onboarding conversion.',
+      'Hardened concurrency and checkout/monetization flows across high-traffic iOS journeys.'
     ],
-    stats:[['99.6%','Crash-Free'],['v1 & v2','Profile Rev'],['3 SLOTS','Audio Ads']],
-    tags:['Swift','Memory Profiling','Audio Ads','Conversion'],
+    stats:[['99.6%','Crash-Free'],['v1 & v2','Profile Rev'],['SCALE','E-Comm']],
+    tags:['Swift 6','Memory Profiling','SwiftUI','Stability','Conversion'],
     cta:'Read Case Study',
     reader:{
-      eyebrow:'Pocket FM · Aug 2026 – Present',
-      h1:'POCKET FM AUDIO ENGINE',
-      lead:'Stability, profile growth, and full-funnel audio ad monetization engineered for millions of daily listening hours on iOS.',
+      eyebrow:'Coupang · Aug 2026 – Present',
+      h1:'COUPANG iOS PLATFORM',
+      lead:'Stability, profile growth, and high-concurrency commerce engineering built for millions of daily shopping sessions on iOS.',
       roleTitle:'SDE 2 · iOS',
-      roles:['Stability & leak hunting','Profile Revamp v1 & v2','Audio ad lifecycle','Bengaluru, India'],
-      impactNote:'Official production outcomes at Pocket FM',
+      roles:['Stability & leak hunting','Profile Revamp v1 & v2','E-commerce flows','Bengaluru, India'],
+      impactNote:'Official production outcomes at Coupang',
       impact:[
         ['CRASH-FREE','99.6%','Up from 99.4% after fixing critical memory leaks'],
         ['ONBOARDING','v1 & v2','Profile Revamp with smart sign-up nudges'],
-        ['MONETIZATION','3X FORMATS','In-stream, mid-stream & post-stream audio ads']
+        ['ARCHITECTURE','SWIFT 6','Structured concurrency & rock-solid stability']
       ],
       chapters:[
         {
           num:'01 The Course', title:'The Challenge',
           paragraphs:[
-            'Long-running audio playback sessions expose retain cycles, background thread races, and memory pressure that quickly degrade crash-free rates on mid-tier devices.',
-            'At the same time, listeners needed frictionless sign-up prompts and reliable ad insertion without breaking episode continuity.'
+            'At e-commerce scale, subtle retain cycles, background thread races, and heavy scroll surfaces quickly erode crash-free rates on mid-tier devices.',
+            'Simultaneously, guest shoppers needed low-friction sign-up prompts inside redesigned profile flows without interrupting browsing momentum.'
           ]
         },
         {
           num:'02 Race Strategy', title:'How We Tackled It',
           hmw:[
-            {tone:'volt', text:'How might we eliminate retain cycles in long audio sessions to push crash-free sessions past 99.6%?'},
-            {tone:'dark', text:'How might we nudge guests into signed-in profiles without interrupting playback momentum?'}
+            {tone:'volt', text:'How might we eliminate retain cycles and concurrency hazards to push crash-free sessions past 99.6%?'},
+            {tone:'dark', text:'How might we lift signed-in onboarding conversion with contextual nudges in Profile Revamp v1 & v2?'}
           ]
         },
         {
           num:'03 The Splits', title:'Key Shipped Systems',
           cards:[
-            {tag:'Split A · Stability', title:'99.4% → 99.6% Crash-Free', desc:'Audited critical memory leaks and concurrency edge cases across high-traffic playback paths.'},
-            {tag:'Split B · Growth', title:'Profile Revamp v1 & v2', desc:'Built redesigned profile surfaces with contextual sign-up nudges improving user onboarding conversion.'},
-            {tag:'Split C · Revenue', title:'Audio Ad Formats', desc:'Integrated in-stream, mid-stream, and post-stream audio ads seamlessly across shows.'}
+            {tag:'Split A · Stability', title:'99.4% → 99.6% Crash-Free', desc:'Audited critical memory leaks, lifecycle edges, and concurrency bugs across high-traffic flows.'},
+            {tag:'Split B · Growth', title:'Profile Revamp v1 & v2', desc:'Built redesigned profile surfaces with smart sign-up nudges improving onboarding conversion.'},
+            {tag:'Split C · Scale', title:'High-Traffic Commerce Flows', desc:'Shipped resilient UIKit/SwiftUI modules designed for peak traffic and rapid release cycles.'}
           ]
         }
       ]
     }
   },
   {
-    id:'navi', km:14.0, pos:0.32, side:'right', gantry:'NAVI FINTECH',
+    id:'navi', km:14.0, pos:0.325, side:'right', gantry:'NAVI FINTECH',
     eyebrow:'Stage 04/10 · May 2025 – Mar 2026',
     title:'Navi',
     sub:'SDE 2 · Architecture & Search Indexing',
-    keeper:'Tech Architect', keeperSign:'DI+UI', keeperColor:'#D4FF3A', keeperOutfit:'#22C55E',
+    keeper:'Tech Architect', sign:'DI+UI', color:0xD4FF3A,
     body:'Re-architected core app lifecycle, system-level discovery, and dependency injection across high-scale fintech flows — plus won the Navi 2025 Hackathon.',
     bullets:[
       'Migrated legacy lifecycle to SceneDelegate architecture for startup reliability & scale.',
@@ -953,7 +860,7 @@ const STAGES = [
     eyebrow:'Stage 05/10 · Jan 2024 – May 2025',
     title:'MakeMyTrip',
     sub:'Senior Software Engineer (SDE-2) · Flights',
-    keeper:'Flight Marshal', keeperSign:'SDK', keeperColor:'#F2F1EC', keeperOutfit:'#EF4444',
+    keeper:'Flight Marshal', sign:'SDK', color:0xF2F1EC,
     body:'Shipped high-converting SwiftUI booking protections and built the Unified Flights SDK distributed via both SPM and CocoaPods.',
     bullets:[
       'Shipped Zero Cancellation, Free Date Change Insurance & Sort/Filter in SwiftUI.',
@@ -992,7 +899,7 @@ const STAGES = [
     eyebrow:'Stage 06/10 · May 2021 – Dec 2023',
     title:'Nuclei',
     sub:'iOS Developer (SDE-1) · Banking SDKs',
-    keeper:'Vault Keeper', keeperSign:'UPI OK', keeperColor:'#D4FF3A', keeperOutfit:'#A855F7',
+    keeper:'Vault Keeper', sign:'UPI', color:0xD4FF3A,
     body:'Built regulated core banking SDK modules embedded inside tier-1 bank apps, from NPCI UPI certification to CoreData concurrency.',
     bullets:[
       'Delivered Fund Transfer, Scan & Pay, and customer Onboarding banking flows.',
@@ -1031,8 +938,8 @@ const STAGES = [
     eyebrow:'Stage 07/10 · Technical Arsenal',
     title:'Skills Pit Stop',
     sub:'Languages · Tools · Architecture',
-    keeper:'Pit Crew Chief', keeperSign:'SPEC', keeperColor:'#FF5A1F', keeperOutfit:'#F59E0B',
-    body:'Full-stack Apple-ecosystem engineering kit — modern Swift concurrency, UIKit & SwiftUI mastery, modular DI architectures, and CI/CD shipping pipelines.',
+    keeper:'Pit Chief', sign:'SPEC', color:0xFF5A1F,
+    body:'Full-stack Apple-ecosystem engineering kit — modern Swift concurrency, UIKit & SwiftUI mastery, modular DI architectures, and automated CI/CD release pipelines.',
     tags:['Swift','SwiftUI','UIKit','Combine','Concurrency','Observable','CoreData','CoreSpotlight','APNS','Fastlane','Swinject','SPM'],
     stats:[['9+','Frameworks'],['10+','Dev Tools'],['8','Arch Patterns']],
     cta:'Inspect Full Stack',
@@ -1073,7 +980,7 @@ const STAGES = [
     eyebrow:'Stage 08/10 · 2025 – Present · Upstream',
     title:'Merged Upstream',
     sub:'Apple · Google · AppLovin · Fastlane',
-    keeper:'Git Marshal', keeperSign:'MERGED', keeperColor:'#22C55E', keeperOutfit:'#10B981',
+    keeper:'Git Marshal', sign:'PR OK', color:0x22C55E,
     body:'7 merged pull requests across flagship open-source repositories — from Apple’s Swift toolchain and MLX GPU framework to Google security scanning and Fastlane.',
     bullets:[
       'Apple: swift-argument-parser #961, swift-protobuf #2159, swift-openapi-runtime #214, mlx-swift #467',
@@ -1116,43 +1023,62 @@ const STAGES = [
     }
   },
   {
-    id:'projects', km:38.0, pos:0.87, side:'left', gantry:'PROJECTS + CREW',
-    eyebrow:'Stage 09/10 · Side Builds & Collab',
+    id:'projects', km:38.0, pos:0.87, side:'left', gantry:'SPEED WORK & CREW',
+    eyebrow:'Stage 09/10 · Side Builds & Collaboration',
     title:'Speed Work & Crew',
-    sub:'5 Products · Collaborating with Saina (schand-k)',
-    keeper:'Shubhransh & Saina', keeperSign:'TEAM', keeperColor:'#D4FF3A', keeperOutfit:'#EC4899',
+    sub:'5 Shipped Products + Collaboration with Saina (schand-k)',
+    keeper:'Shubhransh & Saina', sign:'CREW', color:0xEC4899,
     dualKeeper:true,
-    body:'Developer tools built for macOS, AI agent monitoring, compliance LLMs, and hackathons — plus ongoing creative collaboration with Saina (schand-k).',
+    body:'"Speed Work" is where I build fast, focused tools outside day-job roadmaps — native macOS developer utilities in pure Swift, AI agent safety apps, and hackathon-winning LLM platforms. "Crew" celebrates working with Saina (schand-k), who helped co-design and ship interactive web & portfolio builds.',
     bullets:[
-      'ShubhranshProxy · Native macOS HTTP(S) proxy with SSL decrypt & HAR export.',
-      'MirrorLock · Menu bar app mirroring live AI agent runs with Touch ID lock.',
-      'JSONLens · Privacy-first JSON diff, validate & node graph playground.'
+      'ShubhranshProxy — Native macOS HTTP(S) debugging proxy in pure Swift with selective SSL decryption, Map Local mock rewrites & HAR export.',
+      'MirrorLock — Native macOS menu bar app that mirrors live AI agent runs with a Touch ID hardware input lock for safe automation.',
+      'JSONLens — Privacy-first JSON playground to format, validate, run semantic diffs, and explore interactive node graphs with zero server logging.',
+      'Cobalion (Navi 2025 Winner) — LLM compliance platform that scrapes NPCI/SEBI regulatory circulars and automatically flags gaps.',
+      'POGO (Nuclei 2022) — Gift voucher and reward recharge platform engineered with Swift, Python, and MySQL.',
+      'Crew: Saina (schand-k) — Key collaborator across interactive portfolio design, UI direction & frontend craftsmanship.'
     ],
-    stats:[['5','Projects'],['macOS','Native'],['2×','Hack Wins']],
-    tags:['ShubhranshProxy','MirrorLock','JSONLens','Cobalion','POGO','schand-k'],
-    cta:'Explore Projects',
+    stats:[['5','Shipped'],['3','macOS Apps'],['2×','Hack Wins']],
+    tags:['ShubhranshProxy','MirrorLock','JSONLens','Cobalion','POGO','Saina · schand-k'],
+    cta:'Read Full Speed Work & Crew',
     reader:{
-      eyebrow:'Projects & Collaboration',
-      h1:'BUILT TO SHIP',
-      lead:'From native macOS developer utilities written in Swift to hackathon-winning LLM compliance platforms — built solo and alongside Saina (schand-k).',
-      roleTitle:'Creator & Collaborator',
-      roles:['macOS & Swift tooling','AI & LLM platforms','Hackathon wins (2022, 2025)','Collab: Saina (schand-k)'],
-      impactNote:'Personal, open-source & hackathon portfolio',
+      eyebrow:'Speed Work & Crew · Detailed Breakdown',
+      h1:'SPEED WORK & CREW',
+      lead:'Fast, independent engineering builds paired with collaborative craft. Every product here solves a concrete developer, AI-safety, or regulatory pain point — shipped end to end without bloated dependencies.',
+      roleTitle:'Builder & Collaborator',
+      roles:['3 native macOS Swift apps','2 award-winning hackathon systems','Zero-logging privacy-first design','Collaborator: Saina (schand-k)'],
+      impactNote:'Independent products & hackathon builds · 2022 – 2026',
       impact:[
-        ['MACOS APPS','3 APPS','ShubhranshProxy, MirrorLock & JSONLens'],
+        ['MACOS UTILITIES','3 APPS','ShubhranshProxy, MirrorLock & JSONLens'],
         ['HACKATHONS','2 WINS','Cobalion (Navi 2025) & POGO (Nuclei 2022)'],
-        ['COLLAB','SCHAND-K','Special thanks to Saina for project help']
+        ['COLLABORATION','SCHAND-K','Co-built & designed with Saina']
       ],
       chapters:[
         {
-          num:'01 Featured Builds', title:'5 Projects',
+          num:'01 What Is Speed Work?', title:'Native macOS Developer Tools',
+          paragraphs:[
+            'Just like intervals on a race track build raw pace, Speed Work projects are tight, high-craft tools I build to sharpen systems engineering in Swift, networking, security, and macOS UX.'
+          ],
           cards:[
-            {tag:'macOS · Swift', title:'ShubhranshProxy', desc:'Native macOS HTTP(S) proxy in Swift with SSL decrypt, Map Local & HAR export.', link:'https://shubhransh-gupta.github.io/ShubhranshProxy/', linkText:'Open Site ↗'},
-            {tag:'macOS · Menu Bar', title:'MirrorLock', desc:'Native macOS menu bar app mirroring live AI agent runs with Touch ID input lock.', link:'https://github.com/shubhransh-gupta/mirrorlock', linkText:'View Repo ↗'},
-            {tag:'macOS · Privacy-First', title:'JSONLens', desc:'JSON playground to format, validate, diff, and visualize interactive node graphs.', link:'https://shubhransh-gupta.github.io/jsonlens/', linkText:'Open Site ↗'},
-            {tag:'Navi 2025 Winner', title:'Cobalion', desc:'LLM platform scraping NPCI/SEBI circulars and alerting compliance gaps.'},
-            {tag:'Nuclei 2022', title:'POGO', desc:'Gift voucher and reward recharge platform built with Swift, Python, and MySQL.'},
-            {tag:'Collaborator', title:'Saina (schand-k)', desc:'Collaborated across portfolio & project design/engineering workflows.', link:'https://github.com/schand-k', linkText:'GitHub ↗'}
+            {tag:'macOS · Swift · Networking', title:'ShubhranshProxy', desc:'Built from scratch in pure Swift on Network.framework. Groups traffic intelligently by domain, performs selective SSL decryption, captures mobile Wi-Fi traffic with zero config, supports Map Local breakpoint rewrites, and exports full HAR files.', link:'https://shubhransh-gupta.github.io/ShubhranshProxy/', linkText:'Launch Site ↗'},
+            {tag:'macOS · AI Safety', title:'MirrorLock', desc:'Lightweight native menu bar app that mirrors live autonomous AI agent runs in real time while letting you lock keyboard/mouse input behind Touch ID so runaway commands can never interfere with your session.', link:'https://github.com/shubhransh-gupta/mirrorlock', linkText:'View GitHub ↗'},
+            {tag:'macOS · Privacy-First', title:'JSONLens', desc:'Zero-logging developer workbench for complex API payloads. Formats, validates, performs dual-pane semantic diffs, renders interactive node graphs, and generates Swift/TypeScript models locally.', link:'https://shubhransh-gupta.github.io/jsonlens/', linkText:'Launch Site ↗'}
+          ]
+        },
+        {
+          num:'02 Hackathon Builds', title:'Built Under Pressure',
+          cards:[
+            {tag:'Winner · Navi 2025', title:'Cobalion', desc:'Awarded Best Innovative Project at the Navi Hackathon. Uses LLMs to continuously scrape and parse NPCI & SEBI regulatory circulars, compare requirements against internal product specs, and alert compliance gaps automatically.'},
+            {tag:'Nuclei Hackathon 2022', title:'POGO', desc:'End-to-end gift voucher and reward recharge platform built with a Swift iOS client, Python backend services, and a relational MySQL ledger.'}
+          ]
+        },
+        {
+          num:'03 The Crew', title:'Collaboration with Saina (schand-k)',
+          paragraphs:[
+            'Great products rarely happen solo. Saina (@schand-k) has been an essential collaborator across multiple projects — helping elevate visual storytelling, UX clarity, interactive design, and co-authoring portfolio iterations.'
+          ],
+          cards:[
+            {tag:'Co-Author & Collaborator', title:'Saina (schand-k)', desc:'Collaborated on UI/UX direction, interactive web portfolios, and shipping polish across shared projects.', link:'https://github.com/schand-k', linkText:'Visit schand-k on GitHub ↗'}
           ]
         }
       ]
@@ -1163,10 +1089,10 @@ const STAGES = [
     eyebrow:'Stage 10/10 · Finisher 42.195K',
     title:'You Made It. Let’s Build Next.',
     sub:'gupta.subhransh@gmail.com · +91-9108017934',
-    keeper:'Trophy Keeper', keeperSign:'WIN!', keeperColor:'#D4FF3A', keeperOutfit:'#D4FF3A',
-    body:'Thanks for racing through my career! Ready to talk Swift 6, high-scale iOS architecture, open source, or the next ambitious product.',
+    keeper:'Finisher Marshal', sign:'WIN', color:0xD4FF3A,
+    body:'Thanks for racing through my 5+ year iOS engineering career! Open to discussing Swift 6, high-scale mobile architecture at Coupang, open source, or your next ambitious build.',
     stats:[['42.195','KM Done'],['8.45','BNMIT GPA'],['2026','Race Day']],
-    tags:['Bengaluru','Remote OK','SDE-2','iOS'],
+    tags:['Bengaluru','Coupang SDE-2','Swift 6','Open Source'],
     cta:'Copy Email',
     copyEmail:true,
     reader:{
@@ -1197,10 +1123,9 @@ const STAGES = [
 ];
 
 /* =====================================================================
-   DOM REFERENCES
+   DOM REFS
 ===================================================================== */
-const canvas = document.getElementById('race-canvas');
-const ctx = canvas.getContext('2d');
+const canvas = document.getElementById('scene');
 const gateEl = document.getElementById('gate');
 const billboardEl = document.getElementById('billboard');
 const keeperPrompt = document.getElementById('keeper-prompt');
@@ -1226,12 +1151,9 @@ const readerNext = document.getElementById('reader-next');
 const toastEl = document.getElementById('toast');
 
 /* =====================================================================
-   AUDIO (SYNTHESIZED WEB AUDIO — ZERO EXTERNAL FILES)
+   WEB AUDIO (SYNTHESIZED — ZERO EXTERNAL FILES)
 ===================================================================== */
-let audioCtx = null;
-let soundOn = false;
-let engineOsc = null, engineGain = null;
-
+let audioCtx = null, soundOn = false, engineOsc = null, engineGain = null;
 function initAudio(){
   if (audioCtx) return;
   try {
@@ -1240,10 +1162,10 @@ function initAudio(){
     engineOsc = audioCtx.createOscillator();
     engineGain = audioCtx.createGain();
     engineOsc.type = 'sawtooth';
-    engineOsc.frequency.value = 52;
+    engineOsc.frequency.value = 50;
     const filter = audioCtx.createBiquadFilter();
     filter.type = 'lowpass';
-    filter.frequency.value = 180;
+    filter.frequency.value = 175;
     engineGain.gain.value = 0;
     engineOsc.connect(filter);
     filter.connect(engineGain);
@@ -1259,7 +1181,7 @@ function playChime(freq=660, dur=0.14){
     o.type = 'triangle';
     o.frequency.setValueAtTime(freq, audioCtx.currentTime);
     o.frequency.exponentialRampToValueAtTime(freq*1.45, audioCtx.currentTime + dur);
-    g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    g.gain.setValueAtTime(0.075, audioCtx.currentTime);
     g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
     o.connect(g); g.connect(audioCtx.destination);
     o.start(); o.stop(audioCtx.currentTime + dur);
@@ -1283,47 +1205,617 @@ soundToggle.addEventListener('click', () => setSound(!soundOn));
 /* =====================================================================
    GAME STATE
 ===================================================================== */
-let started = false;
-let readerOpen = false;
-let drawerOpen = false;
-let progress = 0;
-let targetScroll = 0;
-let speed = 0;
-let laneX = 0;
-let laneVel = 0;
-let score = 0;
-let startTime = 0;
-let activeStageIdx = 0;
-let lastRenderedStage = -1;
-let keys = { up:false, down:false, left:false, right:false, boost:false };
+let started = false, readerOpen = false, drawerOpen = false;
+let progress = 0, targetScroll = 0, speed = 0;
+let laneX = 0, laneVel = 0, score = 0, startTime = 0;
+let activeStageIdx = 0, lastRenderedStage = -1;
+const keys = { up:false, down:false, left:false, right:false, boost:false };
 
+/* =====================================================================
+   REALISTIC 3D SCENE — THREE.JS r160
+===================================================================== */
+const COURSE_LENGTH = 840; // Long, sweeping 3D night stadium track
+const TRACK_WIDTH = 14.5;
+
+function trackPoint(p){
+  const z = -p * COURSE_LENGTH;
+  const x = Math.sin(p * Math.PI * 5.2) * 24 + Math.sin(p * Math.PI * 10.4 + 0.8) * 8;
+  return new THREE.Vector3(x, 0, z);
+}
+function trackTangent(p){
+  const eps = 0.0005;
+  const a = trackPoint(Math.max(0, p - eps));
+  const b = trackPoint(Math.min(1, p + eps));
+  return b.sub(a).normalize();
+}
+
+function makeCanvasTex(w, h, drawFn, rx=1, ry=1){
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  drawFn(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = THREE.RepeatWrapping;
+  t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(rx, ry);
+  t.anisotropy = 8;
+  return t;
+}
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, powerPreference:'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.18;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0B0D09);
+scene.fog = new THREE.FogExp2(0x0C0E0A, 0.0115);
+
+const camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.2, 420);
+
+/* Lighting — Cinematic Night Stadium */
+scene.add(new THREE.HemisphereLight(0x6e7b8b, 0x1a1c14, 0.72));
+
+const moonLight = new THREE.DirectionalLight(0xdce6ff, 0.95);
+moonLight.position.set(60, 110, -40);
+scene.add(moonLight);
+
+const carSpot = new THREE.SpotLight(0xfff1d6, 3.6, 52, Math.PI * 0.22, 0.55, 1.4);
+scene.add(carSpot);
+scene.add(carSpot.target);
+
+/* Starry sky dome + luminous moon */
+const starGeo = new THREE.BufferGeometry();
+const starPos = new Float32Array(1200 * 3);
+for (let i = 0; i < 1200; i++){
+  const theta = Math.random() * Math.PI * 2;
+  const phi = Math.random() * Math.PI * 0.44;
+  const r = 240;
+  starPos[i*3]   = r * Math.sin(phi) * Math.cos(theta);
+  starPos[i*3+1] = r * Math.cos(phi) + 12;
+  starPos[i*3+2] = r * Math.sin(phi) * Math.sin(theta) - 320;
+}
+starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color:0xf2f1ec, size:0.9, transparent:true, opacity:0.85, fog:false })));
+
+const moonMesh = new THREE.Mesh(
+  new THREE.SphereGeometry(14, 32, 32),
+  new THREE.MeshBasicMaterial({ color:0xf2f1ec, fog:false })
+);
+moonMesh.position.set(95, 92, -310);
+scene.add(moonMesh);
+
+const moonHalo = new THREE.Mesh(
+  new THREE.SphereGeometry(24, 32, 32),
+  new THREE.MeshBasicMaterial({ color:0xdde6ff, transparent:true, opacity:0.12, fog:false })
+);
+moonHalo.position.copy(moonMesh.position);
+scene.add(moonHalo);
+
+/* Ground Infield Plane */
+const groundTex = makeCanvasTex(256, 256, (c,w,h) => {
+  c.fillStyle = '#14170E';
+  c.fillRect(0,0,w,h);
+  for (let i=0;i<1800;i++){
+    c.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.025)' : 'rgba(0,0,0,0.08)';
+    c.fillRect(Math.random()*w, Math.random()*h, 2, 2);
+  }
+}, 40, 120);
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(560, COURSE_LENGTH + 400),
+  new THREE.MeshStandardMaterial({ map:groundTex, roughness:0.95, metalness:0.05 })
+);
+ground.rotation.x = -Math.PI/2;
+ground.position.set(0, -0.04, -COURSE_LENGTH/2);
+ground.receiveShadow = true;
+scene.add(ground);
+
+/* Procedural 6-Lane Terracotta Track Ribbon with Specular Grain */
+const trackTex = makeCanvasTex(512, 512, (c,w,h) => {
+  c.fillStyle = '#7E2811';
+  c.fillRect(0,0,w,h);
+  // rubberized granule grain
+  for (let i=0;i<6000;i++){
+    const a = 0.04 + Math.random()*0.07;
+    c.fillStyle = Math.random()>0.5 ? `rgba(255,200,170,${a})` : `rgba(25,6,2,${a+0.05})`;
+    c.fillRect(Math.random()*w, Math.random()*h, 2, 2);
+  }
+  // 6 crisp white lane lines
+  c.fillStyle = 'rgba(242,241,236,0.72)';
+  for (let i=0;i<=6;i++){
+    const lx = (i/6) * w;
+    c.fillRect(lx - (i===0||i===6 ? 6 : 2.5), 0, i===0||i===6 ? 12 : 5, h);
+  }
+  // dashed subtle lane ticks
+  c.fillStyle = 'rgba(255,90,31,0.18)';
+  c.fillRect(0, 0, w, 6);
+}, 1, 140);
+
+function buildTrackRibbon(width, yOffset, mat){
+  const segs = 260;
+  const positions = new Float32Array((segs+1)*2*3);
+  const uvs = new Float32Array((segs+1)*2*2);
+  const indices = [];
+  for (let i=0;i<=segs;i++){
+    const p = i/segs;
+    const pt = trackPoint(p);
+    const tan = trackTangent(p);
+    const right = new THREE.Vector3(-tan.z, 0, tan.x).normalize();
+    const l = pt.clone().addScaledVector(right, -width/2);
+    const r = pt.clone().addScaledVector(right, width/2);
+    positions[i*6]   = l.x; positions[i*6+1] = yOffset; positions[i*6+2] = l.z;
+    positions[i*6+3] = r.x; positions[i*6+4] = yOffset; positions[i*6+5] = r.z;
+    uvs[i*4] = 0; uvs[i*4+1] = p;
+    uvs[i*4+2] = 1; uvs[i*4+3] = p;
+    if (i < segs){
+      const a = i*2, b = i*2+1, c = i*2+2, d = i*2+3;
+      indices.push(a,b,c, b,d,c);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(positions,3));
+  g.setAttribute('uv', new THREE.BufferAttribute(uvs,2));
+  g.setIndex(indices);
+  g.computeVertexNormals();
+  const m = new THREE.Mesh(g, mat);
+  m.receiveShadow = true;
+  return m;
+}
+
+scene.add(buildTrackRibbon(
+  TRACK_WIDTH, 0.0,
+  new THREE.MeshStandardMaterial({ map:trackTex, roughness:0.46, metalness:0.14 })
+));
+
+/* Glowing Neon-Volt Center Pacing Line */
+const paceLinePts = [];
+for (let i=0;i<=260;i++){
+  const pt = trackPoint(i/260);
+  paceLinePts.push(new THREE.Vector3(pt.x, 0.04, pt.z));
+}
+const paceCurve = new THREE.CatmullRomCurve3(paceLinePts);
+const paceTube = new THREE.Mesh(
+  new THREE.TubeGeometry(paceCurve, 320, 0.075, 6, false),
+  new THREE.MeshBasicMaterial({ color:0xD4FF3A })
+);
+scene.add(paceTube);
+
+/* Leading Neon-Volt Orb pacing ahead */
+const pacerOrb = new THREE.Mesh(
+  new THREE.SphereGeometry(0.32, 16, 16),
+  new THREE.MeshBasicMaterial({ color:0xD4FF3A })
+);
+const pacerOrbLight = new THREE.PointLight(0xD4FF3A, 2.5, 16);
+pacerOrb.add(pacerOrbLight);
+scene.add(pacerOrb);
+
+/* Trackside Barriers, Floodlights, Trees & Night City Skyline */
+const barrierMatWhite = new THREE.MeshStandardMaterial({ color:0xf2f1ec, roughness:0.55 });
+const barrierMatOrange = new THREE.MeshStandardMaterial({ color:0xff5a1f, roughness:0.55 });
+const poleMat = new THREE.MeshStandardMaterial({ color:0x2b2e26, metalness:0.65, roughness:0.35 });
+const bulbMat = new THREE.MeshBasicMaterial({ color:0xffe4ad });
+const treeTrunkMat = new THREE.MeshStandardMaterial({ color:0x2a221c, roughness:0.9 });
+const treeLeafMat = new THREE.MeshStandardMaterial({ color:0x1b2817, roughness:0.85 });
+
+const cityTex = makeCanvasTex(128, 256, (c,w,h) => {
+  c.fillStyle = '#0e100c';
+  c.fillRect(0,0,w,h);
+  for (let y=12;y<h-12;y+=16){
+    for (let x=10;x<w-10;x+=18){
+      if (Math.random() > 0.56){
+        c.fillStyle = Math.random() > 0.85 ? 'rgba(212,255,58,0.55)' : 'rgba(255,214,148,0.42)';
+        c.fillRect(x, y, 8, 8);
+      }
+    }
+  }
+});
+
+for (let i = 0; i < 66; i++){
+  const p = i / 66;
+  const pt = trackPoint(p);
+  const tan = trackTangent(p);
+  const right = new THREE.Vector3(-tan.z, 0, tan.x).normalize();
+
+  // Barriers both sides
+  [-1, 1].forEach(side => {
+    const bx = pt.x + right.x * side * (TRACK_WIDTH/2 + 0.9);
+    const bz = pt.z + right.z * side * (TRACK_WIDTH/2 + 0.9);
+    const bar = new THREE.Mesh(
+      new THREE.BoxGeometry(0.32, 0.82, 4.6),
+      i % 2 === 0 ? barrierMatWhite : barrierMatOrange
+    );
+    bar.position.set(bx, 0.41, bz);
+    bar.rotation.y = Math.atan2(tan.x, tan.z);
+    scene.add(bar);
+
+    // Architectural stadium floodlight poles every 3rd segment
+    if (i % 3 === 0){
+      const lx = pt.x + right.x * side * (TRACK_WIDTH/2 + 2.6);
+      const lz = pt.z + right.z * side * (TRACK_WIDTH/2 + 2.6);
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.16, 8.8, 8), poleMat);
+      pole.position.set(lx, 4.4, lz);
+      scene.add(pole);
+
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.14, 0.25), poleMat);
+      arm.position.set(lx - right.x * side * 0.8, 8.75, lz - right.z * side * 0.8);
+      arm.rotation.y = Math.atan2(tan.x, tan.z);
+      scene.add(arm);
+
+      const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.14, 0.4), bulbMat);
+      lamp.position.set(lx - right.x * side * 1.4, 8.65, lz - right.z * side * 1.4);
+      scene.add(lamp);
+
+      if (i % 6 === 0){
+        const pl = new THREE.PointLight(0xffdfb0, 1.8, 28, 1.6);
+        pl.position.set(lamp.position.x, 8.2, lamp.position.z);
+        scene.add(pl);
+      }
+    }
+
+    // Dark night park trees behind barriers
+    if (i % 2 === 0){
+      const tx = pt.x + right.x * side * (TRACK_WIDTH/2 + 6 + Math.random()*7);
+      const tz = pt.z + right.z * side * (TRACK_WIDTH/2 + 6 + Math.random()*7);
+      const h = 4.2 + Math.random()*3.5;
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.25, h*0.45, 7), treeTrunkMat);
+      trunk.position.set(tx, h*0.225, tz);
+      scene.add(trunk);
+      const canopy = new THREE.Mesh(new THREE.DodecahedronGeometry(1.6 + Math.random()*0.9, 1), treeLeafMat);
+      canopy.position.set(tx, h*0.62, tz);
+      scene.add(canopy);
+    }
+
+    // Distant lit night-city skyscrapers
+    if (i % 5 === 0){
+      const cx = pt.x + right.x * side * (46 + Math.random()*44);
+      const cz = pt.z + right.z * side * (16 + Math.random()*16);
+      const bw = 10 + Math.random()*10;
+      const bh = 22 + Math.random()*42;
+      const bldg = new THREE.Mesh(
+        new THREE.BoxGeometry(bw, bh, bw),
+        new THREE.MeshStandardMaterial({ map:cityTex, roughness:0.7, metalness:0.25, emissive:0xffffff, emissiveMap:cityTex, emissiveIntensity:0.55 })
+      );
+      bldg.position.set(cx, bh/2, cz);
+      scene.add(bldg);
+    }
+  });
+}
+
+/* ===== REALISTIC 3D OVERHEAD GANTRIES & REFINED CHECKPOINT MARSHALS ===== */
+function makeBannerTex(text, isVolt){
+  return makeCanvasTex(1024, 160, (c,w,h) => {
+    c.fillStyle = isVolt ? '#D4FF3A' : '#0E0F0C';
+    c.fillRect(0,0,w,h);
+    c.strokeStyle = isVolt ? '#0E0F0C' : '#D4FF3A';
+    c.lineWidth = 10;
+    c.strokeRect(8,8,w-16,h-16);
+    c.fillStyle = isVolt ? '#0E0F0C' : '#D4FF3A';
+    c.font = '900 84px "Archivo", Arial, sans-serif';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText(text, w/2, h/2 + 4);
+  });
+}
+
+function makeSignTex(text, accentHex){
+  return makeCanvasTex(256, 128, (c,w,h) => {
+    c.fillStyle = '#0E0F0C';
+    c.fillRect(0,0,w,h);
+    c.strokeStyle = accentHex;
+    c.lineWidth = 10;
+    c.strokeRect(8,8,w-16,h-16);
+    c.fillStyle = accentHex;
+    c.font = '900 56px "JetBrains Mono", monospace';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText(text, w/2, h/2 + 3);
+  });
+}
+
+function createMarshal3D(accentColor, signText, isSecond){
+  const g = new THREE.Group();
+  const suitColor = isSecond ? 0x22251d : 0x161812;
+  const suitMat = new THREE.MeshStandardMaterial({ color:suitColor, roughness:0.55, metalness:0.25 });
+  const accentMat = new THREE.MeshStandardMaterial({ color:accentColor, emissive:accentColor, emissiveIntensity:0.35, roughness:0.35 });
+  const skinMat = new THREE.MeshStandardMaterial({ color:0xd8b18e, roughness:0.65 });
+  const darkMetal = new THREE.MeshStandardMaterial({ color:0x34362C, metalness:0.8, roughness:0.25 });
+
+  // Ground halo ring
+  const ring = new THREE.Mesh(
+    new THREE.RingGeometry(0.68, 0.85, 32),
+    new THREE.MeshBasicMaterial({ color:accentColor, side:THREE.DoubleSide, transparent:true, opacity:0.65 })
+  );
+  ring.rotation.x = -Math.PI/2;
+  ring.position.y = 0.03;
+  g.add(ring);
+
+  // Legs
+  [-0.17, 0.17].forEach(lx => {
+    const leg = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.62, 6, 12), suitMat);
+    leg.position.set(lx, 0.45, 0);
+    leg.castShadow = true;
+    g.add(leg);
+  });
+
+  // Sculpted torso jacket with glowing chest harness
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.27, 0.56, 8, 16), suitMat);
+  torso.position.set(0, 1.24, 0);
+  torso.castShadow = true;
+  g.add(torso);
+
+  const vest = new THREE.Mesh(new THREE.CylinderGeometry(0.295, 0.275, 0.52, 16), accentMat);
+  vest.position.set(0, 1.24, 0);
+  g.add(vest);
+
+  // Head + sleek visor helmet
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 20, 20), skinMat);
+  head.position.set(0, 1.88, 0);
+  g.add(head);
+
+  const helmet = new THREE.Mesh(
+    new THREE.SphereGeometry(0.225, 20, 20, 0, Math.PI*2, 0, Math.PI*0.62),
+    new THREE.MeshStandardMaterial({ color:0x11120e, metalness:0.65, roughness:0.2 })
+  );
+  helmet.position.set(0, 1.9, 0);
+  g.add(helmet);
+
+  const visor = new THREE.Mesh(
+    new THREE.BoxGeometry(0.28, 0.08, 0.16),
+    new THREE.MeshBasicMaterial({ color:accentColor })
+  );
+  visor.position.set(0, 1.88, 0.17);
+  g.add(visor);
+
+  // Raised arm holding LED checkpoint paddle
+  const armPivot = new THREE.Group();
+  armPivot.position.set(0.32, 1.44, 0);
+  const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.085, 0.52, 6, 10), suitMat);
+  arm.position.set(0.14, 0.24, 0.08);
+  arm.rotation.z = -0.5;
+  armPivot.add(arm);
+
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 1.7, 10), darkMetal);
+  pole.position.set(0.36, 0.72, 0.1);
+  armPivot.add(pole);
+
+  const hex = '#' + accentColor.toString(16).padStart(6,'0');
+  const signTex = makeSignTex(signText, hex);
+  const signBoard = new THREE.Mesh(
+    new THREE.BoxGeometry(1.15, 0.58, 0.08),
+    new THREE.MeshBasicMaterial({ map:signTex })
+  );
+  signBoard.position.set(0.36, 1.62, 0.1);
+  armPivot.add(signBoard);
+
+  g.add(armPivot);
+  g.userData.armPivot = armPivot;
+  return g;
+}
+
+const marshals = [];
+let finisherMedal = null;
+const confettiPieces = [];
+
+STAGES.forEach(st => {
+  const pt = trackPoint(st.pos);
+  const tan = trackTangent(st.pos);
+  const right = new THREE.Vector3(-tan.z, 0, tan.x).normalize();
+  const yaw = Math.atan2(tan.x, tan.z);
+
+  const gantry = new THREE.Group();
+  gantry.position.copy(pt);
+  gantry.rotation.y = yaw;
+
+  const span = TRACK_WIDTH + 3.2;
+  const h = 7.4;
+  [-span/2, span/2].forEach(gx => {
+    const col = new THREE.Mesh(new THREE.BoxGeometry(0.45, h, 0.45), poleMat);
+    col.position.set(gx, h/2, 0);
+    gantry.add(col);
+  });
+  const beam = new THREE.Mesh(new THREE.BoxGeometry(span + 0.8, 0.35, 0.48), poleMat);
+  beam.position.set(0, h, 0);
+  gantry.add(beam);
+
+  const banner = new THREE.Mesh(
+    new THREE.BoxGeometry(span - 0.4, 1.45, 0.18),
+    new THREE.MeshBasicMaterial({ map:makeBannerTex(st.gantry, !!st.volt) })
+  );
+  banner.position.set(0, h - 0.9, 0.18);
+  gantry.add(banner);
+
+  // Subtle LED glow strip under gantry
+  const strip = new THREE.Mesh(
+    new THREE.BoxGeometry(TRACK_WIDTH, 0.08, 0.18),
+    new THREE.MeshBasicMaterial({ color:st.volt ? 0xD4FF3A : st.color })
+  );
+  strip.position.set(0, h - 1.68, 0.18);
+  gantry.add(strip);
+
+  // Painted checkpoint line
+  const line = new THREE.Mesh(
+    new THREE.PlaneGeometry(TRACK_WIDTH, 0.38),
+    new THREE.MeshBasicMaterial({ color:st.volt ? 0xD4FF3A : 0xF2F1EC })
+  );
+  line.rotation.x = -Math.PI/2;
+  line.position.y = 0.025;
+  gantry.add(line);
+
+  scene.add(gantry);
+
+  // Realistic 3D Holding Marshal(s) beside the track
+  const mSide = st.side === 'left' ? -1 : 1;
+  const mPos = pt.clone().addScaledVector(right, mSide * (TRACK_WIDTH/2 + 2.0));
+  const m = createMarshal3D(st.color, st.sign, false);
+  m.position.copy(mPos);
+  m.lookAt(pt.x - tan.x*10, 0, pt.z - tan.z*10);
+  scene.add(m);
+  marshals.push(m);
+
+  if (st.dualKeeper){
+    const m2Pos = pt.clone().addScaledVector(right, mSide * (TRACK_WIDTH/2 + 3.4)).addScaledVector(tan, -1.6);
+    const m2 = createMarshal3D(0xD4FF3A, 'SAINA', true);
+    m2.position.copy(m2Pos);
+    m2.lookAt(pt.x - tan.x*10, 0, pt.z - tan.z*10);
+    scene.add(m2);
+    marshals.push(m2);
+  }
+
+  // Finish-line 3D floating gold/volt medal & confetti
+  if (st.id === 'finish'){
+    const medalGroup = new THREE.Group();
+    const disc = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.55, 1.55, 0.22, 48),
+      new THREE.MeshStandardMaterial({ color:0xD4FF3A, metalness:0.88, roughness:0.18, emissive:0x607800, emissiveIntensity:0.35 })
+    );
+    disc.rotation.x = Math.PI/2;
+    medalGroup.add(disc);
+    const rim = new THREE.Mesh(
+      new THREE.TorusGeometry(1.55, 0.14, 16, 48),
+      new THREE.MeshStandardMaterial({ color:0xf2f1ec, metalness:0.9, roughness:0.15 })
+    );
+    medalGroup.add(rim);
+    medalGroup.position.set(pt.x, 3.3, pt.z - 2);
+    scene.add(medalGroup);
+    finisherMedal = medalGroup;
+
+    const cCols = [0xD4FF3A, 0xFF5A1F, 0xF2F1EC];
+    for (let k=0;k<75;k++){
+      const cf = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.28, 0.16),
+        new THREE.MeshBasicMaterial({ color:cCols[k%3], side:THREE.DoubleSide })
+      );
+      cf.position.set(pt.x + (Math.random()-0.5)*16, 2 + Math.random()*9, pt.z + (Math.random()-0.5)*12);
+      cf.userData = { vy:0.025 + Math.random()*0.04, vr:0.03 + Math.random()*0.05, baseY:pt.y + 8 };
+      scene.add(cf);
+      confettiPieces.push(cf);
+    }
+  }
+});
+
+/* ===== COLLECTIBLE NEON-VOLT ORBS ===== */
 const ORBS = [];
-for (let i = 0; i < 48; i++){
-  ORBS.push({
-    p: 0.04 + (i / 48) * 0.90,
-    lane: Math.sin(i * 1.9) * 0.72,
-    got: false
-  });
+const orbGeo = new THREE.SphereGeometry(0.28, 16, 16);
+const orbMat = new THREE.MeshBasicMaterial({ color:0xD4FF3A });
+for (let i=0;i<44;i++){
+  const op = 0.045 + (i/44)*0.89;
+  const lane = Math.sin(i*1.9) * 0.72;
+  const pt = trackPoint(op);
+  const tan = trackTangent(op);
+  const right = new THREE.Vector3(-tan.z, 0, tan.x).normalize();
+  const mesh = new THREE.Mesh(orbGeo, orbMat);
+  mesh.position.set(pt.x + right.x*lane*(TRACK_WIDTH*0.36), 0.72, pt.z + right.z*lane*(TRACK_WIDTH*0.36));
+  scene.add(mesh);
+  ORBS.push({ p:op, lane, got:false, mesh });
 }
 
-const STARS = [];
-for (let i = 0; i < 140; i++){
-  STARS.push({ x: Math.random(), y: Math.random() * 0.44, r: 0.6 + Math.random()*1.5, a: 0.25 + Math.random()*0.75 });
-}
+/* ===== REALISTIC 3D PROTOTYPE HYPERCAR (SLEEK MATTE-CARBON + VOLT TRIM) ===== */
+const car = new THREE.Group();
+const carbonMat = new THREE.MeshStandardMaterial({ color:0x171914, metalness:0.78, roughness:0.22 });
+const aeroMat   = new THREE.MeshStandardMaterial({ color:0x0c0d0a, metalness:0.6, roughness:0.35 });
+const glassMat  = new THREE.MeshStandardMaterial({ color:0x18222c, metalness:0.95, roughness:0.08 });
+const voltMat   = new THREE.MeshBasicMaterial({ color:0xD4FF3A });
+const tailMat   = new THREE.MeshBasicMaterial({ color:0xFF3322 });
+const headMat   = new THREE.MeshBasicMaterial({ color:0xfff6e0 });
+const tireMat   = new THREE.MeshStandardMaterial({ color:0x111111, roughness:0.88, metalness:0.05 });
+const rimMat    = new THREE.MeshStandardMaterial({ color:0xc8cac2, metalness:0.92, roughness:0.18 });
 
-const CONFETTI = [];
-for (let i = 0; i < 90; i++){
-  CONFETTI.push({
-    x: Math.random(), y: Math.random(), vy: 0.2 + Math.random()*0.35,
-    vx: (Math.random()-0.5)*0.12, sz: 4 + Math.random()*6,
-    col: i % 3 === 0 ? '#D4FF3A' : i % 3 === 1 ? '#FF5A1F' : '#F2F1EC',
-    rot: Math.random()*Math.PI*2
-  });
-}
+// Low sculpted undertray + splitter
+const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.12, 0.34, 4.72), carbonMat);
+chassis.position.set(0, 0.44, 0);
+chassis.castShadow = true;
+car.add(chassis);
 
-function curveAt(worldP){
-  return Math.sin(worldP * Math.PI * 6.5) * 0.7 + Math.sin(worldP * Math.PI * 13 + 1.2) * 0.3;
-}
+// Tapered nose cone
+const nose = new THREE.Mesh(new THREE.BoxGeometry(1.66, 0.24, 1.35), carbonMat);
+nose.position.set(0, 0.36, -2.52);
+nose.rotation.x = 0.08;
+car.add(nose);
+
+// Wide sidepods
+[-1.08, 1.08].forEach(sx => {
+  const pod = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.38, 2.55), aeroMat);
+  pod.position.set(sx, 0.42, 0.15);
+  car.add(pod);
+  const strip = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 2.4), voltMat);
+  strip.position.set(sx + (sx>0?0.18:-0.18), 0.32, 0.15);
+  car.add(strip);
+});
+
+// Teardrop canopy cockpit
+const canopy = new THREE.Mesh(new THREE.SphereGeometry(0.86, 24, 16), glassMat);
+canopy.scale.set(0.95, 0.52, 1.75);
+canopy.position.set(0, 0.68, -0.15);
+car.add(canopy);
+
+// Dorsal aero fin with neon-volt stripe
+const fin = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.52, 1.55), aeroMat);
+fin.position.set(0, 0.9, 1.05);
+car.add(fin);
+const finStripe = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.08, 1.48), voltMat);
+finStripe.position.set(0, 1.15, 1.05);
+car.add(finStripe);
+
+// Carbon rear GT wing
+const wing = new THREE.Mesh(new THREE.BoxGeometry(2.38, 0.08, 0.48), aeroMat);
+wing.position.set(0, 1.08, 2.28);
+car.add(wing);
+const wingTip = new THREE.Mesh(new THREE.BoxGeometry(2.42, 0.05, 0.14), voltMat);
+wingTip.position.set(0, 1.12, 2.42);
+car.add(wingTip);
+[-0.74, 0.74].forEach(wx => {
+  const pylon = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.56, 0.34), aeroMat);
+  pylon.position.set(wx, 0.8, 2.18);
+  car.add(pylon);
+});
+
+// Laser rear LED tail-light bar + twin red glow
+const tailBar = new THREE.Mesh(new THREE.BoxGeometry(1.94, 0.08, 0.08), tailMat);
+tailBar.position.set(0, 0.56, 2.38);
+car.add(tailBar);
+const tailLight = new THREE.PointLight(0xff3322, 2.6, 12);
+tailLight.position.set(0, 0.65, 3.0);
+car.add(tailLight);
+
+// Twin front headlights
+[-0.72, 0.72].forEach(hx => {
+  const hl = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.08, 0.08), headMat);
+  hl.position.set(hx, 0.4, -3.18);
+  car.add(hl);
+});
+
+// 4 Sculpted wheels with metallic alloy rims
+const wheels = [];
+[[-1.08,-1.58],[1.08,-1.58],[-1.12,1.52],[1.12,1.52]].forEach(([wx,wz]) => {
+  const wg = new THREE.Group();
+  wg.position.set(wx, 0.36, wz);
+  const tire = new THREE.Mesh(new THREE.CylinderGeometry(0.37, 0.37, 0.32, 24), tireMat);
+  tire.rotation.z = Math.PI/2;
+  wg.add(tire);
+  const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.34, 14), rimMat);
+  rim.rotation.z = Math.PI/2;
+  wg.add(rim);
+  const brake = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.35, 12), voltMat);
+  brake.rotation.z = Math.PI/2;
+  wg.add(brake);
+  car.add(wg);
+  wheels.push(wg);
+});
+
+scene.add(car);
+
+/* Subtle grounded under-glow light */
+const underGlow = new THREE.PointLight(0xD4FF3A, 1.4, 8);
+underGlow.position.set(0, 0.25, 0);
+car.add(underGlow);
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
 
 /* =====================================================================
    BILLBOARD & READER UI
@@ -1457,10 +1949,7 @@ function openReader(idx){
   playChime(520, 0.12);
 }
 
-function closeReader(){
-  readerOpen = false;
-  readerEl.classList.remove('open');
-}
+function closeReader(){ readerOpen = false; readerEl.classList.remove('open'); }
 readerBack.addEventListener('click', closeReader);
 
 function renderCourseList(){
@@ -1475,10 +1964,7 @@ function renderCourseList(){
     </button>
   `).join('');
   courseList.querySelectorAll('.course-item').forEach(btn => {
-    btn.addEventListener('click', () => {
-      jumpToStage(Number(btn.dataset.idx));
-      closeDrawer();
-    });
+    btn.addEventListener('click', () => { jumpToStage(Number(btn.dataset.idx)); closeDrawer(); });
   });
 }
 function openDrawer(){ drawerOpen = true; renderCourseList(); drawerBackdrop.classList.add('open'); mapDrawer.classList.add('open'); }
@@ -1490,21 +1976,15 @@ drawerBackdrop.addEventListener('click', closeDrawer);
 function jumpToStage(idx){
   const st = STAGES[idx];
   if (!st) return;
-  progress = st.pos;
-  speed = 0;
-  targetScroll = 0;
+  progress = st.pos; speed = 0; targetScroll = 0;
   playChime(620 + idx*35, 0.12);
 }
-
 document.getElementById('brand-link').addEventListener('click', e => {
-  e.preventDefault();
-  closeReader(); closeDrawer();
-  jumpToStage(0);
+  e.preventDefault(); closeReader(); closeDrawer(); jumpToStage(0);
 });
 
 function startRace(withSound){
-  started = true;
-  startTime = performance.now();
+  started = true; startTime = performance.now();
   gateEl.classList.add('hidden');
   if (withSound) setSound(true);
   playChime(587, 0.2);
@@ -1535,7 +2015,7 @@ window.addEventListener('keyup', e => {
 });
 window.addEventListener('wheel', e => {
   if (!started || readerOpen || drawerOpen) return;
-  targetScroll += e.deltaY * 0.00018;
+  targetScroll += e.deltaY * 0.00016;
 }, { passive:true });
 
 function bindHold(id, key){
@@ -1547,213 +2027,116 @@ function bindHold(id, key){
   el.addEventListener('pointerleave', off);
   el.addEventListener('pointercancel', off);
 }
-bindHold('btn-left', 'left');
-bindHold('btn-right', 'right');
-bindHold('btn-gas', 'up');
-bindHold('btn-boost', 'boost');
+bindHold('btn-left','left'); bindHold('btn-right','right');
+bindHold('btn-gas','up'); bindHold('btn-boost','boost');
 
 /* =====================================================================
-   CANVAS RENDERING — 3D PERSPECTIVE NIGHT GRAND PRIX TRACK
+   MAIN 3D RENDER LOOP
 ===================================================================== */
-let W = 0, H = 0, DPR = 1;
-function resize(){
-  DPR = Math.min(window.devicePixelRatio || 1, 2);
-  W = window.innerWidth;
-  H = window.innerHeight;
-  canvas.width = W * DPR;
-  canvas.height = H * DPR;
-  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-}
-window.addEventListener('resize', resize);
-resize();
-
-function drawKeeper(x, y, scale, st, now, isSecond=false){
-  if (scale < 0.08 || x < -120 || x > W + 120) return;
-  const bob = Math.sin(now * 0.005 + st.pos * 30 + (isSecond ? 1.5 : 0)) * 3 * scale;
-  const wave = Math.sin(now * 0.007 + st.pos * 20) * 0.25;
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(scale, scale);
-
-  ctx.fillStyle = 'rgba(0,0,0,0.45)';
-  ctx.beginPath();
-  ctx.ellipse(0, 2, 22, 6, 0, 0, Math.PI*2);
-  ctx.fill();
-
-  ctx.strokeStyle = '#1d1f18';
-  ctx.lineWidth = 7;
-  ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(-7, -26 + bob*0.2); ctx.lineTo(-9, -2); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(7, -26 + bob*0.2); ctx.lineTo(9, -2); ctx.stroke();
-
-  ctx.fillStyle = isSecond ? '#D4FF3A' : st.keeperOutfit;
-  ctx.beginPath();
-  ctx.roundRect(-14, -56 + bob, 28, 32, 7);
-  ctx.fill();
-  ctx.strokeStyle = '#0E0F0C';
-  ctx.lineWidth = 2;
-  ctx.stroke();
-
-  ctx.fillStyle = 'rgba(255,255,255,0.55)';
-  ctx.fillRect(-13, -38 + bob, 26, 4);
-
-  ctx.fillStyle = '#E8C4A0';
-  ctx.beginPath();
-  ctx.arc(0, -68 + bob, 11, 0, Math.PI*2);
-  ctx.fill();
-
-  ctx.fillStyle = isSecond ? '#15170F' : '#262820';
-  ctx.beginPath();
-  ctx.arc(0, -71 + bob, 11.5, Math.PI, 0);
-  ctx.fill();
-  ctx.fillStyle = st.keeperColor;
-  ctx.fillRect(-12, -73 + bob, 24, 3);
-
-  const sideSign = st.side === 'left' ? 1 : -1;
-  ctx.save();
-  ctx.translate(sideSign * 14, -50 + bob);
-  ctx.rotate(sideSign * (-0.35 + wave));
-  ctx.strokeStyle = '#E8C4A0';
-  ctx.lineWidth = 5;
-  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(sideSign * 18, -22); ctx.stroke();
-
-  ctx.strokeStyle = '#B9B8B0';
-  ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.moveTo(sideSign * 18, -10); ctx.lineTo(sideSign * 18, -62); ctx.stroke();
-
-  const signW = 68, signH = 28;
-  const sx = sideSign * 18 - signW/2;
-  const sy = -76;
-  ctx.fillStyle = '#0E0F0C';
-  ctx.strokeStyle = st.keeperColor;
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.roundRect(sx, sy, signW, signH, 6);
-  ctx.fill(); ctx.stroke();
-  ctx.fillStyle = st.keeperColor;
-  ctx.font = '900 13px "JetBrains Mono", monospace';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(st.keeperSign, sx + signW/2, sy + signH/2 + 0.5);
-  ctx.restore();
-
-  if (scale > 0.42 && !isSecond){
-    ctx.fillStyle = 'rgba(14,15,12,0.88)';
-    ctx.strokeStyle = 'rgba(255,255,255,0.18)';
-    ctx.lineWidth = 1.2;
-    const label = st.keeper.toUpperCase();
-    ctx.font = '700 10px "JetBrains Mono", monospace';
-    const tw = ctx.measureText(label).width + 16;
-    ctx.beginPath();
-    ctx.roundRect(-tw/2, 8, tw, 20, 10);
-    ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#F2F1EC';
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(label, 0, 18.5);
-  }
-  ctx.restore();
-}
-
-function drawPlayer(now){
-  const px = W * 0.5 + laneX * Math.min(W * 0.2, 160);
-  const py = H - 108;
-  const tilt = (laneVel * 0.22) + (Math.sin(now * 0.014) * (Math.abs(speed) > 0.0001 ? 0.02 : 0));
-  const boostOn = keys.boost && keys.up;
-
-  ctx.save();
-  ctx.translate(px, py);
-  ctx.rotate(tilt);
-
-  const glowR = boostOn ? 58 : 42;
-  const g = ctx.createRadialGradient(0, 0, 4, 0, 0, glowR);
-  g.addColorStop(0, boostOn ? 'rgba(255,90,31,0.5)' : 'rgba(212,255,58,0.34)');
-  g.addColorStop(1, 'rgba(0,0,0,0)');
-  ctx.fillStyle = g;
-  ctx.beginPath(); ctx.ellipse(0, 4, glowR, 18, 0, 0, Math.PI*2); ctx.fill();
-
-  ctx.fillStyle = '#111';
-  ctx.beginPath(); ctx.roundRect(-30, -14, 12, 22, 4); ctx.fill();
-  ctx.beginPath(); ctx.roundRect(18, -14, 12, 22, 4); ctx.fill();
-
-  ctx.fillStyle = '#191B14';
-  ctx.strokeStyle = '#D4FF3A';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(-22, 6);
-  ctx.lineTo(-16, -24);
-  ctx.lineTo(0, -34);
-  ctx.lineTo(16, -24);
-  ctx.lineTo(22, 6);
-  ctx.closePath();
-  ctx.fill(); ctx.stroke();
-
-  ctx.fillStyle = '#FF5A1F';
-  ctx.beginPath();
-  ctx.moveTo(-5, -31); ctx.lineTo(5, -31); ctx.lineTo(7, 4); ctx.lineTo(-7, 4);
-  ctx.closePath(); ctx.fill();
-
-  ctx.fillStyle = '#F2F1EC';
-  ctx.beginPath();
-  ctx.arc(0, -16, 8, 0, Math.PI*2);
-  ctx.fill();
-  ctx.fillStyle = '#0E0F0C';
-  ctx.fillRect(-6, -19, 12, 4);
-
-  ctx.fillStyle = '#D4FF3A';
-  ctx.beginPath(); ctx.roundRect(-26, -2, 52, 6, 3); ctx.fill();
-
-  if (Math.abs(speed) > 0.00018 || boostOn){
-    const fh = boostOn ? 28 + Math.random()*18 : 12 + Math.random()*8;
-    ctx.fillStyle = boostOn ? '#FF5A1F' : '#D4FF3A';
-    ctx.beginPath();
-    ctx.moveTo(-10, 6); ctx.lineTo(-4, 6); ctx.lineTo(-7, 6 + fh); ctx.closePath(); ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(4, 6); ctx.lineTo(10, 6); ctx.lineTo(7, 6 + fh); ctx.closePath(); ctx.fill();
-  }
-
-  ctx.restore();
-}
-
 let lastTs = performance.now();
-function loop(now){
-  requestAnimationFrame(loop);
+function animate(now){
+  requestAnimationFrame(animate);
   const dt = Math.min((now - lastTs) / 1000, 0.05);
   lastTs = now;
 
   if (started && !readerOpen && !drawerOpen){
-    const maxSpd = keys.boost ? 0.0024 : 0.00125;
-    if (keys.up) speed += (maxSpd - speed) * Math.min(1, dt * 4.5);
-    else if (keys.down) speed += (-0.0009 - speed) * Math.min(1, dt * 5);
-    else speed *= Math.pow(0.06, dt);
+    const maxSpd = keys.boost ? 0.0022 : 0.00115;
+    if (keys.up) speed += (maxSpd - speed) * Math.min(1, dt * 4.2);
+    else if (keys.down) speed += (-0.0008 - speed) * Math.min(1, dt * 5);
+    else speed *= Math.pow(0.08, dt);
 
     if (Math.abs(targetScroll) > 0.00001){
       progress += targetScroll;
-      speed = Math.max(speed, targetScroll * 0.65);
-      targetScroll *= Math.pow(0.002, dt);
+      speed = Math.max(speed, targetScroll * 0.6);
+      targetScroll *= Math.pow(0.0025, dt);
     }
-    progress += speed * dt * 60;
-    progress = Math.max(0, Math.min(1, progress));
+    progress = Math.max(0, Math.min(1, progress + speed * dt * 60));
 
-    const steerInput = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
-    laneVel += (steerInput * 2.1 - laneVel) * Math.min(1, dt * 10);
-    laneX = Math.max(-0.92, Math.min(0.92, laneX + laneVel * dt * 1.4));
-    if (steerInput === 0) laneX *= Math.pow(0.55, dt);
+    const steer = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+    laneVel += (steer * 2.2 - laneVel) * Math.min(1, dt * 10);
+    laneX = Math.max(-0.88, Math.min(0.88, laneX + laneVel * dt * 1.45));
+    if (steer === 0) laneX *= Math.pow(0.55, dt);
 
     ORBS.forEach(o => {
-      if (!o.got && Math.abs(o.p - progress) < 0.008 && Math.abs(o.lane - laneX) < 0.42){
-        o.got = true;
-        score += 1;
-        playChime(780 + score*12, 0.09);
+      if (!o.got && Math.abs(o.p - progress) < 0.0075 && Math.abs(o.lane - laneX) < 0.36){
+        o.got = true; o.mesh.visible = false;
+        score += 1; playChime(780 + score*14, 0.09);
       }
     });
 
     if (soundOn && engineOsc && engineGain && audioCtx){
-      const spNorm = Math.min(1, Math.abs(speed) / 0.002);
-      engineOsc.frequency.setTargetAtTime(48 + spNorm * 115, audioCtx.currentTime, 0.06);
-      engineGain.gain.setTargetAtTime(0.015 + spNorm * 0.035, audioCtx.currentTime, 0.08);
+      const sn = Math.min(1, Math.abs(speed) / 0.002);
+      engineOsc.frequency.setTargetAtTime(48 + sn * 115, audioCtx.currentTime, 0.06);
+      engineGain.gain.setTargetAtTime(0.015 + sn * 0.032, audioCtx.currentTime, 0.08);
     }
   }
 
+  // Place car on curving 3D track
+  const cp = trackPoint(progress);
+  const tan = trackTangent(progress);
+  const right = new THREE.Vector3(-tan.z, 0, tan.x).normalize();
+  const carLat = laneX * (TRACK_WIDTH * 0.36);
+  car.position.set(cp.x + right.x * carLat, 0, cp.z + right.z * carLat);
+  car.rotation.y = Math.atan2(-tan.x, -tan.z) - laneVel * 0.11;
+  car.rotation.z = -laneVel * 0.045;
+  car.rotation.x = keys.boost && keys.up ? -0.025 : 0;
+  wheels.forEach(w => { w.rotation.x -= speed * 380; });
+
+  // Headlight spotlight follows car ahead
+  carSpot.position.set(car.position.x, car.position.y + 1.2, car.position.z);
+  carSpot.target.position.set(car.position.x + tan.x * 26, 0, car.position.z + tan.z * 26);
+
+  // Leading neon-volt orb glides ahead
+  const orbP = Math.min(1, progress + 0.018);
+  const op = trackPoint(orbP);
+  pacerOrb.position.set(op.x, 0.38 + Math.sin(now*0.006)*0.08, op.z);
+
+  // Animate 3D marshals gently waving paddles
+  marshals.forEach((m, i) => {
+    if (m.userData.armPivot){
+      m.userData.armPivot.rotation.z = Math.sin(now*0.0028 + i*1.1) * 0.12;
+    }
+  });
+
+  // Animate finisher medal & confetti
+  if (finisherMedal){
+    finisherMedal.rotation.y = now * 0.0012;
+    finisherMedal.position.y = 3.3 + Math.sin(now*0.0025)*0.22;
+  }
+  confettiPieces.forEach(cf => {
+    cf.position.y -= cf.userData.vy;
+    cf.rotation.x += cf.userData.vr;
+    cf.rotation.y += cf.userData.vr * 0.7;
+    if (cf.position.y < 0.2) cf.position.y = cf.userData.baseY + Math.random()*3;
+  });
+
+  // Bob orbs
+  ORBS.forEach((o, i) => {
+    if (!o.got) o.mesh.position.y = 0.72 + Math.sin(now*0.004 + i)*0.12;
+  });
+
+  // Cinematic low chase camera behind hypercar
+  const boostFov = keys.boost && keys.up ? 64 : 54;
+  camera.fov += (boostFov - camera.fov) * Math.min(1, dt * 4);
+  camera.updateProjectionMatrix();
+
+  const camBack = 9.8 + (keys.boost && keys.up ? 1.1 : 0);
+  const desiredCam = new THREE.Vector3(
+    car.position.x - tan.x * camBack,
+    3.55,
+    car.position.z - tan.z * camBack
+  );
+  camera.position.lerp(desiredCam, Math.min(1, dt * 6));
+  const lookTarget = new THREE.Vector3(
+    car.position.x + tan.x * 22,
+    1.75,
+    car.position.z + tan.z * 22
+  );
+  camera.lookAt(lookTarget);
+
+  renderer.render(scene, camera);
+
+  // Stage detection & HUD
   let nearestIdx = 0, nearestDist = Infinity;
   STAGES.forEach((st, i) => {
     const d = Math.abs(st.pos - progress);
@@ -1775,230 +2158,22 @@ function loop(now){
   progressFill.style.width = pct + '%';
   miniProgress.setAttribute('stroke-dasharray', `${pct} 100`);
   const pathLen = miniProgress.getTotalLength();
-  const pt = miniProgress.getPointAtLength(pathLen * progress);
-  miniDot.setAttribute('cx', pt.x);
-  miniDot.setAttribute('cy', pt.y);
+  const pt2 = miniProgress.getPointAtLength(pathLen * progress);
+  miniDot.setAttribute('cx', pt2.x);
+  miniDot.setAttribute('cy', pt2.y);
 
   hudStage.textContent = `${String(activeStageIdx + 1).padStart(2,'0')}/${STAGES.length}`;
   hudKm.textContent = (progress * TOTAL_KM).toFixed(2).padStart(5,'0');
   hudScore.textContent = String(score).padStart(2,'0');
-  const spNorm = Math.abs(speed) / 0.00125;
+  const spNorm = Math.abs(speed) / 0.00115;
   hudPace.textContent = spNorm > 0.08 ? `${Math.max(2, Math.floor(6 - spNorm*2.6))}:${String(Math.floor((now/120)%60)).padStart(2,'0')}` : '--:--';
   if (started){
     const elapsed = Math.floor((now - startTime) / 1000);
     hudTime.textContent = `${String(Math.floor(elapsed/60)).padStart(2,'0')}:${String(elapsed%60).padStart(2,'0')}`;
   }
-
-  const horizonY = H * 0.43;
-  const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
-  skyGrad.addColorStop(0, '#070806');
-  skyGrad.addColorStop(0.6, '#0E100B');
-  skyGrad.addColorStop(1, '#1B1D14');
-  ctx.fillStyle = skyGrad;
-  ctx.fillRect(0, 0, W, horizonY + 2);
-
-  STARS.forEach(s => {
-    const twinkle = s.a * (0.75 + 0.25 * Math.sin(now * 0.002 + s.x * 40));
-    ctx.fillStyle = `rgba(242,241,236,${twinkle})`;
-    ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI*2); ctx.fill();
-  });
-
-  const moonX = W * 0.72, moonY = H * 0.17;
-  const moonGlow = ctx.createRadialGradient(moonX, moonY, 12, moonX, moonY, 110);
-  moonGlow.addColorStop(0, 'rgba(242,241,236,0.22)');
-  moonGlow.addColorStop(1, 'rgba(242,241,236,0)');
-  ctx.fillStyle = moonGlow;
-  ctx.beginPath(); ctx.arc(moonX, moonY, 110, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle = '#F2F1EC';
-  ctx.beginPath(); ctx.arc(moonX, moonY, 26, 0, Math.PI*2); ctx.fill();
-
-  const cityShift = -curveAt(progress) * 40;
-  ctx.fillStyle = '#11120E';
-  for (let i = -2; i < 24; i++){
-    const bx = ((i * 86 + cityShift) % (W + 180)) - 90;
-    const bh = 28 + ((i * 53) % 72);
-    ctx.fillRect(bx, horizonY - bh, 58, bh);
-    ctx.fillStyle = i % 3 === 0 ? 'rgba(212,255,58,0.25)' : 'rgba(255,190,110,0.2)';
-    for (let wy = 8; wy < bh - 8; wy += 12){
-      if ((i + wy) % 2 === 0) ctx.fillRect(bx + 10, horizonY - bh + wy, 6, 4);
-      if ((i + wy) % 3 === 0) ctx.fillRect(bx + 32, horizonY - bh + wy, 6, 4);
-    }
-    ctx.fillStyle = '#11120E';
-  }
-
-  const segCount = 68;
-  const maxViewP = 0.14;
-  const baseHalfW = Math.min(W * 0.44, 520);
-
-  ctx.fillStyle = '#15170F';
-  ctx.fillRect(0, horizonY, W, H - horizonY);
-
-  for (let i = segCount; i >= 1; i--){
-    const z0 = (i - 1) / segCount;
-    const z1 = i / segCount;
-    const p0 = progress + z0 * maxViewP;
-    const p1 = progress + z1 * maxViewP;
-
-    const proj0 = 1 / (1 + z0 * 6.5);
-    const proj1 = 1 / (1 + z1 * 6.5);
-    const y0 = horizonY + (H - horizonY) * Math.pow(proj0, 1.38);
-    const y1 = horizonY + (H - horizonY) * Math.pow(proj1, 1.38);
-
-    const curveOffset0 = (curveAt(p0) - curveAt(progress)) * W * 0.18 * (1 - proj0);
-    const curveOffset1 = (curveAt(p1) - curveAt(progress)) * W * 0.18 * (1 - proj1);
-    const cx0 = W * 0.5 + curveOffset0;
-    const cx1 = W * 0.5 + curveOffset1;
-    const hw0 = baseHalfW * proj0;
-    const hw1 = baseHalfW * proj1;
-
-    const bandIdx = Math.floor(p0 * 240);
-    ctx.fillStyle = bandIdx % 2 === 0 ? '#171911' : '#12140D';
-    ctx.beginPath();
-    ctx.moveTo(0, y1); ctx.lineTo(W, y1); ctx.lineTo(W, y0 + 1); ctx.lineTo(0, y0 + 1);
-    ctx.closePath(); ctx.fill();
-
-    ctx.fillStyle = bandIdx % 2 === 0 ? '#8A2E14' : '#792710';
-    ctx.beginPath();
-    ctx.moveTo(cx1 - hw1, y1); ctx.lineTo(cx1 + hw1, y1);
-    ctx.lineTo(cx0 + hw0, y0 + 1); ctx.lineTo(cx0 - hw0, y0 + 1);
-    ctx.closePath(); ctx.fill();
-
-    const kW0 = hw0 * 0.045, kW1 = hw1 * 0.045;
-    ctx.fillStyle = bandIdx % 2 === 0 ? '#F2F1EC' : '#FF5A1F';
-    ctx.beginPath();
-    ctx.moveTo(cx1 - hw1 - kW1, y1); ctx.lineTo(cx1 - hw1, y1);
-    ctx.lineTo(cx0 - hw0, y0 + 1); ctx.lineTo(cx0 - hw0 - kW0, y0 + 1);
-    ctx.closePath(); ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(cx1 + hw1, y1); ctx.lineTo(cx1 + hw1 + kW1, y1);
-    ctx.lineTo(cx0 + hw0 + kW0, y0 + 1); ctx.lineTo(cx0 + hw0, y0 + 1);
-    ctx.closePath(); ctx.fill();
-
-    ctx.strokeStyle = 'rgba(242,241,236,0.34)';
-    ctx.lineWidth = Math.max(0.7, proj0 * 2.1);
-    for (let l = -2; l <= 2; l++){
-      const frac = l / 3;
-      ctx.beginPath();
-      ctx.moveTo(cx1 + hw1 * frac, y1);
-      ctx.lineTo(cx0 + hw0 * frac, y0);
-      ctx.stroke();
-    }
-
-    ctx.strokeStyle = '#D4FF3A';
-    ctx.lineWidth = Math.max(1.2, proj0 * 3.8);
-    ctx.beginPath();
-    ctx.moveTo(cx1, y1); ctx.lineTo(cx0, y0);
-    ctx.stroke();
-
-    if (bandIdx % 8 === 0 && proj0 > 0.14){
-      const lh = 135 * proj0;
-      [-1.32, 1.32].forEach(side => {
-        const lx = cx0 + hw0 * side;
-        ctx.strokeStyle = '#34362C';
-        ctx.lineWidth = Math.max(1.5, 4 * proj0);
-        ctx.beginPath(); ctx.moveTo(lx, y0); ctx.lineTo(lx, y0 - lh); ctx.stroke();
-        const lg = ctx.createRadialGradient(lx, y0 - lh, 1, lx, y0 - lh, 24 * proj0);
-        lg.addColorStop(0, 'rgba(255,224,150,0.9)');
-        lg.addColorStop(1, 'rgba(255,224,150,0)');
-        ctx.fillStyle = lg;
-        ctx.beginPath(); ctx.arc(lx, y0 - lh, 24 * proj0, 0, Math.PI*2); ctx.fill();
-      });
-    }
-  }
-
-  ORBS.forEach(o => {
-    if (o.got) return;
-    const rel = (o.p - progress) / maxViewP;
-    if (rel < 0.01 || rel > 0.96) return;
-    const proj = 1 / (1 + rel * 6.5);
-    const y = horizonY + (H - horizonY) * Math.pow(proj, 1.38);
-    const cx = W * 0.5 + (curveAt(o.p) - curveAt(progress)) * W * 0.18 * (1 - proj);
-    const hw = baseHalfW * proj;
-    const ox = cx + hw * o.lane * 0.72;
-    const oy = y - 14 * proj + Math.sin(now*0.006 + o.p*50)*4*proj;
-    const r = Math.max(3, 12 * proj);
-    const g = ctx.createRadialGradient(ox, oy, 1, ox, oy, r*2.1);
-    g.addColorStop(0, 'rgba(212,255,58,0.95)');
-    g.addColorStop(1, 'rgba(212,255,58,0)');
-    ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(ox, oy, r*2.1, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = '#D4FF3A';
-    ctx.beginPath(); ctx.arc(ox, oy, r*0.58, 0, Math.PI*2); ctx.fill();
-  });
-
-  STAGES.slice().reverse().forEach(st => {
-    const rel = (st.pos - progress) / maxViewP;
-    if (rel < -0.02 || rel > 0.98) return;
-    const proj = 1 / (1 + Math.max(0, rel) * 6.5);
-    const y = horizonY + (H - horizonY) * Math.pow(proj, 1.38);
-    const cx = W * 0.5 + (curveAt(st.pos) - curveAt(progress)) * W * 0.18 * (1 - proj);
-    const hw = baseHalfW * proj;
-
-    const gw = hw * 1.18;
-    const gh = 175 * proj;
-    ctx.strokeStyle = '#34362C';
-    ctx.lineWidth = Math.max(2, 8 * proj);
-    ctx.beginPath(); ctx.moveTo(cx - gw, y); ctx.lineTo(cx - gw, y - gh); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(cx + gw, y); ctx.lineTo(cx + gw, y - gh); ctx.stroke();
-
-    const bh = Math.max(12, 34 * proj);
-    ctx.fillStyle = st.volt ? '#D4FF3A' : '#0E0F0C';
-    ctx.strokeStyle = st.volt ? '#0E0F0C' : '#D4FF3A';
-    ctx.lineWidth = Math.max(1, 2.5 * proj);
-    ctx.beginPath();
-    ctx.roundRect(cx - gw - 4*proj, y - gh, (gw + 4*proj)*2, bh, 4*proj);
-    ctx.fill(); ctx.stroke();
-
-    if (proj > 0.18){
-      ctx.fillStyle = st.volt ? '#0E0F0C' : '#D4FF3A';
-      ctx.font = `900 ${Math.max(8, Math.round(18 * proj))}px "Archivo", sans-serif`;
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(st.gantry, cx, y - gh + bh/2 + 0.5);
-    }
-
-    ctx.fillStyle = st.volt ? '#D4FF3A' : '#F2F1EC';
-    ctx.beginPath();
-    ctx.moveTo(cx - hw, y - 2*proj); ctx.lineTo(cx + hw, y - 2*proj);
-    ctx.lineTo(cx + hw, y + 3*proj); ctx.lineTo(cx - hw, y + 3*proj);
-    ctx.closePath(); ctx.fill();
-
-    const kSide = st.side === 'left' ? -1.18 : 1.18;
-    const kx = cx + hw * kSide;
-    drawKeeper(kx, y, proj * 1.18, st, now, false);
-    if (st.dualKeeper){
-      drawKeeper(kx + (st.side === 'left' ? -56 : 56)*proj, y, proj * 1.05, st, now, true);
-    }
-  });
-
-  if (keys.boost && keys.up){
-    ctx.strokeStyle = 'rgba(212,255,58,0.22)';
-    ctx.lineWidth = 1.5;
-    for (let i = 0; i < 16; i++){
-      const sx = Math.random() * W;
-      const sy = horizonY + Math.random() * (H - horizonY);
-      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(W*0.5 + (sx - W*0.5)*1.2, sy + 28); ctx.stroke();
-    }
-  }
-
-  if (progress > 0.88){
-    CONFETTI.forEach(c => {
-      c.y += c.vy * dt;
-      c.x += c.vx * dt;
-      c.rot += dt * 3;
-      if (c.y > 1.05){ c.y = -0.05; c.x = Math.random(); }
-      ctx.save();
-      ctx.translate(c.x * W, c.y * H);
-      ctx.rotate(c.rot);
-      ctx.fillStyle = c.col;
-      ctx.fillRect(-c.sz/2, -c.sz/3, c.sz, c.sz*0.6);
-      ctx.restore();
-    });
-  }
-
-  drawPlayer(now);
 }
 
-requestAnimationFrame(loop);
+requestAnimationFrame(animate);
 })();
 </script>
 </body>
