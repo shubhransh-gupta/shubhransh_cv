@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Shubhransh Gupta — Senior iOS Engineer · Coupang · Night Grand Prix CV</title>
 <meta name="description" content="A portfolio you race through: Shubhransh Gupta's interactive iOS engineering career at Coupang, Navi, MakeMyTrip & Nuclei, open source PRs, and projects built with Saina (schand-k)."/>
+<meta name="theme-color" content="#0E0F0C"/>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+<link rel="alternate icon" type="image/png" href="assets/favicon.png"/>
+<link rel="apple-touch-icon" href="assets/favicon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet"/>
@@ -1214,7 +1218,7 @@ const keys = { up:false, down:false, left:false, right:false, boost:false };
 /* =====================================================================
    REALISTIC 3D SCENE — THREE.JS r160
 ===================================================================== */
-const COURSE_LENGTH = 840; // Long, sweeping 3D night stadium track
+const COURSE_LENGTH = 840;
 const TRACK_WIDTH = 14.5;
 
 function trackPoint(p){
@@ -1255,9 +1259,7 @@ scene.fog = new THREE.FogExp2(0x0C0E0A, 0.0115);
 
 const camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.2, 420);
 
-/* Lighting — Cinematic Night Stadium */
 scene.add(new THREE.HemisphereLight(0x6e7b8b, 0x1a1c14, 0.72));
-
 const moonLight = new THREE.DirectionalLight(0xdce6ff, 0.95);
 moonLight.position.set(60, 110, -40);
 scene.add(moonLight);
@@ -1266,7 +1268,6 @@ const carSpot = new THREE.SpotLight(0xfff1d6, 3.6, 52, Math.PI * 0.22, 0.55, 1.4
 scene.add(carSpot);
 scene.add(carSpot.target);
 
-/* Starry sky dome + luminous moon */
 const starGeo = new THREE.BufferGeometry();
 const starPos = new Float32Array(1200 * 3);
 for (let i = 0; i < 1200; i++){
@@ -1294,7 +1295,6 @@ const moonHalo = new THREE.Mesh(
 moonHalo.position.copy(moonMesh.position);
 scene.add(moonHalo);
 
-/* Ground Infield Plane */
 const groundTex = makeCanvasTex(256, 256, (c,w,h) => {
   c.fillStyle = '#14170E';
   c.fillRect(0,0,w,h);
@@ -1312,23 +1312,19 @@ ground.position.set(0, -0.04, -COURSE_LENGTH/2);
 ground.receiveShadow = true;
 scene.add(ground);
 
-/* Procedural 6-Lane Terracotta Track Ribbon with Specular Grain */
 const trackTex = makeCanvasTex(512, 512, (c,w,h) => {
   c.fillStyle = '#7E2811';
   c.fillRect(0,0,w,h);
-  // rubberized granule grain
   for (let i=0;i<6000;i++){
     const a = 0.04 + Math.random()*0.07;
     c.fillStyle = Math.random()>0.5 ? `rgba(255,200,170,${a})` : `rgba(25,6,2,${a+0.05})`;
     c.fillRect(Math.random()*w, Math.random()*h, 2, 2);
   }
-  // 6 crisp white lane lines
   c.fillStyle = 'rgba(242,241,236,0.72)';
   for (let i=0;i<=6;i++){
     const lx = (i/6) * w;
     c.fillRect(lx - (i===0||i===6 ? 6 : 2.5), 0, i===0||i===6 ? 12 : 5, h);
   }
-  // dashed subtle lane ticks
   c.fillStyle = 'rgba(255,90,31,0.18)';
   c.fillRect(0, 0, w, 6);
 }, 1, 140);
@@ -1369,7 +1365,6 @@ scene.add(buildTrackRibbon(
   new THREE.MeshStandardMaterial({ map:trackTex, roughness:0.46, metalness:0.14 })
 ));
 
-/* Glowing Neon-Volt Center Pacing Line */
 const paceLinePts = [];
 for (let i=0;i<=260;i++){
   const pt = trackPoint(i/260);
@@ -1382,16 +1377,13 @@ const paceTube = new THREE.Mesh(
 );
 scene.add(paceTube);
 
-/* Leading Neon-Volt Orb pacing ahead */
 const pacerOrb = new THREE.Mesh(
   new THREE.SphereGeometry(0.32, 16, 16),
   new THREE.MeshBasicMaterial({ color:0xD4FF3A })
 );
-const pacerOrbLight = new THREE.PointLight(0xD4FF3A, 2.5, 16);
-pacerOrb.add(pacerOrbLight);
+pacerOrb.add(new THREE.PointLight(0xD4FF3A, 2.5, 16));
 scene.add(pacerOrb);
 
-/* Trackside Barriers, Floodlights, Trees & Night City Skyline */
 const barrierMatWhite = new THREE.MeshStandardMaterial({ color:0xf2f1ec, roughness:0.55 });
 const barrierMatOrange = new THREE.MeshStandardMaterial({ color:0xff5a1f, roughness:0.55 });
 const poleMat = new THREE.MeshStandardMaterial({ color:0x2b2e26, metalness:0.65, roughness:0.35 });
@@ -1418,7 +1410,6 @@ for (let i = 0; i < 66; i++){
   const tan = trackTangent(p);
   const right = new THREE.Vector3(-tan.z, 0, tan.x).normalize();
 
-  // Barriers both sides
   [-1, 1].forEach(side => {
     const bx = pt.x + right.x * side * (TRACK_WIDTH/2 + 0.9);
     const bz = pt.z + right.z * side * (TRACK_WIDTH/2 + 0.9);
@@ -1430,7 +1421,6 @@ for (let i = 0; i < 66; i++){
     bar.rotation.y = Math.atan2(tan.x, tan.z);
     scene.add(bar);
 
-    // Architectural stadium floodlight poles every 3rd segment
     if (i % 3 === 0){
       const lx = pt.x + right.x * side * (TRACK_WIDTH/2 + 2.6);
       const lz = pt.z + right.z * side * (TRACK_WIDTH/2 + 2.6);
@@ -1454,7 +1444,6 @@ for (let i = 0; i < 66; i++){
       }
     }
 
-    // Dark night park trees behind barriers
     if (i % 2 === 0){
       const tx = pt.x + right.x * side * (TRACK_WIDTH/2 + 6 + Math.random()*7);
       const tz = pt.z + right.z * side * (TRACK_WIDTH/2 + 6 + Math.random()*7);
@@ -1467,7 +1456,6 @@ for (let i = 0; i < 66; i++){
       scene.add(canopy);
     }
 
-    // Distant lit night-city skyscrapers
     if (i % 5 === 0){
       const cx = pt.x + right.x * side * (46 + Math.random()*44);
       const cz = pt.z + right.z * side * (16 + Math.random()*16);
@@ -1483,7 +1471,6 @@ for (let i = 0; i < 66; i++){
   });
 }
 
-/* ===== REALISTIC 3D OVERHEAD GANTRIES & REFINED CHECKPOINT MARSHALS ===== */
 function makeBannerTex(text, isVolt){
   return makeCanvasTex(1024, 160, (c,w,h) => {
     c.fillStyle = isVolt ? '#D4FF3A' : '#0E0F0C';
@@ -1522,7 +1509,6 @@ function createMarshal3D(accentColor, signText, isSecond){
   const skinMat = new THREE.MeshStandardMaterial({ color:0xd8b18e, roughness:0.65 });
   const darkMetal = new THREE.MeshStandardMaterial({ color:0x34362C, metalness:0.8, roughness:0.25 });
 
-  // Ground halo ring
   const ring = new THREE.Mesh(
     new THREE.RingGeometry(0.68, 0.85, 32),
     new THREE.MeshBasicMaterial({ color:accentColor, side:THREE.DoubleSide, transparent:true, opacity:0.65 })
@@ -1531,7 +1517,6 @@ function createMarshal3D(accentColor, signText, isSecond){
   ring.position.y = 0.03;
   g.add(ring);
 
-  // Legs
   [-0.17, 0.17].forEach(lx => {
     const leg = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.62, 6, 12), suitMat);
     leg.position.set(lx, 0.45, 0);
@@ -1539,7 +1524,6 @@ function createMarshal3D(accentColor, signText, isSecond){
     g.add(leg);
   });
 
-  // Sculpted torso jacket with glowing chest harness
   const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.27, 0.56, 8, 16), suitMat);
   torso.position.set(0, 1.24, 0);
   torso.castShadow = true;
@@ -1549,7 +1533,6 @@ function createMarshal3D(accentColor, signText, isSecond){
   vest.position.set(0, 1.24, 0);
   g.add(vest);
 
-  // Head + sleek visor helmet
   const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 20, 20), skinMat);
   head.position.set(0, 1.88, 0);
   g.add(head);
@@ -1568,7 +1551,6 @@ function createMarshal3D(accentColor, signText, isSecond){
   visor.position.set(0, 1.88, 0.17);
   g.add(visor);
 
-  // Raised arm holding LED checkpoint paddle
   const armPivot = new THREE.Group();
   armPivot.position.set(0.32, 1.44, 0);
   const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.085, 0.52, 6, 10), suitMat);
@@ -1626,7 +1608,6 @@ STAGES.forEach(st => {
   banner.position.set(0, h - 0.9, 0.18);
   gantry.add(banner);
 
-  // Subtle LED glow strip under gantry
   const strip = new THREE.Mesh(
     new THREE.BoxGeometry(TRACK_WIDTH, 0.08, 0.18),
     new THREE.MeshBasicMaterial({ color:st.volt ? 0xD4FF3A : st.color })
@@ -1634,7 +1615,6 @@ STAGES.forEach(st => {
   strip.position.set(0, h - 1.68, 0.18);
   gantry.add(strip);
 
-  // Painted checkpoint line
   const line = new THREE.Mesh(
     new THREE.PlaneGeometry(TRACK_WIDTH, 0.38),
     new THREE.MeshBasicMaterial({ color:st.volt ? 0xD4FF3A : 0xF2F1EC })
@@ -1645,7 +1625,6 @@ STAGES.forEach(st => {
 
   scene.add(gantry);
 
-  // Realistic 3D Holding Marshal(s) beside the track
   const mSide = st.side === 'left' ? -1 : 1;
   const mPos = pt.clone().addScaledVector(right, mSide * (TRACK_WIDTH/2 + 2.0));
   const m = createMarshal3D(st.color, st.sign, false);
@@ -1663,7 +1642,6 @@ STAGES.forEach(st => {
     marshals.push(m2);
   }
 
-  // Finish-line 3D floating gold/volt medal & confetti
   if (st.id === 'finish'){
     const medalGroup = new THREE.Group();
     const disc = new THREE.Mesh(
@@ -1695,7 +1673,6 @@ STAGES.forEach(st => {
   }
 });
 
-/* ===== COLLECTIBLE NEON-VOLT ORBS ===== */
 const ORBS = [];
 const orbGeo = new THREE.SphereGeometry(0.28, 16, 16);
 const orbMat = new THREE.MeshBasicMaterial({ color:0xD4FF3A });
@@ -1711,7 +1688,6 @@ for (let i=0;i<44;i++){
   ORBS.push({ p:op, lane, got:false, mesh });
 }
 
-/* ===== REALISTIC 3D PROTOTYPE HYPERCAR (SLEEK MATTE-CARBON + VOLT TRIM) ===== */
 const car = new THREE.Group();
 const carbonMat = new THREE.MeshStandardMaterial({ color:0x171914, metalness:0.78, roughness:0.22 });
 const aeroMat   = new THREE.MeshStandardMaterial({ color:0x0c0d0a, metalness:0.6, roughness:0.35 });
@@ -1722,19 +1698,16 @@ const headMat   = new THREE.MeshBasicMaterial({ color:0xfff6e0 });
 const tireMat   = new THREE.MeshStandardMaterial({ color:0x111111, roughness:0.88, metalness:0.05 });
 const rimMat    = new THREE.MeshStandardMaterial({ color:0xc8cac2, metalness:0.92, roughness:0.18 });
 
-// Low sculpted undertray + splitter
 const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.12, 0.34, 4.72), carbonMat);
 chassis.position.set(0, 0.44, 0);
 chassis.castShadow = true;
 car.add(chassis);
 
-// Tapered nose cone
 const nose = new THREE.Mesh(new THREE.BoxGeometry(1.66, 0.24, 1.35), carbonMat);
 nose.position.set(0, 0.36, -2.52);
 nose.rotation.x = 0.08;
 car.add(nose);
 
-// Wide sidepods
 [-1.08, 1.08].forEach(sx => {
   const pod = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.38, 2.55), aeroMat);
   pod.position.set(sx, 0.42, 0.15);
@@ -1744,13 +1717,11 @@ car.add(nose);
   car.add(strip);
 });
 
-// Teardrop canopy cockpit
 const canopy = new THREE.Mesh(new THREE.SphereGeometry(0.86, 24, 16), glassMat);
 canopy.scale.set(0.95, 0.52, 1.75);
 canopy.position.set(0, 0.68, -0.15);
 car.add(canopy);
 
-// Dorsal aero fin with neon-volt stripe
 const fin = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.52, 1.55), aeroMat);
 fin.position.set(0, 0.9, 1.05);
 car.add(fin);
@@ -1758,7 +1729,6 @@ const finStripe = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.08, 1.48), voltMa
 finStripe.position.set(0, 1.15, 1.05);
 car.add(finStripe);
 
-// Carbon rear GT wing
 const wing = new THREE.Mesh(new THREE.BoxGeometry(2.38, 0.08, 0.48), aeroMat);
 wing.position.set(0, 1.08, 2.28);
 car.add(wing);
@@ -1771,7 +1741,6 @@ car.add(wingTip);
   car.add(pylon);
 });
 
-// Laser rear LED tail-light bar + twin red glow
 const tailBar = new THREE.Mesh(new THREE.BoxGeometry(1.94, 0.08, 0.08), tailMat);
 tailBar.position.set(0, 0.56, 2.38);
 car.add(tailBar);
@@ -1779,14 +1748,12 @@ const tailLight = new THREE.PointLight(0xff3322, 2.6, 12);
 tailLight.position.set(0, 0.65, 3.0);
 car.add(tailLight);
 
-// Twin front headlights
 [-0.72, 0.72].forEach(hx => {
   const hl = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.08, 0.08), headMat);
   hl.position.set(hx, 0.4, -3.18);
   car.add(hl);
 });
 
-// 4 Sculpted wheels with metallic alloy rims
 const wheels = [];
 [[-1.08,-1.58],[1.08,-1.58],[-1.12,1.52],[1.12,1.52]].forEach(([wx,wz]) => {
   const wg = new THREE.Group();
@@ -1806,7 +1773,6 @@ const wheels = [];
 
 scene.add(car);
 
-/* Subtle grounded under-glow light */
 const underGlow = new THREE.PointLight(0xD4FF3A, 1.4, 8);
 underGlow.position.set(0, 0.25, 0);
 car.add(underGlow);
@@ -2071,7 +2037,6 @@ function animate(now){
     }
   }
 
-  // Place car on curving 3D track
   const cp = trackPoint(progress);
   const tan = trackTangent(progress);
   const right = new THREE.Vector3(-tan.z, 0, tan.x).normalize();
@@ -2082,23 +2047,19 @@ function animate(now){
   car.rotation.x = keys.boost && keys.up ? -0.025 : 0;
   wheels.forEach(w => { w.rotation.x -= speed * 380; });
 
-  // Headlight spotlight follows car ahead
   carSpot.position.set(car.position.x, car.position.y + 1.2, car.position.z);
   carSpot.target.position.set(car.position.x + tan.x * 26, 0, car.position.z + tan.z * 26);
 
-  // Leading neon-volt orb glides ahead
   const orbP = Math.min(1, progress + 0.018);
   const op = trackPoint(orbP);
   pacerOrb.position.set(op.x, 0.38 + Math.sin(now*0.006)*0.08, op.z);
 
-  // Animate 3D marshals gently waving paddles
   marshals.forEach((m, i) => {
     if (m.userData.armPivot){
       m.userData.armPivot.rotation.z = Math.sin(now*0.0028 + i*1.1) * 0.12;
     }
   });
 
-  // Animate finisher medal & confetti
   if (finisherMedal){
     finisherMedal.rotation.y = now * 0.0012;
     finisherMedal.position.y = 3.3 + Math.sin(now*0.0025)*0.22;
@@ -2110,12 +2071,10 @@ function animate(now){
     if (cf.position.y < 0.2) cf.position.y = cf.userData.baseY + Math.random()*3;
   });
 
-  // Bob orbs
   ORBS.forEach((o, i) => {
     if (!o.got) o.mesh.position.y = 0.72 + Math.sin(now*0.004 + i)*0.12;
   });
 
-  // Cinematic low chase camera behind hypercar
   const boostFov = keys.boost && keys.up ? 64 : 54;
   camera.fov += (boostFov - camera.fov) * Math.min(1, dt * 4);
   camera.updateProjectionMatrix();
@@ -2136,7 +2095,6 @@ function animate(now){
 
   renderer.render(scene, camera);
 
-  // Stage detection & HUD
   let nearestIdx = 0, nearestDist = Infinity;
   STAGES.forEach((st, i) => {
     const d = Math.abs(st.pos - progress);
