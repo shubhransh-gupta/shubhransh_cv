@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Shubhransh Gupta — Senior iOS Engineer · Coupang · Night Grand Prix CV</title>
-<meta name="description" content="A portfolio you race through: Shubhransh Gupta's interactive iOS engineering career at Coupang, Navi, MakeMyTrip & Nuclei, open source PRs, and projects built with Saina (schand-k)."/>
+<meta name="description" content="A portfolio you race through: Shubhransh Gupta's interactive iOS engineering career at Coupang, Navi, MakeMyTrip & Nuclei, open source PRs, and native macOS & hackathon builds."/>
 <meta name="theme-color" content="#0E0F0C"/>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
 <link rel="alternate icon" type="image/png" href="assets/favicon.png"/>
@@ -550,7 +550,6 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
   <nav class="top-links" aria-label="Top navigation">
     <a class="hide-sm" href="https://www.linkedin.com/in/shubhransh-gupta/" target="_blank" rel="noopener">LinkedIn ↗</a>
     <a class="hide-sm" href="https://github.com/shubhransh-gupta" target="_blank" rel="noopener">GitHub ↗</a>
-    <a class="hide-sm" href="https://github.com/schand-k" target="_blank" rel="noopener">Saina ↗</a>
     <a href="assets/resume/Shubhransh-Gupta-Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
     <button class="top-btn" id="sound-toggle" type="button">Sound Off</button>
     <button class="top-btn volt-pill" id="map-toggle" type="button">Course Map</button>
@@ -633,7 +632,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
     </div>
     <div class="bib-sponsors">
       <span>Coupang · Navi · MMT · Nuclei</span>
-      <span>Collab: <a href="https://github.com/schand-k" target="_blank" rel="noopener">Saina (schand-k)</a></span>
+      <span>Swift 6 · 50M+ Users</span>
     </div>
   </div>
   <div class="gate-actions">
@@ -660,7 +659,6 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
     <a href="assets/resume/Shubhransh-Gupta-Resume.pdf" target="_blank" rel="noopener">PDF Resume ↗</a>
     <a href="https://github.com/shubhransh-gupta" target="_blank" rel="noopener">GitHub ↗</a>
     <a href="https://www.linkedin.com/in/shubhransh-gupta/" target="_blank" rel="noopener">LinkedIn ↗</a>
-    <a href="https://github.com/schand-k" target="_blank" rel="noopener">Collab: schand-k ↗</a>
     <a href="mailto:gupta.subhransh@gmail.com">Email ↗</a>
   </div>
 </aside>
@@ -683,7 +681,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 'use strict';
 
 /* =====================================================================
-   DATA — 10 CHECKPOINTS (COUPANG, ZERO POCKET FM, RICH SPEED WORK & CREW)
+   DATA — 10 CHECKPOINTS (COUPANG, ZERO POCKET FM, RICH SPEED WORK)
 ===================================================================== */
 const TOTAL_KM = 42.195;
 
@@ -694,7 +692,7 @@ const STAGES = [
     title:'Shubhransh Gupta',
     sub:'Senior iOS Engineer · SDE-2 · Coupang',
     keeper:'Course Marshal', sign:'GO', color:0xD4FF3A,
-    body:'A 3D portfolio you drive through: 5+ years of high-scale iOS architecture at Coupang, Navi, MakeMyTrip & Nuclei — serving 50M+ users with 7 merged upstream OSS PRs and side projects built with Saina (schand-k).',
+    body:'A 3D portfolio you drive through: 5+ years of high-scale iOS architecture at Coupang, Navi, MakeMyTrip & Nuclei — serving 50M+ users with 7 merged upstream OSS PRs and shipped native macOS & hackathon builds.',
     stats:[['5+ YRS','iOS Scale'],['99.6%','Crash-Free'],['50M+','Daily Users']],
     tags:['Swift 6','SwiftUI','UIKit','Concurrency','Swinject'],
     cta:'Open Full CV Reader',
@@ -703,7 +701,7 @@ const STAGES = [
       h1:'SHUBHRANSH GUPTA',
       lead:'Senior iOS Developer (SDE-2) at Coupang. I treat mobile apps as real-time, high-concurrency distributed engines — built for millions of daily sessions across e-commerce, fintech, travel, and regulated banking.',
       roleTitle:'Senior iOS Engineer',
-      roles:['Bengaluru, India','+91-9108017934','gupta.subhransh@gmail.com','Collab: Saina (schand-k)'],
+      roles:['Bengaluru, India','+91-9108017934','gupta.subhransh@gmail.com'],
       impactNote:'Cumulative production footprint · 2021 – 2026',
       impact:[
         ['EXPERIENCE','5+ YRS','Coupang · Navi · MakeMyTrip · Nuclei'],
@@ -719,13 +717,13 @@ const STAGES = [
           ]
         },
         {
-          num:'02 Crew & Collaboration', title:'Built with Saina',
+          num:'02 Resume & Links', title:'Official CV',
           paragraphs:[
-            'Several projects and interactive portfolio builds were created in collaboration with Saina (schand-k), pairing systems engineering with thoughtful design craft.'
+            'Download the concise one-page PDF version of this resume for offline reading and sharing.'
           ],
           cards:[
-            {tag:'Collaborator', title:'Saina (schand-k)', desc:'Design & engineering collaborator across portfolio and product projects.', link:'https://github.com/schand-k', linkText:'View GitHub ↗'},
-            {tag:'Download', title:'Official PDF Resume', desc:'One-page print-ready resume ready to view or download.', link:'assets/resume/Shubhransh-Gupta-Resume.pdf', linkText:'Open PDF ↗'}
+            {tag:'Download', title:'Official PDF Resume', desc:'One-page print-ready resume ready to view or download.', link:'assets/resume/Shubhransh-Gupta-Resume.pdf', linkText:'Open PDF ↗'},
+            {tag:'Code', title:'GitHub Profile', desc:'Upstream open-source pull requests, native macOS utilities, and experiments.', link:'https://github.com/shubhransh-gupta', linkText:'View GitHub ↗'}
           ]
         }
       ]
@@ -1027,35 +1025,33 @@ const STAGES = [
     }
   },
   {
-    id:'projects', km:38.0, pos:0.87, side:'left', gantry:'SPEED WORK & CREW',
-    eyebrow:'Stage 09/10 · Side Builds & Collaboration',
-    title:'Speed Work & Crew',
-    sub:'5 Shipped Products + Collaboration with Saina (schand-k)',
-    keeper:'Shubhransh & Saina', sign:'CREW', color:0xEC4899,
-    dualKeeper:true,
-    body:'"Speed Work" is where I build fast, focused tools outside day-job roadmaps — native macOS developer utilities in pure Swift, AI agent safety apps, and hackathon-winning LLM platforms. "Crew" celebrates working with Saina (schand-k), who helped co-design and ship interactive web & portfolio builds.',
+    id:'projects', km:38.0, pos:0.87, side:'left', gantry:'SPEED WORK',
+    eyebrow:'Stage 09/10 · Side Builds & Hackathons',
+    title:'Speed Work',
+    sub:'5 Shipped Products · macOS, AI Safety & Hackathons',
+    keeper:'Build Marshal', sign:'SHIP', color:0xEC4899,
+    body:'"Speed Work" is where I build fast, focused tools outside day-job roadmaps — native macOS developer utilities in pure Swift, AI agent safety apps, and hackathon-winning LLM platforms.',
     bullets:[
       'ShubhranshProxy — Native macOS HTTP(S) debugging proxy in pure Swift with selective SSL decryption, Map Local mock rewrites & HAR export.',
       'MirrorLock — Native macOS menu bar app that mirrors live AI agent runs with a Touch ID hardware input lock for safe automation.',
       'JSONLens — Privacy-first JSON playground to format, validate, run semantic diffs, and explore interactive node graphs with zero server logging.',
       'Cobalion (Navi 2025 Winner) — LLM compliance platform that scrapes NPCI/SEBI regulatory circulars and automatically flags gaps.',
-      'POGO (Nuclei 2022) — Gift voucher and reward recharge platform engineered with Swift, Python, and MySQL.',
-      'Crew: Saina (schand-k) — Key collaborator across interactive portfolio design, UI direction & frontend craftsmanship.'
+      'POGO (Nuclei 2022) — Gift voucher and reward recharge platform engineered with Swift, Python, and MySQL.'
     ],
     stats:[['5','Shipped'],['3','macOS Apps'],['2×','Hack Wins']],
-    tags:['ShubhranshProxy','MirrorLock','JSONLens','Cobalion','POGO','Saina · schand-k'],
-    cta:'Read Full Speed Work & Crew',
+    tags:['ShubhranshProxy','MirrorLock','JSONLens','Cobalion','POGO'],
+    cta:'Read Full Speed Work',
     reader:{
-      eyebrow:'Speed Work & Crew · Detailed Breakdown',
-      h1:'SPEED WORK & CREW',
-      lead:'Fast, independent engineering builds paired with collaborative craft. Every product here solves a concrete developer, AI-safety, or regulatory pain point — shipped end to end without bloated dependencies.',
-      roleTitle:'Builder & Collaborator',
-      roles:['3 native macOS Swift apps','2 award-winning hackathon systems','Zero-logging privacy-first design','Collaborator: Saina (schand-k)'],
+      eyebrow:'Speed Work · Detailed Breakdown',
+      h1:'SPEED WORK',
+      lead:'Fast, independent engineering builds. Every product here solves a concrete developer, AI-safety, or regulatory pain point — shipped end to end without bloated dependencies.',
+      roleTitle:'Independent Builder',
+      roles:['3 native macOS Swift apps','2 award-winning hackathon systems','Zero-logging privacy-first design','Pure Swift & LLM tooling'],
       impactNote:'Independent products & hackathon builds · 2022 – 2026',
       impact:[
         ['MACOS UTILITIES','3 APPS','ShubhranshProxy, MirrorLock & JSONLens'],
         ['HACKATHONS','2 WINS','Cobalion (Navi 2025) & POGO (Nuclei 2022)'],
-        ['COLLABORATION','SCHAND-K','Co-built & designed with Saina']
+        ['PRIVACY','ZERO LOG','Local-first developer tooling']
       ],
       chapters:[
         {
@@ -1075,15 +1071,6 @@ const STAGES = [
             {tag:'Winner · Navi 2025', title:'Cobalion', desc:'Awarded Best Innovative Project at the Navi Hackathon. Uses LLMs to continuously scrape and parse NPCI & SEBI regulatory circulars, compare requirements against internal product specs, and alert compliance gaps automatically.'},
             {tag:'Nuclei Hackathon 2022', title:'POGO', desc:'End-to-end gift voucher and reward recharge platform built with a Swift iOS client, Python backend services, and a relational MySQL ledger.'}
           ]
-        },
-        {
-          num:'03 The Crew', title:'Collaboration with Saina (schand-k)',
-          paragraphs:[
-            'Great products rarely happen solo. Saina (@schand-k) has been an essential collaborator across multiple projects — helping elevate visual storytelling, UX clarity, interactive design, and co-authoring portfolio iterations.'
-          ],
-          cards:[
-            {tag:'Co-Author & Collaborator', title:'Saina (schand-k)', desc:'Collaborated on UI/UX direction, interactive web portfolios, and shipping polish across shared projects.', link:'https://github.com/schand-k', linkText:'Visit schand-k on GitHub ↗'}
-          ]
         }
       ]
     }
@@ -1100,11 +1087,11 @@ const STAGES = [
     cta:'Copy Email',
     copyEmail:true,
     reader:{
-      eyebrow:'Finish Line · Contact & Credits',
+      eyebrow:'Finish Line · Contact',
       h1:'LET’S RUN THE NEXT ONE',
       lead:'Open to great engineering conversations, iOS architecture challenges, and collaborative builds.',
       roleTitle:'Direct Contact',
-      roles:['gupta.subhransh@gmail.com','+91-9108017934','Bengaluru, India','Collab: Saina (schand-k)'],
+      roles:['gupta.subhransh@gmail.com','+91-9108017934','Bengaluru, India'],
       impactNote:'Education & final split',
       impact:[
         ['DEGREE','B.E. CS','BNM Institute of Technology · GPA 8.45/10'],
@@ -1115,10 +1102,9 @@ const STAGES = [
         {
           num:'01 Connect', title:'Channels & Links',
           cards:[
-            {tag:'Email', title:'gupta.subhransh@gmail.com', desc:'Fastest way to reach me for roles, consulting, or collaborations.', link:'mailto:gupta.subhransh@gmail.com', linkText:'Send Email ↗'},
+            {tag:'Email', title:'gupta.subhransh@gmail.com', desc:'Fastest way to reach me for roles, consulting, or engineering conversations.', link:'mailto:gupta.subhransh@gmail.com', linkText:'Send Email ↗'},
             {tag:'GitHub', title:'@shubhransh-gupta', desc:'Open source PRs, macOS tools, and engineering experiments.', link:'https://github.com/shubhransh-gupta', linkText:'Open GitHub ↗'},
-            {tag:'LinkedIn', title:'Shubhransh Gupta', desc:'Career timeline, recommendations, and messages.', link:'https://www.linkedin.com/in/shubhransh-gupta/', linkText:'Open LinkedIn ↗'},
-            {tag:'Collaborator', title:'Saina (@schand-k)', desc:'Valued collaborator who helped across projects and portfolio inspiration.', link:'https://github.com/schand-k', linkText:'Open GitHub ↗'}
+            {tag:'LinkedIn', title:'Shubhransh Gupta', desc:'Career timeline, recommendations, and messages.', link:'https://www.linkedin.com/in/shubhransh-gupta/', linkText:'Open LinkedIn ↗'}
           ]
         }
       ]
@@ -1632,15 +1618,6 @@ STAGES.forEach(st => {
   m.lookAt(pt.x - tan.x*10, 0, pt.z - tan.z*10);
   scene.add(m);
   marshals.push(m);
-
-  if (st.dualKeeper){
-    const m2Pos = pt.clone().addScaledVector(right, mSide * (TRACK_WIDTH/2 + 3.4)).addScaledVector(tan, -1.6);
-    const m2 = createMarshal3D(0xD4FF3A, 'SAINA', true);
-    m2.position.copy(m2Pos);
-    m2.lookAt(pt.x - tan.x*10, 0, pt.z - tan.z*10);
-    scene.add(m2);
-    marshals.push(m2);
-  }
 
   if (st.id === 'finish'){
     const medalGroup = new THREE.Group();
