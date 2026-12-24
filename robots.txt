@@ -62,6 +62,6 @@ Allow: /
 
 # Canonical Discovery Directives
 Sitemap: https://shubhransh-gupta.is-a.dev/sitemap.xml
-IndexNow: https://shubhransh-gupta.is-a.dev/e4f8d29b17c34b85a02196e873b5f94a.txt
-llms-txt: https://shubhransh-gupta.is-a.dev/llms.txt
-llms-full-txt: https://shubhransh-gupta.is-a.dev/llms-full.txt
+# IndexNow: https://shubhransh-gupta.is-a.dev/e4f8d29b17c34b85a02196e873b5f94a.txt
+# llms-txt: https://shubhransh-gupta.is-a.dev/llms.txt
+# llms-full-txt: https://shubhransh-gupta.is-a.dev/llms-full.txt
